@@ -3671,7 +3671,7 @@ async function renderConfirmationHistory(submission) {
     const recordValue = (record, empty) => record ? `${teamLabel(record.team)} · ${record.wins}-${record.losses}${record.pushes ? `-${record.pushes}` : ""}` : empty;
     const currentBestBetRecordValue = (record, empty) => record ? `${teamLabel(record.team)} - ${record.wins}-${record.losses}${record.pushes ? `-${record.pushes}` : ""}` : empty;
     const bestBetRecordValue = record => record.wins + record.losses + record.pushes ? `${record.wins}-${record.losses}${record.pushes ? `-${record.pushes}` : ""}` : "No completed Best Bets";
-    const gapValue = (team, missed, found, empty) => team ? `${teamLabel(team)} · ${found ? (missed || "first chance") : "never"}` : empty;
+    const gapValue = (team, missed, found, empty) => !team ? empty : !found ? `${teamLabel(team)} · first time ever` : missed >= 3 ? `${teamLabel(team)} · first time in ${missed} games` : "No long droughts this week";   // Dec 10 (Jim): a 1-game gap is not "finally"; only gaps of 3+ games the team played count
     const bestBetPatternRows = [
       { label: "Best Bet record", value: bestBetRecordValue(overallBestBetRecord) },
       { label: "Most Best Bet", value: metricValue(mostBestBetTeam, mostBestBetCount, "No Best Bets") },
