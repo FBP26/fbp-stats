@@ -47,6 +47,7 @@
       Object.values(chart.options.scales || {}).forEach(scale => { scale.ticks.color = race ? "#bdc9d2" : style.getPropertyValue("--muted"); scale.grid.color = race ? "#52616f" : style.getPropertyValue("--border"); });
       if (chart.options.plugins.legend?.labels) chart.options.plugins.legend.labels.color = style.getPropertyValue("--text");
       // Dec 10 (Jim): chart titles and axis titles follow the theme too (several were fixed light colours, invisible in light mode)
+      if (!race) chart.options.color = style.getPropertyValue("--text");
       if (!race && chart.options.plugins.title) chart.options.plugins.title.color = style.getPropertyValue("--text");
       if (!race) Object.values(chart.options.scales || {}).forEach(scale => { if (scale.title) scale.title.color = style.getPropertyValue("--muted"); });
     } });
@@ -974,6 +975,7 @@
   html[data-theme="light"] .profile-chart-tooltip .neutral { color: var(--muted); }
   html[data-theme="light"] :is(.tooltip-meta-start, .tooltip-season-header) { border-top-color: var(--border); }
   html[data-theme="light"] .profile-chart-tooltip { border-color: var(--border); box-shadow: 0 6px 18px #18262f2e; }
+  html[data-theme="light"] .season-long-tooltip .tooltip-week-row.top1 { color: #5c4300; background: #f6e3a6; font-weight: bold; }
   html[data-theme="light"] .season-long-tooltip .tooltip-week-row.top5 { color: var(--positive); }
   html[data-theme="light"] .season-long-tooltip .tooltip-week-row.top10 { color: #1f4a8a; }
   /* weekly grids and pick sheets */
