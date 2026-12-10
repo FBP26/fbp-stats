@@ -1515,6 +1515,15 @@ Chart.register({
   id: "websiteIntentionalTouchTooltips",
   beforeInit(chart) {
     chart.options.events = ["click"];
+    // Dec 10 (Jim): every bar / column chart opens the same pop-up card as the Seasons charts (not Chart.js's small drawn box)
+    const tip = chart.options.plugins?.tooltip;
+    if (chart.config.type === "bar" && tip && tip.enabled !== false && !tip.external) {
+      tip.enabled = false;
+      tip.external = context => profileChartTooltip(context, () => {
+        const t = context.tooltip, title = (t.title || []).filter(Boolean), lines = (t.body || []).flatMap(item => item.lines || []).filter(Boolean), after = (t.afterBody || []).filter(Boolean), foot = (t.footer || []).filter(Boolean);
+        return `${title.length ? `<strong>${title.map(websiteEscapeHtml).join(" · ")}</strong>` : ""}${[...lines, ...after, ...foot].map(line => `<div>${websiteEscapeHtml(line)}</div>`).join("")}`;
+      });
+    }
   },
   beforeEvent(chart, args) {
     if (args.event.type === "click" && args.event.native) {
@@ -1524,7 +1533,7 @@ Chart.register({
       const box = chart.canvas.getBoundingClientRect(), sx = box.width ? chart.width / box.width : 1, sy = box.height ? chart.height / box.height : 1;
       if (Number.isFinite(args.event.native.clientX)) { args.event.x = (args.event.native.clientX - box.left) * sx; args.event.y = (args.event.native.clientY - box.top) * sy; }
     }
-    if (args.event.type !== "click" || !chart.tooltip?.opacity) { chart.$clickedTooltip = false; return; }
+    if (args.event.type !== "click" || !chart.tooltip?.opacity || chart.options.plugins?.tooltip?.external) { chart.$clickedTooltip = false; return; }   // pop-up cards live outside the chart: a tap on the chart is never "on the tooltip"
     chart.$clickedTooltip = args.event.x >= chart.tooltip.x && args.event.x <= chart.tooltip.x + chart.tooltip.width && args.event.y >= chart.tooltip.y && args.event.y <= chart.tooltip.y + chart.tooltip.height;
   },
   afterEvent(chart, args) {
@@ -1535,7 +1544,7 @@ Chart.register({
     chart.$clickedTooltip = false;
     // Dec 10 (Jim): on phones a tap picks the bar on the row that was tapped (horizontal bars: same row, anywhere along it), not the bar whose centre is nearest in both directions
     const barAxis = chart.config.type === "bar" ? (chart.options.indexAxis === "y" ? "y" : "x") : null;
-    const active = !clickedTooltip && args.event.native ? (barAxis ? chart.getElementsAtEventForMode(args.event, "nearest", { intersect: false, axis: barAxis }, false) : chart.getElementsAtEventForMode(args.event, "nearest", { intersect: !mobile }, false)) : [];
+    const active = !clickedTooltip && args.event.native ? (barAxis ? (chart.getElementsAtEventForMode(args.event, "nearest", { intersect: true }, false).slice(0, 1).concat(chart.getElementsAtEventForMode(args.event, "nearest", { intersect: false, axis: barAxis }, false)).slice(0, 1)) : chart.getElementsAtEventForMode(args.event, "nearest", { intersect: !mobile }, false)) : [];
     const activeKey = active.length ? `${active[0].datasetIndex}:${active[0].index}` : "";
     const toggledOff = activeKey && activeKey === chart.$pinnedTooltipKey;
     if (!active.length || toggledOff) {
