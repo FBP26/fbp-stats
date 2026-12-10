@@ -1,0 +1,39 @@
+name: Update game details
+# Adds weather, betting lines, quarter scores, team stats, leaders, officials and TV for newly finished games
+# (data/game-details/<season>.json, shown on the game page). Only games without details are fetched.
+on:
+  schedule:
+    - cron: "23 13 * * *" # daily ~8:23 AM Eastern
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "data/games.json"
+      - "scripts/build-game-details.mjs"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: game-details
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/build-game-details.mjs
+      - name: Commit if changed
+        run: |
+          if [ -n "$(git status --porcelain data/game-details)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+            git add data/game-details
+            git commit -m "Update game details"
+            git pull --rebase
+            git push
+          fi

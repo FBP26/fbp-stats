@@ -46,6 +46,9 @@
       const race = chart.canvas.closest(".live-race-line-wrap");
       Object.values(chart.options.scales || {}).forEach(scale => { scale.ticks.color = race ? "#bdc9d2" : style.getPropertyValue("--muted"); scale.grid.color = race ? "#52616f" : style.getPropertyValue("--border"); });
       if (chart.options.plugins.legend?.labels) chart.options.plugins.legend.labels.color = style.getPropertyValue("--text");
+      // Dec 10 (Jim): chart titles and axis titles follow the theme too (several were fixed light colours, invisible in light mode)
+      if (!race && chart.options.plugins.title) chart.options.plugins.title.color = style.getPropertyValue("--text");
+      if (!race) Object.values(chart.options.scales || {}).forEach(scale => { if (scale.title) scale.title.color = style.getPropertyValue("--muted"); });
     } });
     Object.values(window.Chart?.instances || {}).forEach(chart => chart.update("none"));
   });
@@ -272,7 +275,7 @@
   .website-best-bet-native { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
   .website-best-bet-picker { position: relative; margin-top: 5px; text-transform: none; letter-spacing: 0; }
   .website-best-bet-picker > summary { display: flex; align-items: center; gap: 8px; min-height: 38px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 5px; background: var(--panel-2); color: var(--text); cursor: pointer; list-style: none; }
-  .website-best-bet-picker.disabled > summary { opacity: .52; cursor: not-allowed; }
+  .website-best-bet-picker.disabled > summary { opacity: .68; cursor: not-allowed; }
   .website-best-bet-picker.selected > summary { border-color: var(--accent); color: var(--accent); }
   .website-best-bet-picker > summary::-webkit-details-marker { display: none; }
   .website-best-bet-picker > summary::after { content: "⌄"; margin-left: auto; color: var(--muted); font-size: 15px; }
@@ -703,7 +706,7 @@
   .pg-player { text-align: left !important; background: var(--panel-2); color: var(--text); min-width: 72px; font-weight: normal; }
   .pg-week-name { width: 220px; min-width: 220px; max-width: 220px; line-height: 1.25; overflow-wrap: anywhere; text-align: left !important; white-space: normal !important; }
   .pg-game { background: #202c38; color: var(--muted); font-size: 10px; line-height: 1.4; }
-  .pg-game small { color: #4a6070; }
+  .pg-game small { color: #8a9cab; }
   .pg-header-score { display: block; color: var(--text); font-size: 12px; line-height: 1.15; }
   .pg-header-spread { display: block; color: var(--accent-2) !important; line-height: 1.2; }
   .pg-header-kickoff { display: block; margin-top: 3px; color: var(--muted) !important; white-space: nowrap; }
@@ -743,11 +746,11 @@
   #week-one-table .pg-bb-loss { background: #8f2937; color: #ffe0e0; }
   #week-one-table .pg-w { color: #69d49c !important; }
   #week-one-table .pg-l { color: #ff7180 !important; }
-  .sg-win1 { background: #8a6d1f; color: #ffe9a8; font-weight: bold; }
+  .sg-win1 { background: #7a5e14; color: #ffe9a8; font-weight: bold; }
   .sg-top5 { background: #1e5c3a; color: #7ee2b8; }
   .sg-top10 { background: #26405e; color: #a9c6ff; }
   .sg-rest { background: var(--panel); color: var(--muted); }
-  .sg-none { background: var(--panel-2); color: #333; }
+  .sg-none { background: var(--panel-2); color: #8b9098; }
   .grid-legend { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; font: 11px Arial, sans-serif; color: var(--muted); margin: 0 0 10px; }
   .grid-legend span { display: flex; align-items: center; gap: 6px; }
   .grid-legend i { width: 15px; height: 15px; border: 1px solid var(--border); display: inline-block; }
@@ -757,7 +760,7 @@
   .weekly-rank-sheet th[data-rank-sort] { cursor: pointer; user-select: none; }
   .weekly-rank-sheet th[data-rank-sort]:hover { color: var(--text); background: #293847; }
   .weekly-rank-sheet .player-cell { text-align: left; background: var(--panel-2); color: var(--text); }
-  .weekly-rank-sheet .rank-1 { background: #8a6d1f; color: #ffe9a8; font-weight: bold; }
+  .weekly-rank-sheet .rank-1 { background: #7a5e14; color: #ffe9a8; font-weight: bold; }
   .weekly-rank-sheet .top-5 { background: #1e5c3a; color: #7ee2b8; }
   .weekly-rank-sheet .top-10 { background: #26405e; color: #a9c6ff; }
   .payout-layout { display: grid; gap: 10px; }
@@ -775,7 +778,7 @@
   .payout-cell-owed { background: #572828; color: #ffb1b1; font-weight: bold; }
   .payout-cell-win { background: #5a4617; color: #ffe08a; font-weight: bold; }
   .payout-cell-even { background: #25313c; color: #c6d0da; font-weight: bold; }
-  .payout-cell-open { color: #52616f; background: #121820; }
+  .payout-cell-open { color: #7c8b98; background: #121820; }
   .payout-key { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0; color: var(--muted); font-size: 12px; }
   .payout-key span { display: inline-flex; align-items: center; gap: 6px; }
   .payout-key b { padding: 3px 6px; border-radius: 3px; }
@@ -941,6 +944,73 @@
     #view-players .profile-grid, #view-players .profile-chart-stack, #view-players .profile-charts { width: 100%; grid-template-columns: minmax(0, 1fr); }
     #view-players .panel, #view-players .profile-chart { width: 100%; max-width: 100%; }
   }
+
+  /* Dec 10 (Jim): colour pass — readable text in both themes. Most colours below were written for the dark theme only. */
+  .tabulator .tabulator-header, .tabulator .tabulator-header .tabulator-col { color: var(--text); }
+  html[data-theme="light"] { --push: #6e5a00; }
+  html[data-theme="light"] .website-team-record { color: #2f5679; }
+  html[data-theme="light"] .website-side:has(input:checked) :is(.website-team-record, .website-team-picked) { color: #624700; }
+  html[data-theme="light"] .website-side-covered .website-team-record, html[data-theme="light"] .website-cover-note, html[data-theme="light"] .playoff-alive { color: var(--positive); }
+  html[data-theme="light"] .website-context-weather { color: #24455f; }
+  html[data-theme="light"] :is(.website-context-weather.temperature-cold, .website-context-precipitation) { color: #1d5f99; }
+  html[data-theme="light"] .website-context-weather.temperature-cool { color: #2f6690; }
+  html[data-theme="light"] .website-context-weather.temperature-warm { color: #7e5f00; }
+  html[data-theme="light"] .website-context-weather.temperature-hot { color: #b3471d; }
+  html[data-theme="light"] .website-context-weather.temperature-very-hot { color: #a72938; }
+  html[data-theme="light"] .website-context-gust { color: var(--muted); }
+  html[data-theme="light"] :is(.season-live-note, .website-fix-picks button.secondary, .game-cover-underdog) { color: #7e5f00; }
+  html[data-theme="light"] :is(.pg-header-kickoff.live, .pg-cover-probability) { color: #7e5f00 !important; }
+  html[data-theme="light"] .game-cover-favorite { color: var(--positive); }
+  html[data-theme="light"] .pg-header-kickoff.final { color: var(--muted) !important; }
+  html[data-theme="light"] .website-fix-picks { background: #e6f4d7; color: #2f5214; }
+  html[data-theme="light"] .website-fix-picks small { color: #4b6148; }
+  html[data-theme="light"] :is(.website-fix-picks.locked, .playoff-hidden) { background: #e3e9f2; color: #334155; }
+  html[data-theme="light"] .website-test-notice { background: #fff3d6; color: #6b4a00; }
+  /* pushes */
+  html[data-theme="light"] :is(.weekly-pick-push, .weekly-bb-push, .profile-chart-tooltip .push, .streak-game-card.push .streak-game-side.picked) { color: var(--push); }
+  html[data-theme="light"] .streak-game-card.push { border-left-color: #b39b1f; }
+  html[data-theme="light"] .ledger-game.correct { background: var(--positive-bg); border-color: #8cc9a6; color: var(--positive); }
+  html[data-theme="light"] .ledger-game.push { background: #f7f0c6; border-color: #c9b24a; color: #5c4a00; }
+  html[data-theme="light"] .profile-chart-tooltip .neutral { color: var(--muted); }
+  html[data-theme="light"] :is(.tooltip-meta-start, .tooltip-season-header) { border-top-color: var(--border); }
+  html[data-theme="light"] .profile-chart-tooltip { border-color: var(--border); box-shadow: 0 6px 18px #18262f2e; }
+  html[data-theme="light"] .season-long-tooltip .tooltip-week-row.top5 { color: var(--positive); }
+  html[data-theme="light"] .season-long-tooltip .tooltip-week-row.top10 { color: #1f4a8a; }
+  /* weekly grids and pick sheets */
+  html[data-theme="light"] .pg-w { color: #1b5f8c !important; }
+  html[data-theme="light"] .pg-l { color: #8a5a00 !important; }
+  html[data-theme="light"] #week-one-table .pg-w { color: var(--positive) !important; }
+  html[data-theme="light"] #week-one-table .pg-l { color: var(--danger) !important; }
+  html[data-theme="light"] .pg-game small { color: #4a6070; }
+  html[data-theme="light"] .pg-round { color: var(--accent); }
+  html[data-theme="light"] :is(.sg-win1, .weekly-rank-sheet .rank-1) { background: #f6e3a6; color: #5c4300; }
+  html[data-theme="light"] .sg-top5 { background: #d7f0e2; color: #17683f; }
+  html[data-theme="light"] :is(.sg-top10, .weekly-rank-sheet .top-10) { background: #dde8fb; color: #1f4a8a; }
+  html[data-theme="light"] .sg-none { color: var(--muted); }
+  html[data-theme="light"] :is(.weekly-standings-row.rank-1, .weekly-race-step.rank-1) { background: #f6e3a6; color: #5c4300; border-color: #c9a640; }
+  html[data-theme="light"] :is(.ledger-game.incorrect, #week-one-table .pg-pick-loss) { background: var(--danger-bg); border-color: #e0a3ab; color: var(--danger); }
+  html[data-theme="light"] #week-one-table .pg-pick-win { background: var(--positive-bg); color: var(--positive); }
+  html[data-theme="light"] .scenario-winner-row td { background: var(--positive-bg); color: var(--positive); }
+  html[data-theme="light"] :is(.week-name-history tbody tr:hover td, .weekly-rank-sheet th[data-rank-sort]:hover) { background: #dbe9e4; color: var(--text); }
+  html[data-theme="light"] :is(.tiebreak-scenario-bar, .winner-draft) { background: var(--panel-2); }
+  html[data-theme="light"] .tiebreak-marker:is(.current, .guess) span { color: #2f5fb0; }
+  html[data-theme="light"] .live-racer-movement.up { color: var(--positive); }
+  html[data-theme="light"] .live-racer-movement.down { color: var(--danger); }
+  /* payout grid */
+  html[data-theme="light"] :is(.payout-cell-paid, .payout-balance-credit) { background: var(--positive-bg); color: var(--positive); }
+  html[data-theme="light"] :is(.payout-cell-owed, .payout-balance-owed) { background: var(--danger-bg); color: var(--danger); }
+  html[data-theme="light"] :is(.payout-cell-even, .payout-balance-even) { background: var(--panel-2); color: #3c4a55; }
+  html[data-theme="light"] .payout-cell-win { background: #f6e3a6; color: #5c4300; }
+  html[data-theme="light"] .payout-cell-open { background: #f1f4f6; color: var(--muted); }
+  /* race charts: the frame badge sits on the chart, which is light in light mode */
+  html[data-theme="light"] .race-frame-badge { background: #ffffffee; border-color: #c9a640; color: var(--accent); }
+  html[data-theme="light"] .race-frame-badge small { color: var(--text); }
+  html[data-theme="light"] .live-race-line-wrap .race-frame-badge { background: #0d1117e8; color: #ffcf40; }
+  html[data-theme="light"] .live-race-line-wrap .race-frame-badge small { color: #f3f1e8; }
+  html[data-theme="light"] .live-race-leader { color: #18262f12; }
+  html[data-theme="light"] .live-race-line-wrap .live-race-leader { color: #ffffff0d; }
+  html[data-theme="light"] .page-refresh-status[data-state="loading"] { color: #2f4fb8; }
+  html[data-theme="light"] .page-refresh-status[data-state="stale"] { color: #9a5a00; }
 </style>
 </head>
 <body>
@@ -972,7 +1042,7 @@
       <div class="chart-wrap wide-chart"><canvas id="season-top-chart"></canvas></div>
       <div id="season-notes" class="record-grid" style="margin-top:18px"></div>
       <h3 style="margin:28px 0 8px;color:var(--accent);font:11px Arial,sans-serif;letter-spacing:1px;text-transform:uppercase">Weeks</h3>
-      <div class="grid-legend"><span><i style="background:#8a6d1f"></i>Won the week</span><span><i style="background:#1e5c3a"></i>Top 5</span><span><i style="background:#26405e"></i>Top 10</span><span><i style="background:#151c24"></i>Outside top 10</span><span><i style="background:#1b2530"></i>Did not play</span><span style="color:#4a6070">Cell shows wins that week</span></div>
+      <div class="grid-legend"><span><i style="background:#7a5e14"></i>Won the week</span><span><i style="background:#1e5c3a"></i>Top 5</span><span><i style="background:#26405e"></i>Top 10</span><span><i style="background:#151c24"></i>Outside top 10</span><span><i style="background:#1b2530"></i>Did not play</span><span style="color:var(--muted)">Cell shows wins that week</span></div>
       <div id="season-weeks-grid" style="overflow-x:auto;margin-bottom:4px"></div>
       <h3 style="margin:28px 0 8px;color:var(--accent);font:11px Arial,sans-serif;letter-spacing:1px;text-transform:uppercase">Standings</h3>
       <div id="season-table"></div>
@@ -1001,7 +1071,7 @@
       <div class="chart-wrap wide-chart"><canvas id="season-contrarian-chart"></canvas></div>
       <div class="explorer-controls" style="margin-top:28px"><label>Player<select id="season-player"></select></label></div>
       <h3 style="margin:24px 0 10px">Week by week</h3>
-      <div class="grid-legend"><span><i style="background:#d4af37"></i>Won the week</span><span><i style="background:#238b68"></i>Top 5</span><span><i style="background:#3f6fb5"></i>Top 10</span><span><i style="background:#4c5a68"></i>Outside top 10</span><span style="color:#4a6070">Bars are games won that week</span></div>
+      <div class="grid-legend"><span><i style="background:#d4af37"></i>Won the week</span><span><i style="background:#238b68"></i>Top 5</span><span><i style="background:#3f6fb5"></i>Top 10</span><span><i style="background:#4c5a68"></i>Outside top 10</span><span style="color:var(--muted)">Bars are games won that week</span></div>
       <div class="chart-wrap wide-chart race-chart-wrap" style="margin-top:12px"><canvas id="season-player-chart"></canvas></div>
     </div>
   </section>
@@ -1035,7 +1105,7 @@
   </section>
   <section id="view-weeks" class="view"><select id="week-race-players" hidden></select>
     <section class="intro"><div><h2>Weeks</h2></div><p>Every player's picks against the spread, where they finished, and the game-by-game race across the full field.</p></section>
-    <section class="panel" style="margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap"><div><h3 style="margin:0 0 5px;color:var(--accent);font:11px Arial,sans-serif;letter-spacing:1px;text-transform:uppercase">Weekly Winner Trophy Room</h3><p style="margin:0">Relive every preserved weekly winner recap, live-race replay, impact map, and standings.</p></div><a href="winner.html" style="display:inline-block;padding:10px 14px;border:1px solid var(--accent);border-radius:8px;color:#17202a;background:var(--accent);font-weight:700;text-decoration:none;white-space:nowrap">Open Trophy Room</a></section>
+    <section class="panel" style="margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap"><div><h3 style="margin:0 0 5px;color:var(--accent);font:11px Arial,sans-serif;letter-spacing:1px;text-transform:uppercase">Weekly Winner Trophy Room</h3><p style="margin:0">Relive every preserved weekly winner recap, live-race replay, impact map, and standings.</p></div><a href="winner.html" style="display:inline-block;padding:10px 14px;border:1px solid var(--accent);border-radius:8px;color:var(--bg);background:var(--accent);font-weight:700;text-decoration:none;white-space:nowrap">Open Trophy Room</a></section>
     <div class="panel"><div class="explorer-controls"><label>Season<select id="week-season"></select></label><label>Week<select id="week-choice"></select></label></div><div id="week-summary" class="summary"></div><div class="chart-wrap wide-chart"><canvas id="week-chart"></canvas></div><h3 style="margin:28px 0 8px;color:var(--accent);font:11px Arial,sans-serif;letter-spacing:1px;text-transform:uppercase">Picks</h3><div id="week-picks-grid" style="overflow-x:auto;margin-bottom:4px"></div><h3 style="margin:28px 0 8px;color:var(--accent);font:11px Arial,sans-serif;letter-spacing:1px;text-transform:uppercase">Standings</h3><div id="week-table"></div><hr class="chart-divider"><div class="chart-wrap wide-chart race-chart-wrap" style="margin-top:24px"><canvas id="week-race-chart"></canvas></div><div class="explorer-controls" style="margin-top:28px"><label>Contribution player<select id="contribution-player"></select></label></div><h3 style="margin:24px 0 10px">Pick by pick</h3><div class="chart-wrap wide-chart race-chart-wrap" style="margin-top:12px"><canvas id="winner-contribution-chart"></canvas></div><hr class="chart-divider"><h3 style="margin:28px 0 8px;color:var(--accent);font:11px Arial,sans-serif;letter-spacing:1px;text-transform:uppercase">Weekly Rank</h3><p class="analysis-note">A sheet-style history of weekly finishes across every season, newest weeks first, with player filtering and trend context.</p><div class="explorer-controls" style="grid-template-columns: repeat(2, minmax(180px, 1fr)); max-width: 520px;"><label>Player<select id="weekly-rank-player"><option value="all">All players</option></select></label><label>Display<select id="weekly-rank-display"><option value="all">All finishes</option><option value="wins">Weekly winners</option><option value="top5">Top 5</option><option value="top10">Top 10</option><option value="money">Money winners</option></select></label></div><div id="weekly-rank-summary" class="summary"></div><div class="chart-wrap wide-chart" style="height:420px;margin-top:14px"><canvas id="weekly-rank-chart"></canvas></div><div id="weekly-rank-sheet" style="overflow-x:auto;margin-top:14px"></div></div>
   </section>
   <section id="view-players" class="view">
