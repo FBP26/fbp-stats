@@ -463,6 +463,25 @@
   .tabulator-row.tabulator-row-even { background: #121920 !important; }
   .tabulator-row:hover { background: #263b40 !important; }
   .game-results { margin-top: 20px; border-top: 1px solid var(--border); }
+  .gx { margin-top: 18px; display: grid; gap: 18px; font: 13px Arial, sans-serif; }
+  .gx h3 { margin: 0 0 8px; color: var(--accent); font: bold 12px Arial, sans-serif; letter-spacing: 1px; text-transform: uppercase; }
+  .gx-scroll { overflow-x: auto; }
+  .gx table { width: 100%; border-collapse: collapse; }
+  .gx th, .gx td { padding: 6px 8px; border-bottom: 1px solid var(--border); text-align: center; white-space: nowrap; }
+  .gx th { color: var(--muted); font-weight: normal; font-size: 12px; }
+  .gx th:first-child, .gx td:first-child { text-align: left; }
+  .gx td.gx-total { font-weight: bold; }
+  .gx .gx-win { color: var(--positive); }
+  .gx-leaders { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .gx-leaders > div { border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; background: var(--panel-2); }
+  .gx-leaders strong { display: block; margin-bottom: 6px; color: var(--text); }
+  .gx-leader { display: grid; grid-template-columns: 70px 1fr; gap: 2px 8px; padding: 4px 0; }
+  .gx-leader span { color: var(--muted); }
+  .gx-leader em { grid-column: 2; color: var(--muted); font-style: normal; font-size: 12px; }
+  .gx-crew { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px 16px; }
+  .gx-crew div { display: flex; justify-content: space-between; gap: 10px; border-bottom: 1px solid var(--border); padding-bottom: 5px; }
+  .gx-crew span, .gx-note { color: var(--muted); }
+  .gx-note { font-size: 12px; margin-top: 6px; }
   .game-results-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 15px 2px 10px; }
   .game-results-head h3 { margin: 0; color: var(--text); font: 600 14px Arial, sans-serif; }
   .game-results-head span { color: var(--muted); font: 11px Arial, sans-serif; }
@@ -996,7 +1015,7 @@
   </section>
   <section id="view-games" class="view">
     <section class="intro"><div><div class="eyebrow">Season → week → game</div><h2>Games</h2></div><p>Drill from a season into a specific matchup, then inspect every player's pick, score, spread, and result.</p></section>
-    <div class="panel"><div class="explorer-controls"><label>Season<select id="game-season"></select></label><label>Week<select id="game-week"></select></label></div><label style="max-width:420px">Game<select id="game-choice"></select></label><div id="game-detail" class="profile-list" style="margin-top:16px"></div><section class="game-results"><div class="game-results-head"><h3>Player picks</h3><span id="game-picks-count"></span></div><div id="game-picks-table"></div></section></div>
+    <div class="panel"><div class="explorer-controls"><label>Season<select id="game-season"></select></label><label>Week<select id="game-week"></select></label></div><label style="max-width:420px">Game<select id="game-choice"></select></label><div id="game-detail" class="profile-list" style="margin-top:16px"></div><div id="game-extra" class="gx"></div><section class="game-results"><div class="game-results-head"><h3>Player picks</h3><span id="game-picks-count"></span></div><div id="game-picks-table"></div></section></div>
   </section>
   <section id="view-faq" class="view">
     <section class="intro"><div><h2>FAQ</h2></div><p>Pool rules, pick entry, live probabilities, and how to get around the archive.</p></section>
@@ -3671,7 +3690,7 @@ async function renderConfirmationHistory(submission) {
     const recordValue = (record, empty) => record ? `${teamLabel(record.team)} · ${record.wins}-${record.losses}${record.pushes ? `-${record.pushes}` : ""}` : empty;
     const currentBestBetRecordValue = (record, empty) => record ? `${teamLabel(record.team)} - ${record.wins}-${record.losses}${record.pushes ? `-${record.pushes}` : ""}` : empty;
     const bestBetRecordValue = record => record.wins + record.losses + record.pushes ? `${record.wins}-${record.losses}${record.pushes ? `-${record.pushes}` : ""}` : "No completed Best Bets";
-    const gapValue = (team, missed, found, empty) => !team ? empty : !found ? `${teamLabel(team)} · first time ever` : missed >= 3 ? `${teamLabel(team)} · first time in ${missed} games` : "No long droughts this week";   // Dec 10 (Jim): a 1-game gap is not "finally"; only gaps of 3+ games the team played count
+    const gapValue = (team, missed, found, empty) => team ? `${teamLabel(team)} · ${found ? (missed || "first chance") : "never"}` : empty;
     const bestBetPatternRows = [
       { label: "Best Bet record", value: bestBetRecordValue(overallBestBetRecord) },
       { label: "Most Best Bet", value: metricValue(mostBestBetTeam, mostBestBetCount, "No Best Bets") },
@@ -7268,6 +7287,69 @@ renderGame = function renderGameWithWeatherIcon() {
   const weather = String(game.weather || "").toLowerCase(), roof = String(game.roof || "").toLowerCase();
   const icon = /dome|closed|indoor/.test(roof) ? "🏟️" : /thunder|storm/.test(weather) ? "⛈️" : /rain|shower/.test(weather) ? "🌧️" : /snow|flurr/.test(weather) || game.temperatureF != null && Number(game.temperatureF) <= 32 ? "❄️" : Number(game.windMph) >= 15 || /wind/.test(weather) ? "💨" : game.temperatureF != null && Number(game.temperatureF) >= 80 || /sun|clear/.test(weather) ? "☀️" : /cloud|overcast/.test(weather) ? "☁️" : "🌤️";
   conditions.insertAdjacentHTML("afterbegin", `<span class="game-condition-icon" aria-hidden="true">${icon}</span>`);
+};
+// Dec 10 (Jim): extra game details — weather in words, betting (open/close), score by quarter, records going in, rest days,
+// QBs and leaders, team stats, the full officials crew, TV and kickoff in Eastern time. Built by scripts/build-game-details.mjs.
+const gameDetailsCache = new Map();
+function loadGameDetails(season) {
+  if (!gameDetailsCache.has(season)) gameDetailsCache.set(season, fetch(`${DATA_DIR}/game-details/${encodeURIComponent(season)}.json`, { cache: "no-cache" }).then(r => r.ok ? r.json() : {}).catch(() => { gameDetailsCache.delete(season); return {}; }));
+  return gameDetailsCache.get(season);
+}
+const renderGameWithoutExtras = renderGame;
+renderGame = function renderGameWithExtras() {
+  renderGameWithoutExtras();
+  const extra = document.getElementById("game-extra");
+  if (extra) extra.innerHTML = "";
+  const choice = document.getElementById("game-choice").value, game = websiteGames.find(item => item.gameId === choice);
+  if (!game || !extra || game.gameStatus === "canceled") return;
+  loadGameDetails(game.season).then(all => {
+    if (document.getElementById("game-choice").value !== choice) return;
+    const d = all?.[game.gameId];
+    if (!d) return;
+    const esc = websiteEscapeHtml, away = game.officialAway || game.away, home = game.officialHome || game.home;
+    const sign = v => v == null || v === "" ? "" : (typeof v === "number" && v > 0 ? `+${v}` : String(v));
+    // rows added to the details list
+    const list = document.getElementById("game-detail"), rows = [];
+    if (d.ko) rows.push(["Kickoff (Eastern)", d.ko]);
+    if (d.tv) rows.push(["TV", d.tv]);
+    if (d.w) rows.push(["Weather", d.w]);
+    if (d.rec) rows.push(["Records going in", `${away} ${d.rec.away} · ${home} ${d.rec.home}`]);
+    if (d.rest) rows.push(["Rest days", `${away} ${d.rest.away} · ${home} ${d.rest.home}`]);
+    if (d.qb) rows.push(["Starting QBs", `${away} ${d.qb.away || "?"} · ${home} ${d.qb.home || "?"}`]);
+    rows.push(["Overtime", d.ot ? "Yes" : "No"]);
+    const after = [...list.children].find(row => row.querySelector("span")?.textContent === "Result") || list.lastElementChild;
+    const html = rows.map(([label, value]) => `<div><span>${esc(label)}</span><strong>${esc(value)}</strong></div>`).join("");
+    if (after) after.insertAdjacentHTML("afterend", html); else list.insertAdjacentHTML("beforeend", html);
+    const sections = [];
+    // score by quarter
+    if (d.q?.away?.length) {
+      const n = Math.max(d.q.away.length, d.q.home.length), heads = Array.from({ length: n }, (_, i) => i < 4 ? String(i + 1) : n > 5 ? `OT${i - 3}` : "OT");
+      const total = arr => arr.reduce((a, b) => a + (Number(b) || 0), 0), ta = total(d.q.away), th = total(d.q.home);
+      const line = (team, arr, t, win) => `<tr><td>${esc(team)}</td>${heads.map((_, i) => `<td>${esc(arr[i] ?? "")}</td>`).join("")}<td class="gx-total${win ? " gx-win" : ""}">${t}</td></tr>`;
+      sections.push(`<section><h3>Score by quarter</h3><div class="gx-scroll"><table><tr><th>Team</th>${heads.map(h => `<th>${h}</th>`).join("")}<th>Final</th></tr>${line(away, d.q.away, ta, ta > th)}${line(home, d.q.home, th, th > ta)}</table></div></section>`);
+    }
+    // betting
+    const close = d.odds?.close || (d.nfl ? { spread: d.nfl.spread == null ? "" : d.nfl.spread > 0 ? `${home} -${d.nfl.spread}` : d.nfl.spread < 0 ? `${away} ${d.nfl.spread}` : "Pick'em", total: d.nfl.total, mlAway: d.nfl.mlAway, mlHome: d.nfl.mlHome } : null);
+    if (close) {
+      const open = d.odds?.open, cols = open ? [["Open", open], ["Close", close]] : [["Closing line", close]];
+      const r = (label, key, fmt = v => v) => { const vals = cols.map(([, o]) => o?.[key]); return vals.some(v => v != null && v !== "") ? `<tr><td>${esc(label)}</td>${vals.map(v => `<td>${esc(v == null || v === "" ? "–" : fmt(v))}</td>`).join("")}</tr>` : ""; };
+      const poolLine = game.spread != null ? `Pool line: ${String(game.favorite || "").toUpperCase()} -${game.spread}` : "";
+      sections.push(`<section><h3>Betting</h3><div class="gx-scroll"><table><tr><th></th>${cols.map(([h]) => `<th>${h}</th>`).join("")}</tr>${r("Spread", "spread")}${r("Over/under", "total")}${r(`${away} moneyline`, "mlAway", sign)}${r(`${home} moneyline`, "mlHome", sign)}</table></div><div class="gx-note">${esc([poolLine, d.odds?.by ? `Lines: ${d.odds.by}` : "Closing lines: nflverse"].filter(Boolean).join(" · "))}</div></section>`);
+    }
+    // team stats
+    if (d.ts?.away && d.ts?.home) {
+      const stats = [["Total yards", "yds"], ["Passing yards", "pass"], ["Rushing yards", "rush"], ["First downs", "fd"], ["3rd down", "third"], ["Turnovers", "to"], ["Penalties–yards", "pen"], ["Time of possession", "top"]];
+      sections.push(`<section><h3>Team stats</h3><div class="gx-scroll"><table><tr><th></th><th>${esc(away)}</th><th>${esc(home)}</th></tr>${stats.filter(([, k]) => d.ts.away[k] || d.ts.home[k]).map(([label, k]) => `<tr><td>${esc(label)}</td><td>${esc(d.ts.away[k] || "–")}</td><td>${esc(d.ts.home[k] || "–")}</td></tr>`).join("")}</table></div></section>`);
+    }
+    // leaders
+    if (d.lead) {
+      const card = (team, L) => `<div><strong>${esc(team)}</strong>${[["Passing", L?.pass], ["Rushing", L?.rush], ["Receiving", L?.rec]].filter(([, x]) => x).map(([label, x]) => `<div class="gx-leader"><span>${label}</span>${esc(x.n)}<em>${esc(x.v)}</em></div>`).join("")}</div>`;
+      sections.push(`<section><h3>Top players</h3><div class="gx-leaders">${card(away, d.lead.away)}${card(home, d.lead.home)}</div></section>`);
+    }
+    // officials
+    if (d.crew?.length) sections.push(`<section><h3>Officials</h3><div class="gx-crew">${d.crew.map(([pos, name]) => `<div><span>${esc(pos)}</span><strong>${esc(name)}</strong></div>`).join("")}</div></section>`);
+    extra.innerHTML = sections.join("");
+  });
 };
 function profileChartTooltip(context, html, compact = false) { let element = document.getElementById("profile-chart-tooltip"); if (!element) { element = document.createElement("div"); element.id = "profile-chart-tooltip"; document.body.appendChild(element); } const tooltip = context.tooltip; if (!tooltip || tooltip.opacity === 0 || !tooltip.dataPoints?.length) { element.style.display = "none"; return; } element.className = `profile-chart-tooltip${compact ? " compact-game-tooltip" : ""}`; element.innerHTML = html(tooltip.dataPoints[0].dataIndex); element.style.display = "block"; element.onclick = event => { event.stopPropagation(); element.style.display = "none"; const under = document.elementFromPoint(event.clientX, event.clientY); if (under && under.tagName === "CANVAS") under.dispatchEvent(new MouseEvent("click", { clientX: event.clientX, clientY: event.clientY, bubbles: true })); };   /* Dec 10 (Jim): a tap on the tooltip where it covers the chart closes it and opens the bar underneath (on phones the big tooltip covers the lower bars) */ const rect = context.chart.canvas.getBoundingClientRect(), margin = 8, click = context.chart.$tooltipClickPoint, anchorX = click?.x ?? rect.left + tooltip.caretX, anchorY = click?.y ?? rect.top + tooltip.caretY, large = element.offsetWidth >= window.innerWidth * .72 || element.offsetHeight >= window.innerHeight * .72; const preferredLeft = anchorX + margin + element.offsetWidth <= window.innerWidth - margin ? anchorX + margin : anchorX - element.offsetWidth - margin, preferredTop = anchorY + margin + element.offsetHeight <= window.innerHeight - margin ? anchorY + margin : anchorY - element.offsetHeight - margin; const left = large ? (window.innerWidth - element.offsetWidth) / 2 : preferredLeft, top = large ? (window.innerHeight - element.offsetHeight) / 2 : preferredTop; element.style.left = `${Math.max(margin, Math.min(window.innerWidth - element.offsetWidth - margin, left))}px`; element.style.top = `${Math.max(margin, Math.min(window.innerHeight - element.offsetHeight - margin, top))}px`; }
 function profileWeekLabel(week) { const value = String(week || ""), lower = value.toLowerCase(); return lower === "super bowl" ? "Super Bowl" : lower === "playoffs" ? "Playoffs" : lower.startsWith("round") ? `Round ${value.match(/\d+/)?.[0] || ""}`.trim() : `W${value}`; }
