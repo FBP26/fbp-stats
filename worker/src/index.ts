@@ -1050,34 +1050,57 @@ const sendAdministratorPushOnce = async (env: Env, eventType: string, deduplicat
   }
 };
 
+// Who still owes picks. Used by both the phone push and the owner's email so they always agree (Jim, Dec 10).
+// names: played last week (the latest finalized week) and not in yet. alsoOut: played earlier this season but not
+// last week, and not in yet. Playoff Rounds 2+ use the players still alive instead.
 const missingPicksFromPriorWeek = async (
   db: D1Database,
   week: Record<string, unknown>,
-): Promise<{ names: string[]; expectedCount: number }> => {
-  const previousWeek = await db.prepare(
-    `SELECT id FROM weeks
-     WHERE season = ? AND phase = ? AND week < ? AND status = 'finalized'
-     ORDER BY week DESC LIMIT 1`,
-  ).bind(week.season, week.phase, week.week).first<{ id: number }>();
-  if (!previousWeek) return { names: [], expectedCount: 0 };
-  const expected = await db.prepare(
-    `SELECT DISTINCT p.canonical_name AS name
-     FROM submissions s
-     JOIN players p ON p.id = s.player_id
-     WHERE s.week_id = ? AND s.superseded_at IS NULL
-     ORDER BY p.canonical_name COLLATE NOCASE`,
-  ).bind(previousWeek.id).all<{ name: string }>();
+): Promise<{ names: string[]; alsoOut: string[]; expectedCount: number; lastLabel: string }> => {
   const submitted = await db.prepare(
     `SELECT DISTINCT p.canonical_name AS name
      FROM submissions s
      JOIN players p ON p.id = s.player_id
      WHERE s.week_id = ? AND s.superseded_at IS NULL`,
   ).bind(week.id).all<{ name: string }>();
-  const expectedNames = [...new Set(expected.results.map((player) => player.name))];
-  const submittedNames = new Set(submitted.results.map((player) => player.name.toLocaleLowerCase()));
+  const submittedNames = new Set((submitted.results || []).map((player) => player.name.toLocaleLowerCase()));
+  if (String(week.phase) === "PLAYOFFS" && Number(week.week) > 1) {
+    const state = await playoffRevealState(db, week);
+    return { names: state.waitingOn, alsoOut: [], expectedCount: state.waitingOn.length + state.submitted.length, lastLabel: "" };
+  }
+  const previousWeek = await db.prepare(
+    `SELECT id, phase, week FROM weeks
+     WHERE season = ? AND status = 'finalized' AND id <> ?
+       AND ((phase = ? AND week < ?) OR (? = 'PLAYOFFS' AND phase = 'REGULAR_SEASON'))
+     ORDER BY CASE WHEN phase = 'PLAYOFFS' THEN 1 ELSE 0 END DESC, week DESC LIMIT 1`,
+  ).bind(week.season, week.id, week.phase, week.week, week.phase).first<{ id: number; phase: string; week: number }>();
+  if (!previousWeek) return { names: [], alsoOut: [], expectedCount: 0, lastLabel: "" };
+  const [lastWeek, season] = await Promise.all([
+    db.prepare(
+      `SELECT DISTINCT p.canonical_name AS name
+       FROM submissions s
+       JOIN players p ON p.id = s.player_id
+       WHERE s.week_id = ? AND s.superseded_at IS NULL
+       ORDER BY p.canonical_name COLLATE NOCASE`,
+    ).bind(previousWeek.id).all<{ name: string }>(),
+    db.prepare(
+      `SELECT DISTINCT p.canonical_name AS name
+       FROM submissions s
+       JOIN players p ON p.id = s.player_id
+       JOIN weeks w ON w.id = s.week_id
+       WHERE w.season = ? AND w.phase = 'REGULAR_SEASON' AND s.superseded_at IS NULL
+       ORDER BY p.canonical_name COLLATE NOCASE`,
+    ).bind(week.season).all<{ name: string }>(),
+  ]);
+  const expectedNames = [...new Set((lastWeek.results || []).map((player) => player.name))];
+  const expectedLower = new Set(expectedNames.map((name) => name.toLocaleLowerCase()));
+  const alsoOut = [...new Set((season.results || []).map((player) => player.name))]
+    .filter((name) => !expectedLower.has(name.toLocaleLowerCase()) && !submittedNames.has(name.toLocaleLowerCase()));
   return {
     names: expectedNames.filter((name) => !submittedNames.has(name.toLocaleLowerCase())),
+    alsoOut,
     expectedCount: expectedNames.length,
+    lastLabel: periodLabel(previousWeek.phase, previousWeek.week),
   };
 };
 
@@ -1089,7 +1112,7 @@ const dispatchWeekPushNotifications = async (env: Env, week: Record<string, unkn
   const picksDueCheckpoints = picksDueReminderCheckpoints(now, games, String(week.status));
   const missingPicks = picksDueCheckpoints.length
     ? await missingPicksFromPriorWeek(env.DB, week)
-    : { names: [], expectedCount: 0 };
+    : { names: [], alsoOut: [], expectedCount: 0, lastLabel: "" };
   const current = await buildCurrentWeek(env.DB, week);
   const players = (Array.isArray(current.players) ? current.players as JsonObject[] : []).sort((left, right) =>
     Number(right.total || 0) - Number(left.total || 0)
@@ -1192,7 +1215,7 @@ const dispatchWeekPushNotifications = async (env: Env, week: Record<string, unkn
       const queued = await env.DB.prepare("INSERT INTO push_deliveries(device_id,week_id,event_type,deduplication_key,status) VALUES(?,?,?,?, 'queued') ON CONFLICT(device_id,deduplication_key) DO NOTHING")
         .bind(device.id, week.id, "picksDue", key).run();
       if (!queued.meta.changes) continue;
-      const body = `${missingPicks.names.length} of ${missingPicks.expectedCount} expected entries are missing: ${missingPicks.names.join(", ")}.`;
+      const body = `${missingPicks.names.length} of ${missingPicks.expectedCount} expected entries are missing: ${missingPicks.names.join(", ")}.${missingPicks.alsoOut.length ? ` Also not in (played earlier this season): ${missingPicks.alsoOut.join(", ")}.` : ""}`;
       const sent = await sendWebPush({ endpoint: String(device.endpoint), p256dh: String(device.p256dh), auth: String(device.auth) }, {
         title: `FBP Week ${week.week}: ${missingPicks.names.length} missing picks (${minutesBeforeKickoff} min)`,
         body,
@@ -2790,29 +2813,23 @@ const sendMissingPicksEmail = async (env: Env): Promise<void> => {
   for (const larger of MISSING_PICKS_CHECKPOINTS.filter((value) => value > checkpoint)) {
     await claimOpsFlag(env, `missing-picks:${week.season}:${week.phase}:${week.week}:${larger}`);
   }
-  const [played, submitted] = await Promise.all([
-    env.DB.prepare(
-      `SELECT DISTINCT p.canonical_name AS name FROM submissions s JOIN players p ON p.id = s.player_id JOIN weeks w ON w.id = s.week_id
-       WHERE w.season = ? AND w.phase = 'REGULAR_SEASON' AND s.superseded_at IS NULL ORDER BY p.canonical_name COLLATE NOCASE`,
-    ).bind(week.season).all<{ name: string }>(),
+  const [summary, submitted] = await Promise.all([
+    missingPicksFromPriorWeek(env.DB, week),
     env.DB.prepare(
       `SELECT DISTINCT p.canonical_name AS name FROM submissions s JOIN players p ON p.id = s.player_id
        WHERE s.week_id = ? AND s.superseded_at IS NULL ORDER BY p.canonical_name COLLATE NOCASE`,
     ).bind(week.id).all<{ name: string }>(),
   ]);
   const submittedNames = (submitted.results || []).map((row) => row.name);
-  const done = new Set(submittedNames.map((name) => name.toLocaleLowerCase()));
-  // Playoff Rounds 2+: who still matters is the players still alive; Round 1 uses everyone from the regular season.
-  const missing = String(week.phase) === "PLAYOFFS" && Number(week.week) > 1
-    ? (await playoffRevealState(env.DB, week)).waitingOn
-    : (played.results || []).map((row) => row.name).filter((name) => !done.has(name.toLocaleLowerCase()));
+  const missing = summary.names;
   const label = periodLabel(week.phase, week.week);
   const subject = `FBP ${label}: ${missing.length} ${missing.length === 1 ? "player hasn't" : "players haven't"} submitted (first kickoff in ${Math.round(minutes)} min)`;
   const body = [
     `${label} picks, ${Math.round(minutes)} minutes before the first kickoff.`,
     "",
-    `Not submitted yet (${missing.length}): ${missing.join(", ") || "everyone is in"}`,
+    `Not submitted yet (${missing.length}${summary.expectedCount ? ` of ${summary.expectedCount}${summary.lastLabel ? ` who played ${summary.lastLabel}` : " still alive"}` : ""}): ${missing.join(", ") || "everyone is in"}`,
     "",
+    ...(summary.alsoOut.length ? [`Also not in (${summary.alsoOut.length}, played earlier this season): ${summary.alsoOut.join(", ")}`, ""] : []),
     `Submitted (${submittedNames.length}): ${submittedNames.join(", ") || "none yet"}`,
     "",
     `Admin page: ${env.PUBLIC_API_URL || "https://fbp-api.fbp-api-worker.workers.dev"}/admin`,
