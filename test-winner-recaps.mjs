@@ -36,7 +36,7 @@ for (const week of index.weeks) {
     assert.equal(new Set(frame.players.map(player => player.name)).size, frame.players.length, `Week ${week.week} race frames cannot duplicate players.`);
     assert.ok(frame.players.every(player => Number.isFinite(Number(player.winProbability)) && Number(player.winProbability) >= 0), `Week ${week.week} race probabilities must be non-negative numbers.`);
     const probabilityTotal = frame.players.reduce((total, player) => total + Number(player.winProbability), 0);
-    assert.ok(probabilityTotal > 0 && probabilityTotal <= 100.05, `Week ${week.week} race probabilities must be bounded after two-decimal rounding.`);
+    assert.ok(probabilityTotal > 0 && probabilityTotal <= 100 + 0.005 * frame.players.length + 1e-9, `Week ${week.week} race probabilities must be bounded after two-decimal rounding.`);
   }
   const finalFrame = data.raceSnapshots.at(-1);
   if ((finalFrame.gameState || []).length && finalFrame.gameState.every(isFinal)) {
