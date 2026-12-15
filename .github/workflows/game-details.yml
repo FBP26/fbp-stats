@@ -34,6 +34,11 @@ jobs:
             git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
             git add data/game-details
             git commit -m "Update game details"
-            git pull --rebase
-            git push
+            # Other jobs push to main often; retry the rebase + push a few times instead of failing on a race.
+            for attempt in 1 2 3 4 5; do
+              git pull --rebase && git push && exit 0
+              echo "Push attempt $attempt lost a race; retrying."
+              sleep $((attempt * 10))
+            done
+            exit 1
           fi
