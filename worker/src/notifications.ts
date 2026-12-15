@@ -190,6 +190,6 @@ export const seasonRankMovementSummary = (
   const record = `${after.wins}-${after.losses}`;
   if (!before) return `${after.name} enters the standings in ${ordinal(after.rank)} place (${record}).`;
   if (after.rank < before.rank) return `${after.name} jumps from ${ordinal(before.rank)} to ${ordinal(after.rank)} place in the standings (${record}).`;
-  if (after.rank > before.rank) return `${after.name} drops from ${ordinal(before.rank)} pace to ${ordinal(after.rank)} place in the standings (${record}).`;
+  if (after.rank > before.rank) return `${after.name} drops from ${ordinal(before.rank)} place to ${ordinal(after.rank)} place in the standings (${record}).`;
   return `${after.name} holds ${ordinal(after.rank)} place in the standings (${record}).`;
 };

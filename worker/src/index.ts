@@ -5,7 +5,7 @@ import { leaderPushSummary, maskNotificationDestination, normalizeNotificationDe
 import { sendWebPush, type PushSubscriptionRecord } from "./web-push";
 import { handleAdmin } from "./admin";
 import { PLAYOFF_ROUNDS, periodLabel, playoffRound, playoffStandings, playoffWinners, type PlayoffRoundInput } from "./playoffs";
-import { balanceCents, balanceIndex, buildChampionEmail, buildPlayoffWinnerEmail, buildWinnerEmail, chargePlayoffEntries, settlePlayoffPrize, settleSeasonChampion, loadSeasonRows, money, publicSheetRows, settleFinalizedWeek, type WeekArchive } from "./payouts";
+import { balanceCents, balanceIndex, buildChampionEmail, buildPlayoffWinnerEmail, buildWinnerEmail, chargePlayoffEntries, settlePlayoffPrize, settleSeasonChampion, loadSeasonRows, money, normalizeName, publicSheetRows, rankArchive, settleFinalizedWeek, type WeekArchive } from "./payouts";
 
 interface Env {
   DB: D1Database;
@@ -2147,8 +2147,8 @@ const weeklyResultSummary = (players: JsonObject[], followedName: string, season
   const headline = followed
     ? `${followed.name}: ${followedRecord} this week · #${followedIndex + 1} in the pool. ${winner?.name || "The leader"} won ${winnerRecord}.`
     : `${winner?.name || "The leader"} won the week at ${winnerRecord}.`;
-  const before = seasonStandings?.before.find((standing) => standing.name.toLowerCase() === followedName.toLowerCase()) || null;
-  const after = seasonStandings?.after.find((standing) => standing.name.toLowerCase() === followedName.toLowerCase()) || null;
+  const before = seasonStandings?.before.find((standing) => normalizeName(standing.name) === normalizeName(followedName)) || null;
+  const after = seasonStandings?.after.find((standing) => normalizeName(standing.name) === normalizeName(followedName)) || null;
   return `${headline}\n${seasonRankMovementSummary(before, after)}`;
 };
 
@@ -2166,23 +2166,11 @@ const scoreArchivedSeason = async (
   const before = new Map<string, { name: string; wins: number; losses: number }>();
   const after = new Map<string, { name: string; wins: number; losses: number }>();
   const addScores = (target: Map<string, { name: string; wins: number; losses: number }>, payload: JsonObject): void => {
-    const games = Array.isArray(payload.games) ? payload.games.map((game) => ({
-      favorite: String((game as JsonObject).favorite || ""),
-      underdog: String((game as JsonObject).underdog || ""),
-      spread: Number((game as JsonObject).spread),
-      status: String((game as JsonObject).status || "PREGAME") as ScoringGame["status"],
-      favoriteScore: Number((game as JsonObject).favoriteScore),
-      underdogScore: Number((game as JsonObject).underdogScore),
-    })) : [];
-    const cards = Array.isArray(payload.submissions) ? payload.submissions.map((submission) => ({
-      name: String((submission as JsonObject).name || ""),
-      weekName: String((submission as JsonObject).weekName || ""),
-      picks: Array.isArray((submission as JsonObject).picks) ? ((submission as JsonObject).picks as unknown[]).map(String) : [],
-      bestBet: String((submission as JsonObject).bestBet || ""),
-      tiebreaker: Number((submission as JsonObject).tiebreaker),
-    })).filter((card) => card.name && card.picks.length === games.length) : [];
-    scoreWeekWithoutProbabilities(cards, games, Number(payload.actualTiebreaker)).forEach((player) => {
-      const key = player.name.toLowerCase();
+    // rankArchive keeps one card per player (latest resubmission) and normalizes team codes,
+    // so duplicate submissions in an archive cannot inflate a season record.
+    rankArchive(payload as unknown as WeekArchive).forEach((player) => {
+      const key = normalizeName(player.name);
+      if (!key) return;
       const record = target.get(key) || { name: player.name, wins: 0, losses: 0 };
       record.wins += player.wins;
       record.losses += player.losses;

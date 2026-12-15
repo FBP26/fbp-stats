@@ -71,7 +71,7 @@ test("weekly result is eligible only after finalization", () => {
 test("weekly result rank movement uses the completed season record", () => {
   assert.equal(
     seasonRankMovementSummary({ name: "Mel", rank: 8, wins: 27, losses: 28 }, { name: "Mel", rank: 16, wins: 34, losses: 37 }),
-    "Mel drops from 8th pace to 16th place in the standings (34-37).",
+    "Mel drops from 8th place to 16th place in the standings (34-37).",
   );
   assert.equal(
     seasonRankMovementSummary({ name: "Mel", rank: 19, wins: 27, losses: 28 }, { name: "Mel", rank: 12, wins: 34, losses: 37 }),
