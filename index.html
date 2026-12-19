@@ -2659,7 +2659,7 @@ function websiteCachedExactPathCounts(data, forced = {}) {
   }
   return websiteExactPathCache.get(key);
 }
-const WEBSITE_ODDS_WORKER_FUNCTIONS = [websiteWeekInsights, websiteCalculationScenarioIndexes, websiteGameStatus, websiteGameWinner, websiteNormalCdf, websiteGameOutcomeProbabilities, websiteAnalysisData, websiteScenarioOutcomes, websiteTiebreakDistribution, websiteScenarioShares, websiteSampleScenarioIndexes, websiteConditionalProbabilities, canonicalGameTeam, sameGameTeam, favoriteScore, underdogScore];
+const WEBSITE_ODDS_WORKER_FUNCTIONS = [websiteFinishedOrder, websiteHistoryState, websiteHistoryImpacts, websiteWeekInsights, websiteCalculationScenarioIndexes, websiteGameStatus, websiteGameWinner, websiteNormalCdf, websiteGameOutcomeProbabilities, websiteAnalysisData, websiteScenarioOutcomes, websiteTiebreakDistribution, websiteScenarioShares, websiteSampleScenarioIndexes, websiteConditionalProbabilities, canonicalGameTeam, sameGameTeam, favoriteScore, underdogScore];
 let websiteOddsWorker = null, websiteOddsWorkerJob = 0;
 const websiteOddsWorkerJobs = new Map();
 function websiteOddsWorkerInstance() {
@@ -2673,6 +2673,7 @@ function websiteOddsWorkerInstance() {
       `self.onmessage = event => {
         const { id, data, limit, mode, kind } = event.data;
         websiteScenarioMode = mode;
+        if (kind === "history") { try { self.postMessage({ id, ok: true, insights: websiteHistoryImpacts(data, event.data.known || {}) }); } catch (error) { self.postMessage({ id, ok: false, error: String(error && error.message || error) }); } return; }
         if (kind === "insights") { try { self.postMessage({ id, ok: true, insights: websiteWeekInsights(websiteAnalysisData(data)) }); } catch (error) { self.postMessage({ id, ok: false, error: String(error && error.message || error) }); } return; }
         try {
           const probabilities = websiteConditionalProbabilities(websiteAnalysisData(data), {}, limit);
@@ -2782,7 +2783,6 @@ function websiteWeekInsights(data) {
   });
   // Dec 19 (Jim): per-player impact for every game, shown under each pick when a row is tapped.
   // Remaining games: chance if their pick covers minus chance if it doesn't. Finished games: chance now minus chance had the other side covered.
-  const current = players.map((player, playerIndex) => totalWeight ? playerWin[playerIndex] / totalWeight : 0);
   const impacts = {};
   players.forEach(player => { impacts[player.name] = data.games.map(() => null); });
   games.forEach(({ game, index }, position) => {
@@ -2795,14 +2795,42 @@ function websiteWeekInsights(data) {
       else if (pick === String(game.underdog).toUpperCase()) impacts[player.name][index] = -lift;
     });
   });
-  data.games.forEach((game, index) => {
-    const winner = websiteGameWinner(data, index);
-    if (!winner || winner === "PUSH") return;
-    const other = String(winner).toUpperCase() === String(game.favorite).toUpperCase() ? game.underdog : game.favorite;
-    const flipped = websiteConditionalProbabilities(data, { [index]: other }, WEBSITE_EXACT_CALCULATION_LIMIT);
-    players.forEach((player, playerIndex) => { impacts[player.name][index] = current[playerIndex] - (flipped[playerIndex] || 0) / 100; });
-  });
   return { swing, needs, impacts, gamesLeft: games.length };
+}
+// Dec 19 (Jim): finished games are scored in the order they were played: each one's share is how much the player's
+// chance changed when that game went final. Every state is "these games final, everything else not yet played", so the
+// numbers never change once a game is final (each phone works them out once and remembers them).
+function websiteFinishedOrder(data) {
+  return data.games.map((game, index) => ({ game, index, winner: websiteGameWinner(data, index) }))
+    .filter(item => item.winner !== null)
+    .sort((left, right) => (Date.parse(left.game.kickoff || left.game.startTime || "") || 0) - (Date.parse(right.game.kickoff || right.game.startTime || "") || 0) || left.index - right.index);
+}
+function websiteHistoryState(data, decided) {
+  const reset = index => !decided.has(index);
+  return {
+    ...data,
+    games: data.games.map((game, index) => reset(index) ? { ...game, espnStatus: "PRE", status: "PRE", state: "PRE", statusText: "", period: "", clock: "", possession: "" } : game),
+    favoriteScores: data.favoriteScores.map((value, index) => reset(index) ? "" : value),
+    underdogScores: data.underdogScores.map((value, index) => reset(index) ? "" : value),
+    actualTiebreaker: reset(data.games.length - 1) ? "" : data.actualTiebreaker,
+  };
+}
+function websiteHistoryImpacts(data, known = {}) {
+  const order = websiteFinishedOrder(data), players = data.players || [];
+  const states = {}, chances = [];
+  for (let step = 0; step <= order.length; step++) {
+    const prefix = order.slice(0, step), key = prefix.map(item => `${item.index}:${item.winner}`).join("|") || "start";
+    let values = known[key];
+    if (!values) values = [...websiteConditionalProbabilities(websiteHistoryState(data, new Set(prefix.map(item => item.index))), {}, WEBSITE_EXACT_CALCULATION_LIMIT)];
+    states[key] = values;
+    chances.push(values);
+  }
+  const impacts = {};
+  players.forEach((player, playerIndex) => {
+    impacts[player.name] = data.games.map(() => null);
+    order.forEach((item, step) => { impacts[player.name][item.index] = ((chances[step + 1][playerIndex] || 0) - (chances[step][playerIndex] || 0)) / 100; });
+  });
+  return { impacts, states, finished: order.length };
 }
 function websiteNeedsText(need) {
   if (!need) return "";
@@ -2828,9 +2856,18 @@ function websiteLateNeeds(data) {
   if (!websiteLateNeedsCache.has(key)) {
     if (websiteLateNeedsCache.size > 10) websiteLateNeedsCache.clear();
     const analysis = websiteContenderPaths(data);
-    const plain = html => { const holder = document.createElement("div"); holder.innerHTML = html; return holder.textContent.replace(/\s+/g, " ").trim(); };
     const notes = {};
-    analysis.contenders.forEach(contender => { if (contender.paths?.length) notes[contender.player.name] = plain(websiteSimpleContenderNarrative(analysis, contender, 0)); });
+    const label = (game, outcome) => outcome === "PUSH" ? `${String(game.favorite).toUpperCase()}/${String(game.underdog).toUpperCase()} push` : String(outcome).toUpperCase();
+    const range = (low, high) => low === WEBSITE_TIEBREAK_MIN ? `${high} or under` : high === WEBSITE_TIEBREAK_MAX ? `${low} or over` : low === high ? `exactly ${low}` : `${low}–${high}`;
+    analysis.contenders.forEach(contender => {
+      if (!contender.paths?.length) return;
+      // Dec 19 (Jim): short form, e.g. "Needs DET + NE, tiebreak 527 or under"
+      const best = websiteBestPath(contender.paths);
+      const teams = analysis.scenarios.variable.map(({ game, index }) => label(game, best.outcomes[index]));
+      const routes = new Set(contender.paths.map(path => analysis.scenarios.variable.map(({ index }) => path.outcomes[index]).join("|"))).size;
+      const tiebreak = best.low != null && best.high != null ? `, tiebreak ${range(best.low, best.high)}` : "";
+      notes[contender.player.name] = `Needs ${teams.join(" + ")}${tiebreak}${routes > 1 ? ` · or ${routes - 1} other way${routes > 2 ? "s" : ""}` : ""}`;
+    });
     websiteLateNeedsCache.set(key, notes);
   }
   return websiteLateNeedsCache.get(key);
@@ -2851,17 +2888,41 @@ function websiteInsightsInWorker(data) {
 async function websiteLoadInsights(data) {
   const key = websiteProbabilitySignature(data, {});
   if (!websiteInsightsCache.has(key)) {
-    try { const stored = JSON.parse(localStorage.getItem("fbp-insights-cache-v5") || "null"); if (stored?.key === key) websiteInsightsCache.set(key, stored.insights); } catch {}
+    try { const stored = JSON.parse(localStorage.getItem("fbp-insights-cache-v6") || "null"); if (stored?.key === key) websiteInsightsCache.set(key, stored.insights); } catch {}
   }
   if (!websiteInsightsCache.has(key)) {
     try {
       const insights = await websiteInsightsInWorker(data);
       if (websiteInsightsCache.size > 20) websiteInsightsCache.clear();
       websiteInsightsCache.set(key, insights);
-      try { localStorage.setItem("fbp-insights-cache-v5", JSON.stringify({ key, insights })); } catch {}
+      try { localStorage.setItem("fbp-insights-cache-v6", JSON.stringify({ key, insights })); } catch {}
     } catch (error) { console.warn(`Swing games and paths are unavailable: ${error.message}`); return null; }
   }
   return websiteInsightsCache.get(key);
+}
+const WEBSITE_HISTORY_STORE_KEY = "fbp-history-states-v1";
+let websiteCurrentHistory = null;
+function websiteHistoryWeekKey(data) {
+  return JSON.stringify([data.season, data.week, (data.players || []).map(player => [player.name, player.picks, player.bestBet, player.tiebreaker]), data.favorites, data.underdogs, data.spreads]);
+}
+async function websiteLoadHistory(data) {
+  const weekKey = websiteHistoryWeekKey(data);
+  let store = null;
+  try { store = JSON.parse(localStorage.getItem(WEBSITE_HISTORY_STORE_KEY) || "null"); } catch {}
+  const known = store?.weekKey === weekKey ? store.states || {} : {};
+  const worker = websiteOddsWorkerInstance();
+  if (!worker) return null;
+  const id = ++websiteOddsWorkerJob;
+  const plainData = JSON.parse(JSON.stringify({ games: data.games, favorites: data.favorites, underdogs: data.underdogs, spreads: data.spreads, favoriteScores: data.favoriteScores, underdogScores: data.underdogScores, actualTiebreaker: data.actualTiebreaker, players: (data.players || []).map(player => ({ name: player.name, picks: player.picks, bestBet: player.bestBet, tiebreaker: player.tiebreaker })) }));
+  try {
+    const result = await new Promise((resolve, reject) => {
+      const timer = setTimeout(() => { if (websiteOddsWorkerJobs.delete(id)) reject(new Error("Finished-game impact took too long.")); }, 90000);
+      websiteOddsWorkerJobs.set(id, { insights: true, resolve: value => { clearTimeout(timer); resolve(value); }, reject: error => { clearTimeout(timer); reject(error); } });
+      worker.postMessage({ id, kind: "history", data: plainData, known, mode: websiteScenarioMode });
+    });
+    try { localStorage.setItem(WEBSITE_HISTORY_STORE_KEY, JSON.stringify({ weekKey, states: { ...known, ...result.states } })); } catch {}
+    return result;
+  } catch (error) { console.warn(`Finished-game impact is unavailable: ${error.message}`); return null; }
 }
 function websiteApplyInsights(insights) {
   websiteCurrentInsights = insights || null;
@@ -2878,7 +2939,7 @@ function websiteApplyInsights(insights) {
   });
   websiteShowNeedsRow();
 }
-// Dec 19 (Jim): keeps the grid's header row at the top of the screen and the Pool picks row at the bottom while the page scrolls.
+// Dec 19 (Jim): keeps the Pool picks row at the bottom of the screen while the page scrolls (the header is not pinned).
 let websiteGridEdgeFrame = 0;
 function websiteStickGridEdges() {
   websiteGridEdgeFrame = 0;
@@ -2889,9 +2950,7 @@ function websiteStickGridEdges() {
   const rect = table.getBoundingClientRect();
   const headHeight = head ? head.offsetHeight * scale : 0, footHeight = foot ? foot.offsetHeight * scale : 0;
   const room = Math.max(0, rect.height - headHeight - footHeight);
-  const headShift = Math.min(room, Math.max(0, -rect.top)) / scale;
   const footShift = -Math.min(room, Math.max(0, rect.bottom - innerHeight)) / scale;
-  head?.querySelectorAll("th").forEach(cell => { cell.style.transform = headShift ? `translateY(${headShift}px)` : ""; });
   foot?.querySelectorAll("td").forEach(cell => { cell.style.transform = footShift ? `translateY(${footShift}px)` : ""; });
 }
 function websiteQueueGridEdges() { if (!websiteGridEdgeFrame) websiteGridEdgeFrame = requestAnimationFrame(websiteStickGridEdges); }
@@ -2943,7 +3002,10 @@ function websiteShowNeedsRow() {
   const name = selected.dataset.weekPlayer;
   let late = null;
   try { late = websiteCurrentWeekData ? websiteLateNeeds(websiteCurrentWeekData) : null; } catch (error) { console.warn(error.message); }
-  const need = websiteCurrentInsights?.needs?.[name], impacts = websiteCurrentInsights?.impacts?.[name];
+  const need = websiteCurrentInsights?.needs?.[name];
+  const remainingImpacts = websiteCurrentInsights?.impacts?.[name], finishedImpacts = websiteCurrentHistory?.impacts?.[name];
+  const finishedCount = websiteCurrentWeekData ? websiteFinishedOrder(websiteCurrentWeekData).length : 0;
+  const impacts = remainingImpacts && (finishedImpacts || !finishedCount) ? remainingImpacts.map((value, index) => finishedImpacts?.[index] ?? value) : null;
   const gameHeaders = [...table.querySelectorAll("thead th.pg-game:not(.pg-week-name)")];
   const firstGameColumn = gameHeaders[0]?.cellIndex ?? -1;
   const impactTotal = (impacts || []).reduce((total, value) => total + (value == null ? 0 : Math.abs(value)), 0);
@@ -2955,7 +3017,7 @@ function websiteShowNeedsRow() {
     const gameIndex = firstGameColumn >= 0 ? column - firstGameColumn : -1;
     if (selectedCell.classList.contains("pg-week-name")) {
       cell.className = "pg-needs-label";
-      cell.textContent = !websiteCurrentInsights ? "Working it out…" : need?.out ? "No winning paths left" : need?.won ? "Won the week" : need?.must?.length ? `Needs ${need.must.map(item => String(item.winner).toUpperCase()).join(", ")}` : "How much each game matters";
+      cell.textContent = !impacts ? "Working it out…" : need?.out ? "No winning paths left" : need?.won ? "Won the week" : need?.must?.length ? `Needs ${need.must.map(item => String(item.winner).toUpperCase()).join(", ")}` : "How much each game matters";
     } else if (gameIndex >= 0 && gameIndex < gameHeaders.length && impacts && impacts[gameIndex] != null) {
       // Dec 19 (Jim): each game's share of everything that has moved or can still move this player's chance, past games included (adds to 100%).
       const raw = impacts[gameIndex], share = impactTotal ? Math.abs(raw) * 100 / impactTotal : 0;
@@ -5441,7 +5503,11 @@ async function renderWebsiteWeekOne(currentWeekRequest = null, currentRaceReques
       await new Promise(resolve => setTimeout(resolve, 0));
     }
     if (!data.playoff?.picksHidden) { await websitePreparePlayersAsync(data); if (refreshGeneration !== websiteLiveRefreshGeneration) return; }
-    if (!data.playoff?.picksHidden && !liveView) websiteLoadInsights(data).then(insights => { if (refreshGeneration === websiteLiveRefreshGeneration && insights && document.querySelector("#week-one-table .picks-grid")) websiteApplyInsights(insights); });
+    if (!data.playoff?.picksHidden && !liveView) websiteLoadInsights(data).then(insights => {
+      if (refreshGeneration !== websiteLiveRefreshGeneration || !insights || !document.querySelector("#week-one-table .picks-grid")) return;
+      websiteApplyInsights(insights);
+      websiteLoadHistory(data).then(history => { if (refreshGeneration === websiteLiveRefreshGeneration && history) { websiteCurrentHistory = history; websiteShowNeedsRow(); } });
+    });
     if (!data.completedWeekArchive && !data.playoff) storeWebsiteRaceSnapshot(data);
     if (!data.completedWeekArchive) websiteWriteCurrentWeekCache(data);
     if (liveView) {
