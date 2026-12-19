@@ -5598,7 +5598,7 @@ function renderWebsiteWeekOneGridClean(data) {
     const knockedOut = row.pathsToVictory === 0 && !(data.games || []).every(game => ["POST", "FINAL", "COMPLETED"].includes(websiteGameStatus(game)));
     html += `<tr tabindex="0" aria-selected="${selected}" data-week-player="${websiteEscapeHtml(row.name)}" class="${selected ? "website-row-selected" : ""}${knockedOut ? " pg-out" : ""}"><td class="pg-player">${row.name}</td><td class="pg-sum-cell pg-week-name">${row.weekName || ""}</td><td class="pg-sum-cell pg-w">${row.wins ?? ""}</td><td class="pg-sum-cell pg-l">${row.losses ?? ""}</td><td class="pg-sum-cell">${websiteWinPercentText(row.winPercent)}</td><td class="pg-sum-cell">${row.winProbability || ""}</td><td class="pg-sum-cell">${row.pathsToVictory ?? ""}</td>`;
     const bestBetIndex = row.picks.findIndex(pick => pick === row.bestBet);
-    row.picks.forEach((pick, index) => { html += `<td class="${websiteWeekOnePickClass(data, index, pick)}${index === bestBetIndex ? " pg-bb-pick" : ""}"${index === bestBetIndex ? ' title="Best Bet"' : ""}>${displayTeam(pick, index)}</td>`; });
+    row.picks.forEach((pick, index) => { html += `<td class="${websiteWeekOnePickClass(data, index, pick)}${index === bestBetIndex ? " pg-bb-pick" : ""}"${index === bestBetIndex ? ' aria-label="Best Bet"' : ""}>${displayTeam(pick, index)}</td>`; });
     const bestBetClass = bestBetIndex < 0 ? "pg-bb-none" : websiteWeekOnePickClass(data, bestBetIndex, row.bestBet).replace("pg-pick", "pg-bb");
     html += `<td class="${bestBetClass}">${bestBetIndex < 0 ? row.bestBet || "" : displayTeam(row.bestBet, bestBetIndex)}</td><td class="pg-sum-cell">${row.tiebreaker || ""}</td></tr>`;
   });
