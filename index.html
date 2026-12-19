@@ -366,6 +366,7 @@
   .name-guess { margin-top: 14px; padding: 18px; background: var(--panel); border: 1px solid var(--border); border-radius: 8px; }
   .name-guess h4 { margin: 0 0 4px; color: var(--accent); font: 11px Arial, sans-serif; letter-spacing: 1px; text-transform: uppercase; }
   .name-guess .name-dossier-grid { margin-top: 10px; }
+  .name-talk { margin: 6px 0 18px; font-size: 17px; line-height: 1.5; }
   .name-fun { display: grid; gap: 14px; margin-top: 14px; }
   .name-fun .week-name-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
   .name-fun .week-name-columns:empty { display: none; }
@@ -7929,7 +7930,7 @@ function websiteFillNameGuess(host, name) {
     const p = all[name];
     if (!p) { box.innerHTML = `<h4>Playful guesses</h4><p class="analysis-note">Not enough week names yet to guess who ${websiteEscapeHtml(name)} is in real life.</p>`; return; }
     const rows = [["Age", p.age], ["Occupation", p.job], ["Salary", p.salary], ["Roots", p.home], ["Football heart", p.football], ["Pop culture diet", p.culture], ["Group-chat role", p.role]].filter(([, v]) => v);
-    box.innerHTML = `<h4>Who ${websiteEscapeHtml(name)} might be in real life</h4><p class="analysis-note">Playful guesses from their week names and the teams they pick for and against, not facts.</p><div class="name-dossier-grid">${rows.map(([k, v]) => `<div class="week-name-fact"><strong>${k}</strong><p>${websiteEscapeHtml(v)}</p></div>`).join("")}</div>`;
+    box.innerHTML = `${p.talk ? `<h4>What ${websiteEscapeHtml(name)} usually posts about</h4><p class="name-talk">${websiteEscapeHtml(p.talk)}</p>` : ""}<h4>Who ${websiteEscapeHtml(name)} might be in real life</h4><p class="analysis-note">Playful guesses from their week names and the teams they pick for and against, not facts.</p><div class="name-dossier-grid">${rows.map(([k, v]) => `<div class="week-name-fact"><strong>${k}</strong><p>${websiteEscapeHtml(v)}</p></div>`).join("")}</div>`;
   });
 }
 function renderProfileWeekNames(name, playerId, hostId = "names-week-name-analysis") {
