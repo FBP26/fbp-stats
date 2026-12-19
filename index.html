@@ -380,7 +380,6 @@
   .name-receipts { margin: 0; padding: 4px 10px 8px 24px; max-height: 260px; overflow: auto; font-size: 13px; line-height: 1.45; }
   .name-receipts li small { margin-left: 6px; color: var(--muted, #888); font-size: 11px; white-space: nowrap; }
   .name-guess > .name-proof { margin-top: 14px; }
-  .name-memorial { margin: 0 0 16px; padding: 12px 16px; border-left: 3px solid var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent); font-size: 16px; font-style: italic; }
   .name-row-proof > summary { list-style: none; cursor: pointer; }
   .name-row-proof > summary::-webkit-details-marker { display: none; }
   .name-row-proof > summary strong::before { content: "▸ "; color: var(--muted, #888); font-size: 11px; }
@@ -7975,7 +7974,7 @@ function websiteFillNameGuess(host, name, rows = []) {
       else if (key && ev[key]) proof = receipt("Names behind this", match(ev[key]));
       return `<div class="week-name-fact"><strong>${k}</strong><p>${esc(v)}</p>${proof}</div>`;
     };
-    box.innerHTML = `${p.memorial ? `<p class="name-memorial">${esc(p.memorial)}</p>` : ""}${p.talk ? `<h4>What ${esc(name)} usually posts about</h4><p class="name-talk">${esc(p.talk)}</p>${topicHtml}` : ""}<h4>Who ${esc(name)} might be in real life</h4><p class="analysis-note">Playful guesses from all ${names.length} of their week names and the teams they pick for and against, not facts. Open any “Names behind this” to see the receipts.</p><div class="name-dossier-grid">${rowsOut.map(cell).join("")}</div>${allNames}`;
+    box.innerHTML = `${p.talk ? `<h4>What ${esc(name)} usually posts about</h4><p class="name-talk">${esc(p.talk)}</p>${topicHtml}` : ""}<h4>Who ${esc(name)} might be in real life</h4><p class="analysis-note">Playful guesses from all ${names.length} of their week names and the teams they pick for and against, not facts. Open any “Names behind this” to see the receipts.</p><div class="name-dossier-grid">${rowsOut.map(cell).join("")}</div>${allNames}`;
   });
 }
 function renderProfileWeekNames(name, playerId, hostId = "names-week-name-analysis") {

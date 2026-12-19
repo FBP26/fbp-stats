@@ -6,13 +6,9 @@
   "home": "Grew up in Germany (“we are the champions of the world,” FC Bayern Munich), now in Florida. Hurricane Irma, St. Augustine, Jacksonville and “we still have 86” all point to the Sunshine State.",
   "football": "A Dolphins man: Miami is the team he backs most beyond what the pool does, and Buffalo is the team he goes against most.",
   "culture": "Soccer before football. The World Cup and Oktoberfest beer get as many names as the NFL.",
-  "role": "The pool's travel correspondent, and this season its toughest competitor: Gary Strong, counting every day since his transplant.",
-  "talk": "This season he's been sharing his bone marrow transplant journey with the pool: mobilization, “Enough stem cells to count in one collection!,” “Stem Cells Are In!,” and then counting the days since (“Day 27 Gary Strong💪,” “49 Days After”). Before that, travel postcards: cruises, Las Vegas, Munich and Oktoberfest, Portugal, Paris, Switzerland, the Georgia mountains, the Keys and boating around Florida. Plus Dolphins cheering (“Aqua & Orange”), Bayern Munich and the World Cup, Santa and St. Nicholas wishes every December, his little dog Fritz, and honest moaning about his picks (“It's December and I haven't won a dime”).",
+  "role": "The pool's travel correspondent: every week is a postcard from somewhere new.",
+  "talk": "Travel postcards first: cruises, Las Vegas, Munich and Oktoberfest, Portugal, Paris, Switzerland, the Georgia mountains, the Keys and boating around Florida. Then Dolphins cheering (“Aqua & Orange”), Bayern Munich and the World Cup, Santa and St. Nicholas wishes every December, his little dog Fritz, and honest moaning about his picks (“It's December and I haven't won a dime”).",
   "topics": [
-   [
-    "Transplant journey",
-    "stem cell|mobilization|^day \\d|days after|gary strong|good news and bad news|in the midst|clock is ticking"
-   ],
    [
     "Travel",
     "vegas|cruis|munich|europ|paris|portugal|switzerland|mexico|brazil|canada|mountain|ga\\b|georgia|keys|key lago|islamorada|naples|st\\.? augustine|daytona|nashville|tennessee|orlando|boating|sailing|long island|blue ridge|pokes peak|from .* with love|on the road"
@@ -611,12 +607,8 @@
   "football": "Eagles above all. He goes against Dallas most, which is the most Philadelphia thing possible.",
   "culture": "Classic novels, Philly sports radio and Silver Linings Playbook.",
   "role": "The literary one. His names read like a book club handout.",
-  "talk": "Themed seasons. One year every name is a forgotten Eagles quarterback (Rodney Peete, Ty Detmer, Bobby Hoying); other years it's craft beers, infectious diseases, kids' TV shows, absurd celebrity baby names, old NFL kickers, quotes from Kurt Vonnegut, Fitzgerald and Hemingway, or random Amazon products. Between themes: Eagles grievances, Philly landmarks and Latin (“Kelly delenda est”). This season is a tribute to Brianna: each week name is a line that was written about her life and her names.",
+  "talk": "Themed seasons. One year every name is a forgotten Eagles quarterback (Rodney Peete, Ty Detmer, Bobby Hoying); other years it's craft beers, infectious diseases, kids' TV shows, absurd celebrity baby names, old NFL kickers, quotes from Kurt Vonnegut, Fitzgerald and Hemingway, or random Amazon products. Between themes: Eagles grievances, Philly landmarks and Latin (“Kelly delenda est”).",
   "topics": [
-   [
-    "Tribute to Brianna",
-    "brianna|the archive contains|family clue|best roots|39\\.0 characters|estimated across|of 222 names|football \\(7\\)|of 85\\)|196 different names|closest picks"
-   ],
    [
     "Eagles",
     "eagles|foles|sanchez|reid|kelly|mccoy|detmer|peete|hoying|pederson|barkley|wing bowl|desean"
@@ -1086,13 +1078,14 @@
   ]
  },
  "Brianna": {
-  "age": "Grew up with Sesame Street and Friends, and treasured her anniversaries (“16th anniversary,” “7 years down”).",
-  "job": "A curious, clever mind: science jokes (“A neutron walks into a bar...”) and statistics puns sat right beside Dumbledore quotes.",
-  "home": "Philadelphia suburbs. The Eagles were her pick in 180 of 190 chances, a true Philly heart, with the Phillies right behind.",
+  "age": "Born in the early 1990s. Harry Potter, The Big Bang Theory (“Soft kitty, warm kitty”) and How I Met Your Mother.",
+  "job": "Scientist or lab tech (“A neutron walks into a bar...”), or a librarian who loves Dumbledore quotes.",
+  "salary": "About $75,000. Married to Ron, with a household that follows Philadelphia sports.",
+  "home": "Philadelphia area, married to Ron. She backs the Eagles more than anything else.",
   "football": "Eagles and Bills. She goes against the Lions most.",
-  "culture": "Harry Potter, Friends, The Big Bang Theory, Grey's Anatomy, children's books and good craft beer.",
-  "role": "The pool's storyteller: her names read like a scrapbook of quotes, beers, books and the people she loved.",
-  "talk": "Brianna's names were a joy to read: lines from the books and shows she loved (Harry Potter's Dumbledore and “I solemnly swear I am up to no good,” Friends' “Pivot!” and “How you doin',” The Big Bang Theory, Grey's Anatomy), favorite craft beers, Phillies and baseball quotes, and sweet storybook titles like “Puppy Play Care” and “Snowman Secret Service.” Above all she used the pool to mark the life she shared with family and close friends: celebrations, trips and the ordinary days that mattered. 196 different names in 222 weeks, and almost every one had a joke, a memory or a story behind it.",
+  "culture": "Harry Potter, The Big Bang Theory and fantasy novels.",
+  "role": "The quote collector: every name is a line from a book or show.",
+  "talk": "Quotes from books and TV: Harry Potter (Dumbledore, “I solemnly swear I am up to no good”), Friends (“Pivot!,” “Unagi,” “How you doin'”), The Big Bang Theory and Grey's Anatomy. Also craft beers, the Phillies and baseball quotes, children's-book-style titles (“Puppy Play Care,” “Snowman Secret Service”), her boys, and complaints about her picks (“Why am I so bad at this?”).",
   "topics": [
    [
     "Harry Potter",
@@ -1115,8 +1108,8 @@
     "phillies|baseball|babe ruth|red barber|ryan howard|turner"
    ],
    [
-    "Family and friends",
-    "boys|mom|mother|anniversary|family|wedding|birthday|baby|kids"
+    "Her picks",
+    "bad at this|probably be wrong|worst luck|life stinks|no help"
    ]
   ],
   "evidence": {
@@ -1131,8 +1124,7 @@
    "Best Bet most often: Philadelphia 26 weeks, Buffalo 26 weeks, Kansas City 22 weeks.",
    "Picks Philadelphia 78 more times than the pool does, over 190 of their games; also Buffalo (+36), Kansas City (+32).",
    "Picks against Detroit 24 more times than the pool does, over 179 games; also the Chargers (−23), Atlanta (−19)."
-  ],
-  "memorial": "In loving memory of Brianna. This season Ron has been entering what was written about her as his week names, one line each week, as a tribute."
+  ]
  },
  "M Price": {
   "age": "Born in the late 1980s. Step Brothers, Major League, Curb Your Enthusiasm (“pretty, pretty good”) and The Office.",
