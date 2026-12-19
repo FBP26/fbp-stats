@@ -590,11 +590,13 @@
   #week-one-table tr.pg-out td.pg-player { color: var(--muted); }
   #week-one-table tr.pg-out td.pg-player::after { content: " · out"; font-size: 9px; color: var(--danger); }
   #week-one-table th.pg-swing { box-shadow: inset 0 3px #ff9f1c; cursor: pointer; }
-  .swing-note-popover p { color: var(--text) !important; font-size: 12px !important; }
+  .swing-note-popover p { color: var(--text) !important; font-size: 12px !important; white-space: pre-line; }
   .swing-note-popover p + p { color: var(--muted) !important; font-size: 10px !important; }
   #week-one-table th.pg-swing::before { content: "SWING"; display: block; font-size: 8px; letter-spacing: .5px; color: #ff9f1c; }
+  /* Dec 19 (Jim): the what-it-takes line belongs to the highlighted row: same highlight, a dashed divider, grid-size text in gold. */
+  #week-one-table .picks-grid tbody tr.website-row-selected:has(+ tr.pg-needs-row) td { box-shadow: inset 0 2px #54d6b2; border-bottom-color: transparent; }
+  #week-one-table tr.pg-needs-row td { text-align: left; white-space: normal; padding: 3px 10px 5px; background-color: var(--panel); background-image: linear-gradient(#54d6b22b, #54d6b22b); box-shadow: inset 0 -2px #54d6b2; border-top: 1px dashed #54d6b288; color: var(--accent); font: 11px/1.4 Arial, sans-serif; }
   #week-one-table tr.pg-needs-row .pg-needs-text { position: sticky; left: 10px; display: inline-block; white-space: normal; text-align: left; }
-  #week-one-table tr.pg-needs-row td { text-align: left; white-space: normal; padding: 6px 10px; background: var(--panel); color: var(--text); font: 12px/1.4 Arial, sans-serif; border-top: 0; }
   #week-one-table tr.website-row-selected td.pg-week-name { white-space: normal !important; overflow: visible; text-overflow: clip; }
   #week-one-table td.pg-week-name { white-space: nowrap !important; overflow: hidden; text-overflow: ellipsis; max-width: 170px; }
   #week-one-table tr.website-row-selected td.pg-week-name { white-space: normal !important; }
@@ -2745,8 +2747,13 @@ function websiteWeekInsights(data) {
     if (!games.length) { needs[player.name] = { won: true }; return; }
     const must = [], helps = [];
     const bestBet = String(player.bestBet || "").toUpperCase();
+    let bestBetLift = null;
     games.forEach(({ game }, position) => {
-      if ([game.favorite, game.underdog].some(team => String(team || "").toUpperCase() === bestBet)) return;
+      if ([game.favorite, game.underdog].some(team => String(team || "").toUpperCase() === bestBet)) {
+        const { fav, dog } = byOutcome[position];
+        if (fav.weight && dog.weight) { const lift = fav.players[playerIndex] / fav.weight - dog.players[playerIndex] / dog.weight; bestBetLift = { team: bestBet, lift: String(game.favorite).toUpperCase() === bestBet ? lift : -lift }; }
+        return;
+      }
       const { fav, dog } = byOutcome[position];
       const favorite = fav.players[playerIndex] / total, underdog = dog.players[playerIndex] / total;
       const [share, winner, loser] = favorite >= underdog ? [favorite, game.favorite, game.underdog] : [underdog, game.underdog, game.favorite];
@@ -2756,7 +2763,7 @@ function websiteWeekInsights(data) {
       helps.push(lift >= 0 ? { winner: game.favorite, loser: game.underdog, lift } : { winner: game.underdog, loser: game.favorite, lift: -lift });
     });
     helps.sort((left, right) => right.lift - left.lift);
-    needs[player.name] = { must, helps: helps.slice(0, 2).filter(item => item.lift > 0.0005) };
+    needs[player.name] = { must, bestBet: bestBetLift, helps: helps.slice(0, 3).filter(item => item.lift > 0.0005) };
   });
   return { swing, needs, gamesLeft: games.length };
 }
@@ -2766,9 +2773,13 @@ function websiteNeedsText(need) {
   if (need.won) return "Won the week.";
   const team = value => String(value || "").toUpperCase();
   const list = items => items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`;
+  const percent = lift => `${lift >= 0 ? "+" : "−"}${Math.abs(lift * 100).toFixed(1)}%`;
   const first = need.must?.length ? `Needs ${list(need.must.map(item => team(item.winner)))}.` : "No must-wins yet.";
-  const helps = (need.helps || []).map(item => `${team(item.winner)} over ${team(item.loser)}`);
-  return `${first}${helps.length ? ` Besides the Best Bet, ${list(helps)} ${helps.length === 1 ? "helps" : "help"} most.` : ""}`;
+  // Dec 19 (Jim): Best Bet first, then the teams that would raise their chances most (change in chance to win, like the trophy room's impact).
+  const parts = [];
+  if (need.bestBet) parts.push(`Best Bet ${team(need.bestBet.team)} ${percent(need.bestBet.lift)}`);
+  (need.helps || []).slice(0, need.bestBet ? 2 : 3).forEach(item => parts.push(`${team(item.winner)} ${percent(item.lift)}`));
+  return `${first}${parts.length ? ` ${parts.join(" · ")}` : ""}`;
 }
 // Dec 19 (Jim): once 3 or fewer games are left (after the 4 pm games), show the exact routes, like the Live page.
 const websiteLateNeedsCache = new Map();
@@ -2803,14 +2814,14 @@ function websiteInsightsInWorker(data) {
 async function websiteLoadInsights(data) {
   const key = websiteProbabilitySignature(data, {});
   if (!websiteInsightsCache.has(key)) {
-    try { const stored = JSON.parse(localStorage.getItem("fbp-insights-cache-v2") || "null"); if (stored?.key === key) websiteInsightsCache.set(key, stored.insights); } catch {}
+    try { const stored = JSON.parse(localStorage.getItem("fbp-insights-cache-v3") || "null"); if (stored?.key === key) websiteInsightsCache.set(key, stored.insights); } catch {}
   }
   if (!websiteInsightsCache.has(key)) {
     try {
       const insights = await websiteInsightsInWorker(data);
       if (websiteInsightsCache.size > 20) websiteInsightsCache.clear();
       websiteInsightsCache.set(key, insights);
-      try { localStorage.setItem("fbp-insights-cache-v2", JSON.stringify({ key, insights })); } catch {}
+      try { localStorage.setItem("fbp-insights-cache-v3", JSON.stringify({ key, insights })); } catch {}
     } catch (error) { console.warn(`Swing games and paths are unavailable: ${error.message}`); return null; }
   }
   return websiteInsightsCache.get(key);
@@ -2825,7 +2836,7 @@ function websiteApplyInsights(insights) {
     const header = headers[item.index];
     if (!header) return;
     header.classList.add("pg-swing");
-    header.dataset.swingNote = `${String(item.favorite).toUpperCase()} winning helps ${item.helpsFavorite} most. ${String(item.underdog).toUpperCase()} winning helps ${item.helpsUnderdog} most.`;
+    header.dataset.swingNote = `${String(item.favorite).toUpperCase()} winning helps ${item.helpsFavorite} most.\n${String(item.underdog).toUpperCase()} winning helps ${item.helpsUnderdog} most.`;
   });
   websiteShowNeedsRow();
 }
@@ -2843,7 +2854,7 @@ function websiteShowSwingNote(header) {
   const title = document.createElement("h4"), body = document.createElement("p"), note = document.createElement("p");
   title.textContent = "Swing game";
   body.textContent = header.dataset.swingNote;
-  note.textContent = "One of the 3 games left that changes everyone's chances the most. Tap again to close.";
+  note.textContent = "One of the 3 games left that changes everyone's chances the most.";
   popover.append(title, body, note);
   document.body.appendChild(popover);
   const rect = header.getBoundingClientRect(), width = Math.min(320, innerWidth - 20);
