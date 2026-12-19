@@ -7923,7 +7923,7 @@ function websiteWeekNameFun(rows, name) {
   const proofList = hits => `<ul class="name-receipts">${hits.slice().reverse().map(row => `<li>${esc(row.weekName)}<small>${shortWhen(row)}</small></li>`).join("")}</ul>`;
   const proofRow = (label, count, latest, hits) => `<details class="name-row-proof"><summary class="week-name-row"><strong>${label}</strong><span>${count}${latest ? `<small>${latest}</small>` : ""}</span></summary>${proofList(hits)}</details>`;
   const q = row => `“${esc(row.weekName.length > 110 ? `${row.weekName.slice(0, 110)}…` : row.weekName)}”`;
-  const vs = rs => { const v = websiteNameWinPct(rs); return v == null || overall == null ? "" : ` · ${pct(v)} picks (${v >= overall ? "+" : ""}${((v - overall) * 100).toFixed(1)} vs. their usual)`; };
+  const vs = rs => { const v = websiteNameWinPct(rs); return v == null || overall == null ? "" : `. They got ${pct(v)} of their picks right in ${rs.length === 1 ? "that week" : "those weeks"}, compared with ${pct(overall)} in all their weeks`; };
   const resultsFacts = [
     best ? fact("Best week behind a name", `${q(best.row)} went ${recordText(best.row)} (${pct(best.pct)})${Number(best.row.rank) ? `, finishing #${best.row.rank}` : ""}. ${when(best.row)}.`) : "",
     worst ? fact("Roughest week behind a name", `${q(worst.row)} went ${recordText(worst.row)} (${pct(worst.pct)}). ${when(worst.row)}.`) : "",
