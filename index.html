@@ -585,6 +585,15 @@
   #week-one-table .picks-grid tfoot td { position: sticky; bottom: 0; z-index: 2; background: var(--panel); border-top: 2px solid var(--border); color: var(--muted); font-size: 10px; }
   #week-one-table .picks-grid tfoot td.pg-player { left: 0; z-index: 4; color: var(--text); text-align: left; font-weight: bold; }
   #week-one-table .picks-grid tfoot td b { color: var(--text); }
+  #week-one-table td.pg-bb-pick { outline: 2px solid var(--accent); outline-offset: -2px; font-weight: bold; }
+  #week-one-table tr.pg-out td:not(.pg-player) { opacity: .38; }
+  #week-one-table tr.pg-out td.pg-player { color: var(--muted); }
+  #week-one-table tr.pg-out td.pg-player::after { content: " · out"; font-size: 9px; color: var(--danger); }
+  #week-one-table th.pg-swing { box-shadow: inset 0 3px #ff9f1c; }
+  #week-one-table th.pg-swing::before { content: "SWING"; display: block; font-size: 8px; letter-spacing: .5px; color: #ff9f1c; }
+  #week-one-table tr.pg-needs-row .pg-needs-text { position: sticky; left: 10px; display: inline-block; white-space: normal; text-align: left; }
+  #week-one-table tr.pg-needs-row td { text-align: left; white-space: normal; padding: 6px 10px; background: var(--panel); color: var(--text); font: 12px/1.4 Arial, sans-serif; border-top: 0; }
+  #week-one-table tr.website-row-selected td.pg-week-name { white-space: normal !important; overflow: visible; text-overflow: clip; }
   @media (max-width: 700px) {
     #week-one-table td.pg-week-name { white-space: nowrap !important; overflow: hidden; text-overflow: ellipsis; max-width: 150px; }
     #week-one-table tr.website-row-selected td.pg-week-name { white-space: normal !important; }
@@ -2635,7 +2644,7 @@ function websiteCachedExactPathCounts(data, forced = {}) {
   }
   return websiteExactPathCache.get(key);
 }
-const WEBSITE_ODDS_WORKER_FUNCTIONS = [websiteGameStatus, websiteGameWinner, websiteNormalCdf, websiteGameOutcomeProbabilities, websiteAnalysisData, websiteScenarioOutcomes, websiteTiebreakDistribution, websiteScenarioShares, websiteSampleScenarioIndexes, websiteConditionalProbabilities, canonicalGameTeam, sameGameTeam, favoriteScore, underdogScore];
+const WEBSITE_ODDS_WORKER_FUNCTIONS = [websiteWeekInsights, websiteCalculationScenarioIndexes, websiteGameStatus, websiteGameWinner, websiteNormalCdf, websiteGameOutcomeProbabilities, websiteAnalysisData, websiteScenarioOutcomes, websiteTiebreakDistribution, websiteScenarioShares, websiteSampleScenarioIndexes, websiteConditionalProbabilities, canonicalGameTeam, sameGameTeam, favoriteScore, underdogScore];
 let websiteOddsWorker = null, websiteOddsWorkerJob = 0;
 const websiteOddsWorkerJobs = new Map();
 function websiteOddsWorkerInstance() {
@@ -2647,8 +2656,9 @@ function websiteOddsWorkerInstance() {
       'let websiteScenarioMode = "current";',
       ...WEBSITE_ODDS_WORKER_FUNCTIONS.map(fn => fn.toString()),
       `self.onmessage = event => {
-        const { id, data, limit, mode } = event.data;
+        const { id, data, limit, mode, kind } = event.data;
         websiteScenarioMode = mode;
+        if (kind === "insights") { try { self.postMessage({ id, ok: true, insights: websiteWeekInsights(websiteAnalysisData(data)) }); } catch (error) { self.postMessage({ id, ok: false, error: String(error && error.message || error) }); } return; }
         try {
           const probabilities = websiteConditionalProbabilities(websiteAnalysisData(data), {}, limit);
           self.postMessage({ id, ok: true, plain: { values: [...probabilities], pathCounts: probabilities.pathCounts, representativeScenarioIndexes: probabilities.representativeScenarioIndexes, scenariosEvaluated: probabilities.scenariosEvaluated, scenariosTotal: probabilities.scenariosTotal } });
@@ -2656,7 +2666,7 @@ function websiteOddsWorkerInstance() {
       };`,
     ].join("\n");
     websiteOddsWorker = new Worker(URL.createObjectURL(new Blob([source], { type: "text/javascript" })));
-    websiteOddsWorker.onmessage = event => { const job = websiteOddsWorkerJobs.get(event.data.id); if (!job) return; websiteOddsWorkerJobs.delete(event.data.id); event.data.ok ? job.resolve(websiteOddsFromPlain(event.data.plain)) : job.reject(new Error(event.data.error)); };
+    websiteOddsWorker.onmessage = event => { const job = websiteOddsWorkerJobs.get(event.data.id); if (!job) return; websiteOddsWorkerJobs.delete(event.data.id); event.data.ok ? job.resolve(job.insights ? event.data.insights : websiteOddsFromPlain(event.data.plain)) : job.reject(new Error(event.data.error)); };
     websiteOddsWorker.onerror = event => { event.preventDefault?.(); websiteOddsWorkerJobs.forEach(job => job.reject(new Error("Odds worker stopped."))); websiteOddsWorkerJobs.clear(); websiteOddsWorker = false; };
   } catch (error) {
     websiteOddsWorker = false;
@@ -2696,6 +2706,126 @@ async function websiteWarmOdds(data) {
   } catch (error) {
     console.warn(`Odds will be worked out on the page: ${error.message}`);
   }
+}
+// Dec 19 (Jim): one background pass works out the swing games (the remaining games that move everyone's odds most)
+// and, for each player, the results their winning finishes depend on. Wording stays player-neutral.
+function websiteWeekInsights(data) {
+  const scenarios = websiteScenarioOutcomes(data, {});
+  const indexes = websiteCalculationScenarioIndexes(scenarios.total);
+  const players = data.players || [], games = scenarios.variable;
+  const playerWin = players.map(() => 0);
+  const byOutcome = games.map(() => ({ fav: { weight: 0, players: players.map(() => 0) }, dog: { weight: 0, players: players.map(() => 0) } }));
+  const ranges = players.map(() => new Map());
+  indexes.forEach(index => {
+    const outcomes = scenarios.outcomeAt(index), weight = scenarios.weightOf(outcomes);
+    const result = websiteScenarioShares(data, outcomes);
+    const sides = games.map(({ game, index: gameIndex }) => outcomes[gameIndex] === game.favorite ? "fav" : outcomes[gameIndex] === game.underdog ? "dog" : null);
+    sides.forEach((side, position) => { if (side) byOutcome[position][side].weight += weight; });
+    result.shares.forEach((share, playerIndex) => {
+      if (share <= 0) return;
+      const amount = share * weight;
+      playerWin[playerIndex] += amount;
+      sides.forEach((side, position) => { if (side) byOutcome[position][side].players[playerIndex] += amount; });
+      const winner = result.winners.find(item => item.name === players[playerIndex].name);
+      if (winner) ranges[playerIndex].set(winner.range, (ranges[playerIndex].get(winner.range) || 0) + amount);
+    });
+  });
+  const swing = games.map(({ game, index }, position) => {
+    const { fav, dog } = byOutcome[position];
+    if (!fav.weight || !dog.weight) return null;
+    const shift = players.map((player, playerIndex) => fav.players[playerIndex] / fav.weight - dog.players[playerIndex] / dog.weight);
+    const move = shift.reduce((total, value) => total + Math.abs(value), 0) / 2;
+    const helpsFavorite = shift.indexOf(Math.max(...shift)), helpsUnderdog = shift.indexOf(Math.min(...shift));
+    return { index, move, favorite: game.favorite, underdog: game.underdog, helpsFavorite: players[helpsFavorite]?.name, helpsUnderdog: players[helpsUnderdog]?.name };
+  }).filter(Boolean).sort((left, right) => right.move - left.move).slice(0, 3).filter(item => item.move > 0.001);
+  const needs = {};
+  players.forEach((player, playerIndex) => {
+    const total = playerWin[playerIndex];
+    if (!total) { needs[player.name] = { out: true }; return; }
+    if (!games.length) { needs[player.name] = { won: true }; return; }
+    const must = [];
+    let top = null;
+    games.forEach(({ game }, position) => {
+      const favorite = byOutcome[position].fav.players[playerIndex] / total, underdog = byOutcome[position].dog.players[playerIndex] / total;
+      const [share, winner, loser] = favorite >= underdog ? [favorite, game.favorite, game.underdog] : [underdog, game.underdog, game.favorite];
+      if (share >= 0.995) must.push({ winner, loser });
+      else if (!top || share > top.share) top = { share, winner, loser };
+    });
+    const range = [...ranges[playerIndex].entries()].sort((left, right) => right[1] - left[1])[0]?.[0] || "";
+    needs[player.name] = { must, top, range };
+  });
+  return { swing, needs, gamesLeft: games.length };
+}
+function websiteNeedsText(need) {
+  if (!need) return "";
+  if (need.out) return "No winning paths left this week.";
+  if (need.won) return "Won the week.";
+  const team = value => String(value || "").toUpperCase();
+  const list = items => items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`;
+  const tiebreak = need.range && !/No tiebreak|Any total|No range/.test(need.range) ? ` Tiebreaker total needs to be ${need.range.replace("≤", "or under ").replace(/^or under (\d+)$/, "$1 or under").replace(/^(\d+)\+$/, "$1 or more").replace("–", " to ")}.` : "";
+  if (!need.must?.length) return `No must-wins yet.${need.top ? ` ${team(need.top.winner)} over ${team(need.top.loser)} shows up most in winning scenarios.` : ""}${tiebreak}`;
+  return `Needs ${list(need.must.map(item => team(item.winner)))}.${need.top ? ` ${team(need.top.winner)} over ${team(need.top.loser)} shows up most in the rest.` : ""}${tiebreak}`;
+}
+const websiteInsightsCache = new Map();
+let websiteCurrentInsights = null;
+function websiteInsightsInWorker(data) {
+  const worker = websiteOddsWorkerInstance();
+  if (!worker) return Promise.reject(new Error("Background work is not available in this browser."));
+  const id = ++websiteOddsWorkerJob;
+  const plainData = JSON.parse(JSON.stringify({ games: data.games, favorites: data.favorites, underdogs: data.underdogs, spreads: data.spreads, favoriteScores: data.favoriteScores, underdogScores: data.underdogScores, actualTiebreaker: data.actualTiebreaker, players: (data.players || []).map(player => ({ name: player.name, picks: player.picks, bestBet: player.bestBet, tiebreaker: player.tiebreaker })) }));
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => { if (websiteOddsWorkerJobs.delete(id)) reject(new Error("Swing games took too long.")); }, 60000);
+    websiteOddsWorkerJobs.set(id, { insights: true, resolve: value => { clearTimeout(timer); resolve(value); }, reject: error => { clearTimeout(timer); reject(error); } });
+    worker.postMessage({ id, kind: "insights", data: plainData, mode: websiteScenarioMode });
+  });
+}
+async function websiteLoadInsights(data) {
+  const key = websiteProbabilitySignature(data, {});
+  if (!websiteInsightsCache.has(key)) {
+    try { const stored = JSON.parse(localStorage.getItem("fbp-insights-cache-v1") || "null"); if (stored?.key === key) websiteInsightsCache.set(key, stored.insights); } catch {}
+  }
+  if (!websiteInsightsCache.has(key)) {
+    try {
+      const insights = await websiteInsightsInWorker(data);
+      if (websiteInsightsCache.size > 20) websiteInsightsCache.clear();
+      websiteInsightsCache.set(key, insights);
+      try { localStorage.setItem("fbp-insights-cache-v1", JSON.stringify({ key, insights })); } catch {}
+    } catch (error) { console.warn(`Swing games and paths are unavailable: ${error.message}`); return null; }
+  }
+  return websiteInsightsCache.get(key);
+}
+function websiteApplyInsights(insights) {
+  websiteCurrentInsights = insights || null;
+  const table = document.getElementById("week-one-table");
+  if (!table) return;
+  const headers = [...table.querySelectorAll("thead th.pg-game:not(.pg-week-name)")];
+  headers.forEach(header => { header.classList.remove("pg-swing"); header.removeAttribute("data-swing-note"); });
+  (insights?.swing || []).forEach(item => {
+    const header = headers[item.index];
+    if (!header) return;
+    header.classList.add("pg-swing");
+    header.title = `Swing game: ${String(item.favorite).toUpperCase()} winning helps ${item.helpsFavorite} most; ${String(item.underdog).toUpperCase()} winning helps ${item.helpsUnderdog} most.`;
+  });
+  websiteShowNeedsRow();
+}
+function websiteShowNeedsRow() {
+  const table = document.getElementById("week-one-table");
+  if (!table) return;
+  table.querySelectorAll("tr.pg-needs-row").forEach(row => row.remove());
+  const selected = table.querySelector("tbody tr.website-row-selected[data-week-player]");
+  if (!selected) return;
+  const need = websiteCurrentInsights?.needs?.[selected.dataset.weekPlayer];
+  const row = document.createElement("tr");
+  row.className = "pg-needs-row";
+  const cell = document.createElement("td");
+  cell.colSpan = selected.cells.length;
+  const text = document.createElement("div");
+  text.className = "pg-needs-text";
+  text.style.maxWidth = `${Math.max(220, table.clientWidth - 24)}px`;
+  text.textContent = need ? websiteNeedsText(need) : "Working out what it takes to win…";
+  cell.appendChild(text);
+  row.appendChild(cell);
+  selected.after(row);
 }
 function websiteOddsReady(data) {
   const key = websiteProbabilitySignature(data, {});
@@ -5155,6 +5285,7 @@ async function renderWebsiteWeekOne(currentWeekRequest = null, currentRaceReques
       await new Promise(resolve => setTimeout(resolve, 0));
     }
     if (!data.playoff?.picksHidden) { await websitePreparePlayersAsync(data); if (refreshGeneration !== websiteLiveRefreshGeneration) return; }
+    if (!data.playoff?.picksHidden && !liveView) websiteLoadInsights(data).then(insights => { if (refreshGeneration === websiteLiveRefreshGeneration && insights && document.querySelector("#week-one-table .picks-grid")) websiteApplyInsights(insights); });
     if (!data.completedWeekArchive && !data.playoff) storeWebsiteRaceSnapshot(data);
     if (!data.completedWeekArchive) websiteWriteCurrentWeekCache(data);
     if (liveView) {
@@ -5310,9 +5441,10 @@ function renderWebsiteWeekOneGridClean(data) {
   html += `<th class="pg-bb-hdr">BB</th><th class="pg-sum-hdr">TB${tiebreakDetail}</th></tr></thead><tbody>`;
   rows.forEach(row => {
     const selected = row.name === websiteSelectedWeekPlayer;
-    html += `<tr tabindex="0" aria-selected="${selected}" data-week-player="${websiteEscapeHtml(row.name)}"${selected ? ' class="website-row-selected"' : ""}><td class="pg-player">${row.name}</td><td class="pg-sum-cell pg-week-name" title="${websiteEscapeHtml(String(row.weekName || "").replace(/<[^>]*>/g, ""))}">${row.weekName || ""}</td><td class="pg-sum-cell pg-w">${row.wins ?? ""}</td><td class="pg-sum-cell pg-l">${row.losses ?? ""}</td><td class="pg-sum-cell">${websiteWinPercentText(row.winPercent)}</td><td class="pg-sum-cell">${row.winProbability || ""}</td><td class="pg-sum-cell">${row.pathsToVictory ?? ""}</td>`;
-    row.picks.forEach((pick, index) => { html += `<td class="${websiteWeekOnePickClass(data, index, pick)}">${displayTeam(pick, index)}</td>`; });
+    const knockedOut = row.pathsToVictory === 0 && !(data.games || []).every(game => ["POST", "FINAL", "COMPLETED"].includes(websiteGameStatus(game)));
+    html += `<tr tabindex="0" aria-selected="${selected}" data-week-player="${websiteEscapeHtml(row.name)}" class="${selected ? "website-row-selected" : ""}${knockedOut ? " pg-out" : ""}"><td class="pg-player">${row.name}</td><td class="pg-sum-cell pg-week-name" title="${websiteEscapeHtml(String(row.weekName || "").replace(/<[^>]*>/g, ""))}">${row.weekName || ""}</td><td class="pg-sum-cell pg-w">${row.wins ?? ""}</td><td class="pg-sum-cell pg-l">${row.losses ?? ""}</td><td class="pg-sum-cell">${websiteWinPercentText(row.winPercent)}</td><td class="pg-sum-cell">${row.winProbability || ""}</td><td class="pg-sum-cell">${row.pathsToVictory ?? ""}</td>`;
     const bestBetIndex = row.picks.findIndex(pick => pick === row.bestBet);
+    row.picks.forEach((pick, index) => { html += `<td class="${websiteWeekOnePickClass(data, index, pick)}${index === bestBetIndex ? " pg-bb-pick" : ""}"${index === bestBetIndex ? ' title="Best Bet"' : ""}>${displayTeam(pick, index)}</td>`; });
     const bestBetClass = bestBetIndex < 0 ? "pg-bb-none" : websiteWeekOnePickClass(data, bestBetIndex, row.bestBet).replace("pg-pick", "pg-bb");
     html += `<td class="${bestBetClass}">${bestBetIndex < 0 ? row.bestBet || "" : displayTeam(row.bestBet, bestBetIndex)}</td><td class="pg-sum-cell">${row.tiebreaker || ""}</td></tr>`;
   });
@@ -5338,8 +5470,9 @@ function renderWebsiteWeekOneGridClean(data) {
       const selected = candidate.dataset.weekPlayer === websiteSelectedWeekPlayer;
       candidate.classList.toggle("website-row-selected", selected);
       candidate.setAttribute("aria-selected", String(selected));
-    });
+    });    websiteShowNeedsRow();
   };
+  websiteApplyInsights(websiteInsightsCache.get(websiteProbabilitySignature(data, {})) || null);
   table.querySelectorAll("tbody tr").forEach(row => {
     row.onclick = () => selectRow(row);
     row.onkeydown = event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); selectRow(row); } };
