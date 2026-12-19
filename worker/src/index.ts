@@ -1283,7 +1283,7 @@ type PickConfirmationSection = { heading: string; paragraphs: string[]; rows: st
 
 const normalizePickConfirmationSections = (value: unknown): PickConfirmationSection[] => {
   if (!Array.isArray(value)) return [];
-  return value.slice(0, 4).map((section) => {
+  return value.slice(0, 6).map((section) => {
     const source = section && typeof section === "object" ? section as JsonObject : {};
     const paragraphs = Array.isArray(source.paragraphs) ? source.paragraphs.map((paragraph) => cleanText(paragraph, 1_200)).filter(Boolean).slice(0, 12) : [];
     const rows = Array.isArray(source.rows)

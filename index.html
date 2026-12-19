@@ -4479,8 +4479,8 @@ async function renderConfirmationWeekName(submission) {
   try {
     const key = `${submission.season}-${submission.phase || "REGULAR_SEASON"}-${submission.week}`;
     const notes = await fetch(`data/week_name_notes.json?v=${encodeURIComponent(key)}`, { cache: "no-cache" }).then(response => response.ok ? response.json() : {});
-    const note = notes?.[key]?.[String(submission.name || "").trim()];
-    if (!note) return;
+    const playerName = String(submission.name || "").trim().toLowerCase();
+    const note = Object.entries(notes?.[key] || {}).find(([name]) => name.trim().toLowerCase() === playerName)?.[1] || "";
     const norm = value => String(value || "").toLowerCase().replace(/[^a-z0-9]+/g, "");
     let repeat = "";
     try {
@@ -4489,23 +4489,24 @@ async function renderConfirmationWeekName(submission) {
       const rows = [
         ...regular.filter(row => row.competition !== "playoffs").map(row => ({ season: row.season, label: `Week ${row.week}`, order: Number(row.weekOrder) || Number(row.week) || 0, name: row.name, weekName: row.weekName, week: row.week, playoff: false })),
         ...playoffs.map(row => ({ season: row.season, label: /super/i.test(row.week) ? "Super Bowl" : `Playoffs ${String(row.week).replace(/\b\w/g, letter => letter.toUpperCase())}`, order: 100 + (Number(row.weekOrder) || 0), name: row.name, weekName: row.weekName, week: row.week, playoff: true })),
-      ].filter(row => row.name === submission.name && norm(row.weekName) === norm(weekName) && !(seasonOrder(row.season) === Number(submission.season) && !row.playoff && String(row.week) === String(submission.week)))
+      ].filter(row => String(row.name).trim().toLowerCase() === playerName && norm(row.weekName) === norm(weekName) && !(seasonOrder(row.season) === Number(submission.season) && !row.playoff && String(row.week) === String(submission.week)))
         .sort((left, right) => seasonOrder(left.season) - seasonOrder(right.season) || left.order - right.order);
       const label = row => `${String(row.season).replace(/^(\d{4})-\d{2}(\d{2})$/, "$1-$2")} ${row.label}`;
       if (rows.length === 1) repeat = `Used once before: ${label(rows[0])}.`;
       else if (rows.length > 1) repeat = `Used ${rows.length} times before. First: ${label(rows[0])}. Last: ${label(rows.at(-1))}.`;
     } catch {}
-    host.innerHTML = `<h3>Your week name</h3><p class="confirmation-week-name-quote">“${websiteEscapeHtml(weekName)}”</p><p class="confirmation-week-name-note">${websiteEscapeHtml(note)}</p>${repeat ? `<p class="confirmation-week-name-repeat">${websiteEscapeHtml(repeat)}</p>` : ""}`;
+    if (!note && !repeat) return;
+    host.innerHTML = `<h3>Your week name</h3><p class="confirmation-week-name-quote">“${websiteEscapeHtml(weekName)}”</p>${note ? `<p class="confirmation-week-name-note">${websiteEscapeHtml(note)}</p>` : ""}${repeat ? `<p class="confirmation-week-name-repeat">${websiteEscapeHtml(repeat)}</p>` : ""}`;
     host.hidden = false;
   } catch (error) { console.warn("Week name note is unavailable:", error); }
 }
 async function renderWebsiteConfirmation(submission, result) {
   submission.submittedAt = result?.submittedAt || submission.submittedAt || "";
   document.getElementById("confirmation-lead").textContent = result?.unchanged ? `These picks were already saved for ${submission.name.trim()}. The original submission was kept.` : submission.mode === "test" ? "Test picks submitted. Season records were not changed." : "";
-  renderConfirmationWeekName(submission);
+  const weekNameReady = renderConfirmationWeekName(submission);
   await renderConfirmationIdentity(submission, result?.identity);
   renderConfirmationPicks(submission);
-  await Promise.allSettled([renderConfirmationHistory(submission), loadConfirmationProbability(submission)]);
+  await Promise.allSettled([weekNameReady, renderConfirmationHistory(submission), loadConfirmationProbability(submission)]);
 }
 function websiteConfirmationEmailText() {
   const sectionText = id => {
@@ -4524,7 +4525,7 @@ function websiteConfirmationEmailSections() {
     const textParts = node => node.nodeType === Node.TEXT_NODE ? [node.textContent] : [...node.childNodes].flatMap(textParts);
     return cleanText(textParts(cell).join(" "));
   };
-  return ["confirmation-identity", "confirmation-picks", "confirmation-history"].flatMap(id => {
+  return ["confirmation-week-name", "confirmation-identity", "confirmation-picks", "confirmation-history"].flatMap(id => {
     const host = document.getElementById(id);
     if (!host) return [];
     const sections = [];
@@ -4542,7 +4543,7 @@ function websiteConfirmationEmailSections() {
       }
     });
     return sections;
-  }).filter(section => section.heading || section.paragraphs.length || section.rows.length).slice(0, 4);
+  }).filter(section => section.heading || section.paragraphs.length || section.rows.length).slice(0, 6);
 }
 async function sendWebsitePickConfirmationEmail(confirmationEmailToken) {
   if (!confirmationEmailToken || !WEBSITE_SUBMISSIONS_ENDPOINT) return true;
