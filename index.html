@@ -579,11 +579,13 @@
   #week-one-table .picks-grid .pg-week-name { width: 147px; min-width: 147px; max-width: 147px; }
   #week-one-table .picks-grid thead .pg-player { z-index: 3; }
   /* Dec 19 (Jim): the header row stays put while scrolling the grid; Pool picks row; one-line week names on phones. */
-  #week-one-table { max-height: calc(100svh - 70px); overflow: auto !important; overscroll-behavior: contain; }
-  #week-one-table .picks-grid thead th { position: sticky; top: 0; z-index: 2; background-color: var(--panel-2); }
-  #week-one-table .picks-grid thead th.pg-player { left: 0; z-index: 4; }
-  #week-one-table .picks-grid tfoot td { position: sticky; bottom: 0; z-index: 2; background: var(--panel); border-top: 2px solid var(--border); color: var(--muted); font-size: 10px; }
-  #week-one-table .picks-grid tfoot td.pg-player { left: 0; z-index: 4; color: var(--text); text-align: left; font-weight: bold; }
+  /* Dec 19 (Jim): the grid is full height (only the page scrolls up and down; the grid scrolls sideways).
+     A small script slides the header row and Pool picks row so they stay on screen while the page scrolls. */
+  #week-one-table { overflow-x: auto !important; overflow-y: hidden !important; }
+  #week-one-table .picks-grid thead th { position: relative; z-index: 3; background-color: var(--panel-2); will-change: transform; }
+  #week-one-table .picks-grid thead th.pg-player { position: sticky; left: 0; z-index: 5; }
+  #week-one-table .picks-grid tfoot td { position: relative; z-index: 3; background: var(--panel); border-top: 2px solid var(--border); color: var(--muted); font-size: 10px; will-change: transform; }
+  #week-one-table .picks-grid tfoot td.pg-player { position: sticky; left: 0; z-index: 5; color: var(--text); text-align: left; font-weight: bold; }
   #week-one-table .picks-grid tfoot td b { color: var(--text); }
   #week-one-table td.pg-bb-pick { outline: 2px solid var(--accent); outline-offset: -2px; font-weight: bold; }
   #week-one-table tr.pg-out td:not(.pg-player) { opacity: .38; }
@@ -2876,6 +2878,25 @@ function websiteApplyInsights(insights) {
   });
   websiteShowNeedsRow();
 }
+// Dec 19 (Jim): keeps the grid's header row at the top of the screen and the Pool picks row at the bottom while the page scrolls.
+let websiteGridEdgeFrame = 0;
+function websiteStickGridEdges() {
+  websiteGridEdgeFrame = 0;
+  const table = document.querySelector("#week-one-table table.picks-grid");
+  if (!table || !table.offsetParent) return;
+  const head = table.tHead, foot = table.tFoot;
+  const scale = (table.getBoundingClientRect().width / table.offsetWidth) || 1;
+  const rect = table.getBoundingClientRect();
+  const headHeight = head ? head.offsetHeight * scale : 0, footHeight = foot ? foot.offsetHeight * scale : 0;
+  const room = Math.max(0, rect.height - headHeight - footHeight);
+  const headShift = Math.min(room, Math.max(0, -rect.top)) / scale;
+  const footShift = -Math.min(room, Math.max(0, rect.bottom - innerHeight)) / scale;
+  head?.querySelectorAll("th").forEach(cell => { cell.style.transform = headShift ? `translateY(${headShift}px)` : ""; });
+  foot?.querySelectorAll("td").forEach(cell => { cell.style.transform = footShift ? `translateY(${footShift}px)` : ""; });
+}
+function websiteQueueGridEdges() { if (!websiteGridEdgeFrame) websiteGridEdgeFrame = requestAnimationFrame(websiteStickGridEdges); }
+addEventListener("scroll", websiteQueueGridEdges, { passive: true });
+addEventListener("resize", websiteQueueGridEdges, { passive: true });
 // Dec 19 (Jim): places a fixed pop-up just below a header and keeps it on screen. The app zoom setting scales the page,
 // so screen positions are converted to page pixels using the measured scale (works with any zoom level or browser).
 function websitePlacePopover(popover, anchorElement) {
@@ -2944,6 +2965,7 @@ function websiteShowNeedsRow() {
     row.appendChild(cell);
   });
   selected.after(row);
+  websiteQueueGridEdges();
   // Once 3 or fewer games are left, the exact routes (like the Live page) go on a line below.
   const lateText = late ? (late[name] || "") : "";
   if (lateText) {
@@ -5605,6 +5627,7 @@ function renderWebsiteWeekOneGridClean(data) {
     });    websiteShowNeedsRow();
   };
   websiteCurrentWeekData = data;
+  websiteQueueGridEdges();
   websiteApplyInsights(websiteInsightsCache.get(websiteProbabilitySignature(data, {})) || null);
   table.querySelectorAll("tbody tr").forEach(row => {
     row.onclick = () => selectRow(row);
