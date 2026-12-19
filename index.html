@@ -5603,7 +5603,7 @@ function renderWebsiteWeekOneGridClean(data) {
     html += `<td class="${bestBetClass}">${bestBetIndex < 0 ? row.bestBet || "" : displayTeam(row.bestBet, bestBetIndex)}</td><td class="pg-sum-cell">${row.tiebreaker || ""}</td></tr>`;
   });
   // Dec 19 (Jim): a "Pool picks" row shows how the field split on each game (favorite–underdog).
-  const poolPicks = (data.favorites || []).map((favorite, index) => { const picked = rows.map(row => String(row.picks?.[index] || "").toUpperCase()).filter(Boolean); const favoriteCount = picked.filter(pick => pick === String(favorite || "").toUpperCase()).length; return `<td class="pg-pool-cell" title="${favoriteCount} picked ${websiteEscapeHtml(String(favorite || "").toUpperCase())}, ${picked.length - favoriteCount} picked ${websiteEscapeHtml(String(data.underdogs?.[index] || "").toUpperCase())}"><b>${favoriteCount}</b>–${picked.length - favoriteCount}</td>`; }).join("");
+  const poolPicks = (data.favorites || []).map((favorite, index) => { const picked = rows.map(row => String(row.picks?.[index] || "").toUpperCase()).filter(Boolean); const favoriteCount = picked.filter(pick => pick === String(favorite || "").toUpperCase()).length; return `<td class="pg-pool-cell"><b>${favoriteCount}</b>–${picked.length - favoriteCount}</td>`; }).join("");
   html += `</tbody><tfoot><tr class="pg-pool-row"><td class="pg-player">Pool picks</td><td class="pg-pool-note">favorite–underdog</td><td></td><td></td><td></td><td></td><td></td>${poolPicks}<td></td><td></td></tr></tfoot>`;
   // Dec 19 (Jim): refreshes keep the scroll spot and slide rows to their new places instead of jumping.
   const previousTops = new Map(), previousScroll = { top: table.scrollTop, left: table.scrollLeft };
