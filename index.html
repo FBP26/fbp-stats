@@ -392,9 +392,19 @@
   .name-standouts { width: 100%; border-collapse: collapse; font: 13px Arial, sans-serif; }
   .name-standouts th { position: sticky; top: 0; background: var(--panel); text-align: left; padding: 8px 10px; font-size: 11px; text-transform: uppercase; color: var(--muted, #888); border-bottom: 1px solid var(--border); }
   .name-standouts td { padding: 7px 10px; border-top: 1px solid var(--border); vertical-align: top; white-space: nowrap; }
-  .name-standouts td.nm { white-space: normal; width: 100%; }
+  .name-standouts td.nm { white-space: normal; width: 100%; overflow-wrap: break-word; }
   .name-standouts td.tags { white-space: normal; min-width: 270px; }
-  .name-shout-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 0 28px; }
+  @media (max-width: 640px) {
+    .name-standouts thead { display: none; }
+    .name-standouts, .name-standouts tbody { display: block; }
+    .name-standouts tr { display: grid; grid-template-columns: auto auto auto 1fr; gap: 4px 12px; padding: 10px 12px; border-top: 1px solid var(--border); }
+    .name-standouts tr:first-child { border-top: 0; }
+    .name-standouts td { padding: 0; border-top: 0; color: var(--muted, #9aa); }
+    .name-standouts td.nm { grid-column: 1 / -1; order: -1; width: auto; color: var(--text, #e8e8e8); font-size: 14px; line-height: 1.35; }
+    .name-standouts td.wk::before { content: "Wk "; }
+    .name-standouts td.tags { grid-column: 1 / -1; min-width: 0; }
+  }
+  .name-shout-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 0 28px; }
   .name-shout-cols .name-subhead { margin-top: 10px; }
   .name-tag { display: inline-block; margin: 0 4px 3px 0; padding: 2px 7px; border-radius: 10px; font-size: 11px; border: 1px solid var(--border); }
   .name-tag.win { color: #f5c542; border-color: #f5c54266; }
@@ -410,8 +420,11 @@
   .name-row-proof[open] > summary small { display: none; }
   .name-row-proof .name-receipts { padding-bottom: 12px; }
   .name-fun .name-topics { margin: 6px 0 0; }
-  .name-fun { display: grid; gap: 14px; margin-top: 14px; }
-  .name-fun .week-name-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+  .name-fun { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 14px; }
+  .name-fun > section, .name-guess, .week-name-history { min-width: 0; }
+  #names-week-name-analysis li, #names-week-name-analysis p, #names-week-name-analysis .name-chips span, #names-week-name-analysis summary, #names-week-name-analysis .week-name-row strong, #names-week-name-analysis .week-name-row small { overflow-wrap: anywhere; }
+  #names-week-name-analysis .name-chips span { max-width: 100%; }
+  .name-fun .week-name-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 14px; }
   .name-fun .week-name-columns:empty { display: none; }
   .name-chips { display: flex; flex-wrap: wrap; gap: 6px; }
   .name-chips span { padding: 4px 10px; border: 1px solid var(--border); border-radius: 999px; font: 13px Arial, sans-serif; }
@@ -7978,7 +7991,7 @@ function websiteWeekNameFun(rows, name) {
     tile("Paid weeks", money.length ? `$${moneyTotal.toLocaleString()}` : "$0", money.length ? `${money.length} ${money.length === 1 ? "week" : "weeks"} in the money` : "No paid weeks yet")
   ].join("");
   const finish = row => Number(row.rank) ? `#${row.rank}` : "–";
-  const standoutTable = standout.length ? `<div class="name-standouts-wrap"><table class="name-standouts"><thead><tr><th>Season</th><th>Week</th><th>Name</th><th>Record</th><th>Finish</th><th></th></tr></thead><tbody>${standout.map(({ row, tags }) => `<tr><td>${esc(row.season)}</td><td>${/^\d+$/.test(String(row.week)) ? row.week : esc(String(row.week))}</td><td class="nm">${esc(row.weekName)}</td><td>${recordText(row)}</td><td>${finish(row)}</td><td class="tags">${tags.map(([label, cls]) => `<span class="name-tag ${cls}">${label}</span>`).join("")}</td></tr>`).join("")}</tbody></table></div>` : "";
+  const standoutTable = standout.length ? `<div class="name-standouts-wrap"><table class="name-standouts"><thead><tr><th>Season</th><th>Week</th><th>Name</th><th>Record</th><th>Finish</th><th></th></tr></thead><tbody>${standout.map(({ row, tags }) => `<tr><td>${esc(row.season)}</td>${/^\d+$/.test(String(row.week)) ? `<td class="wk">${row.week}</td>` : `<td>${esc(String(row.week))}</td>`}<td class="nm">${esc(row.weekName)}</td><td>${recordText(row)}</td><td>${finish(row)}</td><td class="tags">${tags.map(([label, cls]) => `<span class="name-tag ${cls}">${label}</span>`).join("")}</td></tr>`).join("")}</tbody></table></div>` : "";
   const repeatHtml = repeats.length ? `<div class="name-subhead">Names used more than once</div><div class="name-chips">${repeats.map(u => `<span>${esc(u.name.length > 60 ? u.name.slice(0, 60) + "…" : u.name)} <b>${u.n}×</b>${u.wins ? ` <i>${u.wins} ${u.wins === 1 ? "win" : "wins"}</i>` : ""}</span>`).join("")}</div>` : "";
   return `<div class="week-name-profile name-fun">
     <section><h4>How they name</h4><div class="week-name-facts">${styleFacts}</div>${chips}${teamHtml}${holidayHtml}</section>
