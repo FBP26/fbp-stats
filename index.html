@@ -589,15 +589,15 @@
   #week-one-table tr.pg-out td:not(.pg-player) { opacity: .38; }
   #week-one-table tr.pg-out td.pg-player { color: var(--muted); }
   #week-one-table tr.pg-out td.pg-player::after { content: " · out"; font-size: 9px; color: var(--danger); }
-  #week-one-table th.pg-swing { box-shadow: inset 0 3px #ff9f1c; }
+  #week-one-table th.pg-swing { box-shadow: inset 0 3px #ff9f1c; cursor: pointer; }
+  .swing-note-popover p { color: var(--text) !important; font-size: 12px !important; }
+  .swing-note-popover p + p { color: var(--muted) !important; font-size: 10px !important; }
   #week-one-table th.pg-swing::before { content: "SWING"; display: block; font-size: 8px; letter-spacing: .5px; color: #ff9f1c; }
   #week-one-table tr.pg-needs-row .pg-needs-text { position: sticky; left: 10px; display: inline-block; white-space: normal; text-align: left; }
   #week-one-table tr.pg-needs-row td { text-align: left; white-space: normal; padding: 6px 10px; background: var(--panel); color: var(--text); font: 12px/1.4 Arial, sans-serif; border-top: 0; }
   #week-one-table tr.website-row-selected td.pg-week-name { white-space: normal !important; overflow: visible; text-overflow: clip; }
-  @media (max-width: 700px) {
-    #week-one-table td.pg-week-name { white-space: nowrap !important; overflow: hidden; text-overflow: ellipsis; max-width: 150px; }
-    #week-one-table tr.website-row-selected td.pg-week-name { white-space: normal !important; }
-  }
+  #week-one-table td.pg-week-name { white-space: nowrap !important; overflow: hidden; text-overflow: ellipsis; max-width: 170px; }
+  #week-one-table tr.website-row-selected td.pg-week-name { white-space: normal !important; }
   #week-one-table .picks-grid tbody tr:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
   .weekly-pick-win, .weekly-bb-win { color: var(--positive); font-weight: bold; }
   .weekly-pick-loss, .weekly-bb-loss { color: var(--danger); font-weight: bold; }
@@ -2743,16 +2743,20 @@ function websiteWeekInsights(data) {
     const total = playerWin[playerIndex];
     if (!total) { needs[player.name] = { out: true }; return; }
     if (!games.length) { needs[player.name] = { won: true }; return; }
-    const must = [];
-    let top = null;
+    const must = [], helps = [];
+    const bestBet = String(player.bestBet || "").toUpperCase();
     games.forEach(({ game }, position) => {
-      const favorite = byOutcome[position].fav.players[playerIndex] / total, underdog = byOutcome[position].dog.players[playerIndex] / total;
+      if ([game.favorite, game.underdog].some(team => String(team || "").toUpperCase() === bestBet)) return;
+      const { fav, dog } = byOutcome[position];
+      const favorite = fav.players[playerIndex] / total, underdog = dog.players[playerIndex] / total;
       const [share, winner, loser] = favorite >= underdog ? [favorite, game.favorite, game.underdog] : [underdog, game.underdog, game.favorite];
-      if (share >= 0.995) must.push({ winner, loser });
-      else if (!top || share > top.share) top = { share, winner, loser };
+      if (share >= 0.995) { must.push({ winner, loser }); return; }
+      if (!fav.weight || !dog.weight) return;
+      const lift = fav.players[playerIndex] / fav.weight - dog.players[playerIndex] / dog.weight;
+      helps.push(lift >= 0 ? { winner: game.favorite, loser: game.underdog, lift } : { winner: game.underdog, loser: game.favorite, lift: -lift });
     });
-    const range = [...ranges[playerIndex].entries()].sort((left, right) => right[1] - left[1])[0]?.[0] || "";
-    needs[player.name] = { must, top, range };
+    helps.sort((left, right) => right.lift - left.lift);
+    needs[player.name] = { must, helps: helps.slice(0, 2).filter(item => item.lift > 0.0005) };
   });
   return { swing, needs, gamesLeft: games.length };
 }
@@ -2762,12 +2766,29 @@ function websiteNeedsText(need) {
   if (need.won) return "Won the week.";
   const team = value => String(value || "").toUpperCase();
   const list = items => items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`;
-  const tiebreak = need.range && !/No tiebreak|Any total|No range/.test(need.range) ? ` Tiebreaker total needs to be ${need.range.replace("≤", "or under ").replace(/^or under (\d+)$/, "$1 or under").replace(/^(\d+)\+$/, "$1 or more").replace("–", " to ")}.` : "";
-  if (!need.must?.length) return `No must-wins yet.${need.top ? ` ${team(need.top.winner)} over ${team(need.top.loser)} shows up most in winning scenarios.` : ""}${tiebreak}`;
-  return `Needs ${list(need.must.map(item => team(item.winner)))}.${need.top ? ` ${team(need.top.winner)} over ${team(need.top.loser)} shows up most in the rest.` : ""}${tiebreak}`;
+  const first = need.must?.length ? `Needs ${list(need.must.map(item => team(item.winner)))}.` : "No must-wins yet.";
+  const helps = (need.helps || []).map(item => `${team(item.winner)} over ${team(item.loser)}`);
+  return `${first}${helps.length ? ` Besides the Best Bet, ${list(helps)} ${helps.length === 1 ? "helps" : "help"} most.` : ""}`;
+}
+// Dec 19 (Jim): once 3 or fewer games are left (after the 4 pm games), show the exact routes, like the Live page.
+const websiteLateNeedsCache = new Map();
+function websiteLateNeeds(data) {
+  const analysisData = websiteAnalysisData(data);
+  const remaining = analysisData.games.filter((game, index) => websiteGameWinner(analysisData, index) === null).length;
+  if (remaining < 1 || remaining > 3) return null;
+  const key = websiteProbabilitySignature(data, {});
+  if (!websiteLateNeedsCache.has(key)) {
+    if (websiteLateNeedsCache.size > 10) websiteLateNeedsCache.clear();
+    const analysis = websiteContenderPaths(data);
+    const plain = html => { const holder = document.createElement("div"); holder.innerHTML = html; return holder.textContent.replace(/\s+/g, " ").trim(); };
+    const notes = {};
+    analysis.contenders.forEach(contender => { if (contender.paths?.length) notes[contender.player.name] = plain(websiteSimpleContenderNarrative(analysis, contender, 0)); });
+    websiteLateNeedsCache.set(key, notes);
+  }
+  return websiteLateNeedsCache.get(key);
 }
 const websiteInsightsCache = new Map();
-let websiteCurrentInsights = null;
+let websiteCurrentInsights = null, websiteCurrentWeekData = null;
 function websiteInsightsInWorker(data) {
   const worker = websiteOddsWorkerInstance();
   if (!worker) return Promise.reject(new Error("Background work is not available in this browser."));
@@ -2782,14 +2803,14 @@ function websiteInsightsInWorker(data) {
 async function websiteLoadInsights(data) {
   const key = websiteProbabilitySignature(data, {});
   if (!websiteInsightsCache.has(key)) {
-    try { const stored = JSON.parse(localStorage.getItem("fbp-insights-cache-v1") || "null"); if (stored?.key === key) websiteInsightsCache.set(key, stored.insights); } catch {}
+    try { const stored = JSON.parse(localStorage.getItem("fbp-insights-cache-v2") || "null"); if (stored?.key === key) websiteInsightsCache.set(key, stored.insights); } catch {}
   }
   if (!websiteInsightsCache.has(key)) {
     try {
       const insights = await websiteInsightsInWorker(data);
       if (websiteInsightsCache.size > 20) websiteInsightsCache.clear();
       websiteInsightsCache.set(key, insights);
-      try { localStorage.setItem("fbp-insights-cache-v1", JSON.stringify({ key, insights })); } catch {}
+      try { localStorage.setItem("fbp-insights-cache-v2", JSON.stringify({ key, insights })); } catch {}
     } catch (error) { console.warn(`Swing games and paths are unavailable: ${error.message}`); return null; }
   }
   return websiteInsightsCache.get(key);
@@ -2804,17 +2825,48 @@ function websiteApplyInsights(insights) {
     const header = headers[item.index];
     if (!header) return;
     header.classList.add("pg-swing");
-    header.title = `Swing game: ${String(item.favorite).toUpperCase()} winning helps ${item.helpsFavorite} most; ${String(item.underdog).toUpperCase()} winning helps ${item.helpsUnderdog} most.`;
+    header.dataset.swingNote = `${String(item.favorite).toUpperCase()} winning helps ${item.helpsFavorite} most. ${String(item.underdog).toUpperCase()} winning helps ${item.helpsUnderdog} most.`;
   });
   websiteShowNeedsRow();
 }
+// Dec 19 (Jim): tapping a SWING header explains it (games already underway keep their cover chart on tap).
+function websiteShowSwingNote(header) {
+  const existing = document.getElementById("swing-note-popover");
+  const same = existing?.dataset.for === header.dataset.swingNote;
+  existing?.remove();
+  if (same) return;
+  const popover = document.createElement("div");
+  popover.id = "swing-note-popover";
+  popover.className = "game-cover-popover swing-note-popover";
+  popover.dataset.for = header.dataset.swingNote;
+  popover.setAttribute("role", "dialog");
+  const title = document.createElement("h4"), body = document.createElement("p"), note = document.createElement("p");
+  title.textContent = "Swing game";
+  body.textContent = header.dataset.swingNote;
+  note.textContent = "One of the 3 games left that changes everyone's chances the most. Tap again to close.";
+  popover.append(title, body, note);
+  document.body.appendChild(popover);
+  const rect = header.getBoundingClientRect(), width = Math.min(320, innerWidth - 20);
+  popover.style.width = `${width}px`;
+  popover.style.left = `${Math.max(10, Math.min(innerWidth - width - 10, rect.left + rect.width / 2 - width / 2))}px`;
+  popover.style.top = `${Math.max(10, Math.min(innerHeight - popover.offsetHeight - 10, rect.bottom + 8))}px`;
+}
+document.addEventListener("click", event => {
+  const header = event.target.closest?.("#week-one-table th.pg-swing");
+  if (header && !header.classList.contains("pg-cover-trigger") && header.dataset.swingNote) { websiteShowSwingNote(header); return; }
+  if (!event.target.closest?.("#swing-note-popover")) document.getElementById("swing-note-popover")?.remove();
+});
+document.addEventListener("scroll", () => document.getElementById("swing-note-popover")?.remove(), true);
 function websiteShowNeedsRow() {
   const table = document.getElementById("week-one-table");
   if (!table) return;
   table.querySelectorAll("tr.pg-needs-row").forEach(row => row.remove());
   const selected = table.querySelector("tbody tr.website-row-selected[data-week-player]");
   if (!selected) return;
-  const need = websiteCurrentInsights?.needs?.[selected.dataset.weekPlayer];
+  const name = selected.dataset.weekPlayer;
+  let late = null;
+  try { late = websiteCurrentWeekData ? websiteLateNeeds(websiteCurrentWeekData) : null; } catch (error) { console.warn(error.message); }
+  const need = late ? (late[name] ? { lateText: late[name] } : { out: true }) : websiteCurrentInsights?.needs?.[name];
   const row = document.createElement("tr");
   row.className = "pg-needs-row";
   const cell = document.createElement("td");
@@ -2822,7 +2874,7 @@ function websiteShowNeedsRow() {
   const text = document.createElement("div");
   text.className = "pg-needs-text";
   text.style.maxWidth = `${Math.max(220, table.clientWidth - 24)}px`;
-  text.textContent = need ? websiteNeedsText(need) : "Working out what it takes to win…";
+  text.textContent = need?.lateText || (need ? websiteNeedsText(need) : "Working out what it takes to win…");
   cell.appendChild(text);
   row.appendChild(cell);
   selected.after(row);
@@ -5442,7 +5494,7 @@ function renderWebsiteWeekOneGridClean(data) {
   rows.forEach(row => {
     const selected = row.name === websiteSelectedWeekPlayer;
     const knockedOut = row.pathsToVictory === 0 && !(data.games || []).every(game => ["POST", "FINAL", "COMPLETED"].includes(websiteGameStatus(game)));
-    html += `<tr tabindex="0" aria-selected="${selected}" data-week-player="${websiteEscapeHtml(row.name)}" class="${selected ? "website-row-selected" : ""}${knockedOut ? " pg-out" : ""}"><td class="pg-player">${row.name}</td><td class="pg-sum-cell pg-week-name" title="${websiteEscapeHtml(String(row.weekName || "").replace(/<[^>]*>/g, ""))}">${row.weekName || ""}</td><td class="pg-sum-cell pg-w">${row.wins ?? ""}</td><td class="pg-sum-cell pg-l">${row.losses ?? ""}</td><td class="pg-sum-cell">${websiteWinPercentText(row.winPercent)}</td><td class="pg-sum-cell">${row.winProbability || ""}</td><td class="pg-sum-cell">${row.pathsToVictory ?? ""}</td>`;
+    html += `<tr tabindex="0" aria-selected="${selected}" data-week-player="${websiteEscapeHtml(row.name)}" class="${selected ? "website-row-selected" : ""}${knockedOut ? " pg-out" : ""}"><td class="pg-player">${row.name}</td><td class="pg-sum-cell pg-week-name">${row.weekName || ""}</td><td class="pg-sum-cell pg-w">${row.wins ?? ""}</td><td class="pg-sum-cell pg-l">${row.losses ?? ""}</td><td class="pg-sum-cell">${websiteWinPercentText(row.winPercent)}</td><td class="pg-sum-cell">${row.winProbability || ""}</td><td class="pg-sum-cell">${row.pathsToVictory ?? ""}</td>`;
     const bestBetIndex = row.picks.findIndex(pick => pick === row.bestBet);
     row.picks.forEach((pick, index) => { html += `<td class="${websiteWeekOnePickClass(data, index, pick)}${index === bestBetIndex ? " pg-bb-pick" : ""}"${index === bestBetIndex ? ' title="Best Bet"' : ""}>${displayTeam(pick, index)}</td>`; });
     const bestBetClass = bestBetIndex < 0 ? "pg-bb-none" : websiteWeekOnePickClass(data, bestBetIndex, row.bestBet).replace("pg-pick", "pg-bb");
@@ -5472,6 +5524,7 @@ function renderWebsiteWeekOneGridClean(data) {
       candidate.setAttribute("aria-selected", String(selected));
     });    websiteShowNeedsRow();
   };
+  websiteCurrentWeekData = data;
   websiteApplyInsights(websiteInsightsCache.get(websiteProbabilitySignature(data, {})) || null);
   table.querySelectorAll("tbody tr").forEach(row => {
     row.onclick = () => selectRow(row);
