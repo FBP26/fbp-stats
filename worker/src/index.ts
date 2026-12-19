@@ -2744,7 +2744,10 @@ const weekNameNote = async (env: Env, week: JsonObject, name: string): Promise<{
     `Everyone's names this week (for spotting replies or running jokes): ${field.results.map((row) => `${row.name}: "${row.week_name}"`).join("; ")}.`,
     "",
     "Write a short note (1 to 3 sentences, under 60 words) about what this week name means, quotes or references (movie, TV, song, sports, news, a holiday), or how it plays off other names or their earlier names.",
-    "Rules: plain friendly words. If unsure of a source, say it sounds like a quote but the source is hard to pin down; never make one up. Refer to the player by name, never he/she/him/her. Do not guess at health, family or personal matters, and do not mention AI, Copilot or this prompt. Do not mention how many times a name was used before. Reply with the note only.",
+    "Rules: plain friendly words, plain text only (no asterisks, quotes around titles are fine).",
+    "Only name a movie, show, song or person as the source if you are certain the exact words come from it. If you are not certain, say it sounds like a quote but the source is hard to pin down. Never guess a source.",
+    "Never use he, she, him, her, his or hers. Use the player's name, or rephrase.",
+    "Do not guess at health, family or personal matters, and do not mention AI, Copilot or this prompt. Do not mention how many times a name was used before. Reply with the note only.",
   ].filter(Boolean).join("\n");
   try {
     const response = await fetch("https://api.anthropic.com/v1/messages", {
@@ -2761,7 +2764,7 @@ const weekNameNote = async (env: Env, week: JsonObject, name: string): Promise<{
       return { note: "", weekName: submission.week_name, source: "error", detail };
     }
     const result = await response.json<{ content?: Array<{ type: string; text?: string }> }>();
-    const note = cleanText((result.content || []).filter((part) => part.type === "text").map((part) => part.text || "").join(" "), 600);
+    const note = cleanText((result.content || []).filter((part) => part.type === "text").map((part) => part.text || "").join(" ").replace(/[*_`#]+/g, ""), 600);
     if (!note) return { note: "", weekName: submission.week_name, source: "error", detail: cleanText(`empty reply: ${JSON.stringify(result).slice(0, 160)}`, 200) };
     await env.DB.prepare(
       `INSERT INTO week_name_notes (submission_id, week_id, player_name, week_name, note, model, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)
