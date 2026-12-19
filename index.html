@@ -969,6 +969,7 @@
   .race-chart-wrap > .live-race-leader, .live-race-line-wrap > .live-race-leader { z-index: 0; }
   #season-live-race-leader { display: none; }
   .season-short-table { margin-top: 14px; }
+  #season-weeks-grid { margin-bottom: 12px !important; }
   .season-short-note { margin: 0 0 6px; color: var(--muted); font-size: 11px; }
   .race-chart-wrap > canvas, .live-race-line-wrap > canvas { position: relative; z-index: 1; }
   .race-frame-badge { position: absolute; z-index: 2; top: 14px; right: 18px; max-width: min(310px, 58%); padding: 7px 9px; border: 1px solid #ffcf4066; border-radius: 4px; background: #0d1117e8; color: var(--accent); font: bold 11px/1.3 Consolas, monospace; text-align: right; pointer-events: none; }
@@ -7440,6 +7441,8 @@ function ensureSeasonLiveRacePanel() {
   const weeksGrid = document.getElementById("season-weeks-grid"), weeksLegend = weeksGrid?.previousElementSibling, weeksHeading = weeksLegend?.previousElementSibling;
   const raceNote = raceAnchor.nextElementSibling;
   if (weeksGrid && weeksHeading?.tagName === "H3" && raceNote) raceNote.before(weeksHeading, weeksLegend, weeksGrid);
+  // Dec 19 (Jim): a heading and space so the race note is not read as part of the Weeks tables above it.
+  if (raceNote && !document.getElementById("season-race-heading")) raceNote.insertAdjacentHTML("beforebegin", '<h3 id="season-race-heading" style="margin:40px 0 8px;color:var(--accent);font:11px Arial,sans-serif;letter-spacing:1px;text-transform:uppercase">Race</h3>');
   return chart;
 }
 function showSeasonLiveRaceFrame(index) {
