@@ -591,6 +591,14 @@
   #week-one-table .picks-grid tfoot td.pg-player { position: sticky; left: 0; z-index: 5; color: var(--text); text-align: left; font-weight: bold; }
   #week-one-table .picks-grid tfoot td b { color: var(--text); }
   #week-one-table td.pg-bb-pick { outline: 2px solid var(--accent); outline-offset: -2px; font-weight: bold; }
+  #week-one-table td.pg-tb-cell small.pg-tb-diff { font-size: 9px; color: var(--muted); }
+  #week-one-table td.pg-tb-cell small.pg-tb-diff.closest { color: #111; background: var(--accent); padding: 0 3px; border-radius: 2px; font-weight: bold; }
+  #week-one-table .pg-compare-button { font: bold 10px Arial, sans-serif; padding: 2px 6px; border: 1px solid var(--accent); border-radius: 3px; background: transparent; color: var(--accent); cursor: pointer; }
+  #week-one-table.pg-comparing tbody tr:not(.pg-compare-row) td { opacity: .25; }
+  #week-one-table.pg-comparing tbody tr.pg-compare-row td { background-color: var(--panel-2); }
+  #week-one-table.pg-comparing tbody tr.pg-compare-row td.pg-compare-diff { box-shadow: inset 0 0 0 2px #54d6b2; font-weight: bold; }
+  #pg-compare-banner { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 1200; display: flex; gap: 10px; align-items: center; max-width: calc(100vw - 24px); padding: 7px 10px; border: 1px solid #54d6b2; border-radius: 4px; background: #111b24; color: var(--text); font: 12px/1.3 Arial, sans-serif; box-shadow: 0 4px 14px #000a; }
+  #pg-compare-banner button { font: bold 11px Arial, sans-serif; padding: 3px 8px; border: 1px solid var(--accent); border-radius: 3px; background: transparent; color: var(--accent); cursor: pointer; }
   #week-one-table tr.pg-out td:not(.pg-player) { opacity: .38; }
   #week-one-table tr.pg-out td.pg-player { color: var(--muted); }
   #week-one-table tr.pg-out td.pg-player::after { content: " · out"; font-size: 9px; color: var(--danger); }
@@ -2963,6 +2971,68 @@ document.addEventListener("click", event => {
   if (String(window.getSelection?.() || "").trim()) return;
   panel.open = false;
 });
+// Dec 19 (Jim): once the tiebreak game has started, the TB column shows how far each guess is from the projected
+// (or final) total, and the closest guess is highlighted.
+function websiteTiebreakLive(data) {
+  const game = (data.games || [])[data.games.length - 1];
+  if (!game || data.actualTiebreaker === "" || data.actualTiebreaker == null || !Number.isFinite(Number(data.actualTiebreaker))) return null;
+  const status = websiteGameStatus(game);
+  if (!["IN", "LIVE", "IN_PROGRESS", "POST", "FINAL", "COMPLETED"].includes(status)) return null;
+  const projected = Math.round(websiteTiebreakDistribution(data).mean);
+  const distances = (data.players || []).map(player => Math.abs(Number(player.tiebreaker) - projected)).filter(Number.isFinite);
+  return { projected, closest: distances.length ? Math.min(...distances) : null, final: ["POST", "FINAL", "COMPLETED"].includes(status) };
+}
+function websiteTiebreakDistanceHtml(row, live) {
+  if (!live || !Number.isFinite(Number(row.tiebreaker)) || row.tiebreaker === "") return "";
+  const difference = Number(row.tiebreaker) - live.projected;
+  const closest = Math.abs(difference) === live.closest;
+  return ` <small class="pg-tb-diff${closest ? " closest" : ""}">${difference > 0 ? "+" : difference < 0 ? "−" : "±"}${Math.abs(difference)}</small>`;
+}
+// Dec 19 (Jim): compare two players. "Compare" in an opened row, then tap a second player: the picks where they
+// differ light up and everyone else dims. Tap either row or Done to go back.
+let websiteCompare = { pending: false, from: "", pair: null };
+function websiteCompareBanner(text) {
+  let banner = document.getElementById("pg-compare-banner");
+  if (!text) { banner?.remove(); return; }
+  if (!banner) {
+    banner = document.createElement("div");
+    banner.id = "pg-compare-banner";
+    banner.innerHTML = '<span></span><button type="button">Done</button>';
+    banner.querySelector("button").onclick = () => websiteEndCompare();
+    document.body.appendChild(banner);
+  }
+  banner.querySelector("span").textContent = text;
+}
+function websiteStartCompare(other) {
+  websiteCompare = { pending: false, from: "", pair: [websiteCompare.from, other] };
+  websiteSelectedWeekPlayer = "";
+  const table = document.getElementById("week-one-table");
+  table?.querySelectorAll("tbody tr.website-row-selected").forEach(row => { row.classList.remove("website-row-selected"); row.setAttribute("aria-selected", "false"); });
+  table?.querySelectorAll("tr.pg-needs-row").forEach(row => row.remove());
+  websiteApplyCompare();
+}
+function websiteEndCompare() {
+  websiteCompare = { pending: false, from: "", pair: null };
+  websiteCompareBanner("");
+  websiteApplyCompare();
+}
+function websiteApplyCompare() {
+  const table = document.getElementById("week-one-table");
+  if (!table) return;
+  table.classList.toggle("pg-comparing", Boolean(websiteCompare.pair));
+  table.querySelectorAll(".pg-compare-row, .pg-compare-diff").forEach(element => element.classList.remove("pg-compare-row", "pg-compare-diff"));
+  if (!websiteCompare.pair) return;
+  const rows = websiteCompare.pair.map(name => table.querySelector(`tbody tr[data-week-player="${CSS.escape(name)}"]`));
+  if (rows.some(row => !row)) { websiteEndCompare(); return; }
+  rows.forEach(row => row.classList.add("pg-compare-row"));
+  const gameColumns = [...table.querySelectorAll("thead th.pg-game:not(.pg-week-name)")].map(header => header.cellIndex);
+  let differences = 0;
+  gameColumns.forEach(column => {
+    const [left, right] = rows.map(row => row.cells[column]);
+    if (left && right && left.textContent.trim().toUpperCase() !== right.textContent.trim().toUpperCase()) { left.classList.add("pg-compare-diff"); right.classList.add("pg-compare-diff"); differences += 1; }
+  });
+  websiteCompareBanner(`${websiteCompare.pair[0]} vs ${websiteCompare.pair[1]} · ${differences} different pick${differences === 1 ? "" : "s"}`);
+}
 // Dec 19 (Jim): places a fixed pop-up just below a header and keeps it on screen. The app zoom setting scales the page,
 // so screen positions are converted to page pixels using the measured scale (works with any zoom level or browser).
 function websitePlacePopover(popover, anchorElement) {
@@ -3021,7 +3091,14 @@ function websiteShowNeedsRow() {
   [...selected.cells].forEach((selectedCell, column) => {
     const cell = document.createElement("td");
     const gameIndex = firstGameColumn >= 0 ? column - firstGameColumn : -1;
-    if (selectedCell.classList.contains("pg-week-name")) {
+    if (column === 0) {
+      const compare = document.createElement("button");
+      compare.type = "button";
+      compare.className = "pg-compare-button";
+      compare.textContent = "Compare";
+      compare.onclick = event => { event.stopPropagation(); websiteCompare = { pending: true, from: name, pair: null }; websiteCompareBanner(`Tap another player to compare with ${name}`); };
+      cell.appendChild(compare);
+    } else if (selectedCell.classList.contains("pg-week-name")) {
       cell.className = "pg-needs-label";
       cell.textContent = !impacts ? "Working it out…" : need?.out ? "No winning paths left" : need?.won ? "Won the week" : need?.must?.length ? `Needs ${need.must.map(item => String(item.winner).toUpperCase()).join(", ")}` : "How much each game matters";
     } else if (gameIndex >= 0 && gameIndex < gameHeaders.length && impacts && impacts[gameIndex] != null) {
@@ -5708,6 +5785,7 @@ function renderWebsiteWeekOneGridClean(data) {
   };
   data.favorites.forEach((favorite, index) => { html += `<th class="pg-game">${displayTeam(favorite, index)}<br><small>${data.spreads[index]}</small><br>${displayTeam(data.underdogs[index], index)}</th>`; });
   html += `<th class="pg-bb-hdr">BB</th><th class="pg-sum-hdr">TB${tiebreakDetail}</th></tr></thead><tbody>`;
+  const tiebreakLive = websiteTiebreakLive(data);
   rows.forEach(row => {
     const selected = row.name === websiteSelectedWeekPlayer;
     const knockedOut = row.pathsToVictory === 0 && !(data.games || []).every(game => ["POST", "FINAL", "COMPLETED"].includes(websiteGameStatus(game)));
@@ -5715,7 +5793,7 @@ function renderWebsiteWeekOneGridClean(data) {
     const bestBetIndex = row.picks.findIndex(pick => pick === row.bestBet);
     row.picks.forEach((pick, index) => { html += `<td class="${websiteWeekOnePickClass(data, index, pick)}${index === bestBetIndex ? " pg-bb-pick" : ""}"${index === bestBetIndex ? ' aria-label="Best Bet"' : ""}>${displayTeam(pick, index)}</td>`; });
     const bestBetClass = bestBetIndex < 0 ? "pg-bb-none" : websiteWeekOnePickClass(data, bestBetIndex, row.bestBet).replace("pg-pick", "pg-bb");
-    html += `<td class="${bestBetClass}">${bestBetIndex < 0 ? row.bestBet || "" : displayTeam(row.bestBet, bestBetIndex)}</td><td class="pg-sum-cell">${row.tiebreaker || ""}</td></tr>`;
+    html += `<td class="${bestBetClass}">${bestBetIndex < 0 ? row.bestBet || "" : displayTeam(row.bestBet, bestBetIndex)}</td><td class="pg-sum-cell pg-tb-cell">${row.tiebreaker || ""}${websiteTiebreakDistanceHtml(row, tiebreakLive)}</td></tr>`;
   });
   // Dec 19 (Jim): a "Pool picks" row shows how the field split on each game (favorite–underdog).
   const poolPicks = (data.favorites || []).map((favorite, index) => { const picked = rows.map(row => String(row.picks?.[index] || "").toUpperCase()).filter(Boolean); const favoriteCount = picked.filter(pick => pick === String(favorite || "").toUpperCase()).length; return `<td class="pg-pool-cell"><b>${favoriteCount}</b>–${picked.length - favoriteCount}</td>`; }).join("");
@@ -5734,6 +5812,8 @@ function renderWebsiteWeekOneGridClean(data) {
     });
   }
   const selectRow = row => {
+    if (websiteCompare.pending && row.dataset.weekPlayer && row.dataset.weekPlayer !== websiteCompare.from) { websiteStartCompare(row.dataset.weekPlayer); return; }
+    if (websiteCompare.pair) { websiteEndCompare(); return; }
     websiteSelectedWeekPlayer = row.dataset.weekPlayer === websiteSelectedWeekPlayer ? "" : row.dataset.weekPlayer;
     table.querySelectorAll("tbody tr").forEach(candidate => {
       const selected = candidate.dataset.weekPlayer === websiteSelectedWeekPlayer;
@@ -5744,6 +5824,7 @@ function renderWebsiteWeekOneGridClean(data) {
   websiteCurrentWeekData = data;
   websiteQueueGridEdges();
   websiteApplyInsights(websiteInsightsCache.get(websiteProbabilitySignature(data, {})) || null);
+  websiteApplyCompare();
   table.querySelectorAll("tbody tr").forEach(row => {
     row.onclick = () => selectRow(row);
     row.onkeydown = event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); selectRow(row); } };
