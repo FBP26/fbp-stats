@@ -7983,7 +7983,7 @@ function websiteWeekNameFun(rows, name) {
   return `<div class="week-name-profile name-fun">
     <section><h4>How they name</h4><div class="week-name-facts">${styleFacts}</div>${chips}${teamHtml}${holidayHtml}</section>
     ${calloutSection}
-    <section class="name-scoreboard"><h4>Names on the scoreboard</h4><div class="name-tiles">${tiles}</div>${standout.length ? `<div class="name-subhead">Standout names <small>week wins, paid weeks, each season's best, and the best and roughest weeks</small></div>${standoutTable}` : ""}${repeatHtml}</section></div>`;
+    <section class="name-scoreboard"><h4>Names on the scoreboard</h4>${standout.length ? `<p class="analysis-note">Week wins, paid weeks, each season's best, and the best and roughest weeks behind a name.</p>${standoutTable}` : ""}${repeatHtml}</section></div>`;
 }
 // Playful guesses about each player (age, job, salary...), written from their week names and pick habits. data/name_profiles.json
 let websiteNameProfilesPromise = null;
