@@ -7928,7 +7928,7 @@ function websiteWeekNameFun(rows, name) {
   const mentionRe = other => { const safe = other.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); return NAME_COMMON_WORDS.has(other.toLowerCase()) ? new RegExp(`(?<!^)\\b${safe}\\b`) : new RegExp(`\\b${safe}\\b`, "i"); };
   const callouts = others.map(other => { const re = mentionRe(other), hits = rows.filter(row => re.test(row.weekName)); return { other, hits }; }).filter(item => item.hits.length).sort((a, b) => b.hits.length - a.hits.length);
   const meRe = mentionRe(String(name));
-  const allNamed = [...websiteWeeks, ...websitePlayoffRoundNames].filter(row => String(row.weekName || "").trim() && String(row.name || "").toLowerCase() !== String(name).toLowerCase() && !/^Name missing - /i.test(row.weekName));
+  const allNamed = [...websiteWeeks.filter(row => row.competition !== "playoffs"), ...websitePlayoffRoundNames].filter(row => String(row.weekName || "").trim() && String(row.name || "").toLowerCase() !== String(name).toLowerCase() && !/^Name missing - /i.test(row.weekName));
   const calledBy = new Map(); allNamed.forEach(row => { if (meRe.test(row.weekName)) { const list = calledBy.get(row.name) || []; list.push({ ...row, weekName: websiteRepairWeekName(row.weekName).trim() }); calledBy.set(row.name, list); } });
   const calledByList = [...calledBy].map(([who, list]) => [who, list.length, list.sort((a, b) => String(a.season).localeCompare(String(b.season)) || Number(a.weekOrder || 0) - Number(b.weekOrder || 0))]).sort((a, b) => b[1] - a[1]);
   const calloutRows = [...new Set(callouts.flatMap(item => item.hits))];
