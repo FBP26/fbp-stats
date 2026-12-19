@@ -1,642 +1,2241 @@
 {
-"Gary": {
-"age": "Born in the late 1950s. Calls 40 to 60 the good years, writes like a man who remembers the pool before smartphones, and has a wife who sometimes makes the picks.",
-"job": "Retired engineer or a former manager at a German company. The names come from Munich, Europe, cruises, 14,100 feet and Key Largo, more like someone with time and a passport than a 9-to-5.",
-"salary": "Comfortable retirement, around $95,000 a year in pension and savings. “Cruising on the way to Mexico” shows up five times.",
-"home": "Grew up in Germany (“we are the champions of the world,” FC Bayern Munich), now in Florida. Hurricane Irma, St. Augustine, Jacksonville and “we still have 86” all point to the Sunshine State.",
-"football": "A Dolphins man: Miami is the team he backs most beyond what the pool does, and Buffalo is the team he goes against most.",
-"culture": "Soccer before football. The World Cup and Oktoberfest beer get as many names as the NFL.",
-"role": "The pool's travel correspondent: every week is a postcard from somewhere new.",
-"talk": "Mostly life updates and travel postcards: cruises, Munich, Nashville, the mountains and Florida weather. Lots of holiday and New Year's wishes, soccer (Bayern Munich, the World Cup), and honest complaints about his picks (“still no win”). Hardly any movie quotes."
-},
-"Jim": {
-"age": "Born in the mid-1980s. The Konami code, Napoleon Dynamite, Tropic Thunder and Office Space are the movies of someone who was a teenager around 2000.",
-"job": "Runs systems or data for a living, probably an IT or analytics manager. He built the pool's website and once named a week “set up the pool completely from the phone this time.”",
-"salary": "About $120,000. The archive is 18 seasons of a well-run, self-built operation, which reads like a salaried tech job with spare evenings.",
-"home": "Pittsburgh roots, now somewhere on the East Coast. The Steelers are his best bet 76 times, and “throw rj in the allegheny” is a Pittsburgh river joke.",
-"football": "Steelers, all the way: he backs Pittsburgh more than anyone backs any team. Indianapolis is the team he goes against most, by a wide margin.",
-"culture": "Pure movie-quote energy: almost every name is a line from a 1990s or 2000s comedy.",
-"role": "The commissioner who leaves the best one-liner in the chat and never explains it.",
-"talk": "Almost all movie and TV quotes, mostly comedies from the 1990s and 2000s: Napoleon Dynamite, Tropic Thunder, Office Space and Bill & Ted, plus lines that sound like they're from a movie but might just be Jim. Some song lyrics (Beach Boys, Lynyrd Skynyrd), the occasional Steelers or Pittsburgh joke and a few pool-running notes."
-},
-"Sean": {
-"age": "Turned 40 around 2021. One name says “I'm 40, the wife is going to trade me in for a younger model,” so he was born around 1981.",
-"job": "Teacher or school administrator, probably history or math. Billy Joel and the Suez Crisis, a 0.0666 repeating decimal, and Final Jeopardy all show up.",
-"salary": "About $80,000. A steady public-sector pay band, married, with a pool habit that never goes above $10 a week.",
-"home": "Grew up with Jim and the snow-football crew. The garbage locker, McGuire and Pops all point to the same childhood neighborhood.",
-"football": "No single team. He leans toward the Texans and Broncos and goes against the Steelers most, which is useful in a group full of Steelers fans.",
-"culture": "The Simpsons (“Dental Plan! Lisa needs braces!”), Godzilla, Metallica and 1990s wrestling.",
-"role": "The trivia guy: “In 12 years of the pool I've won week two 6 times. Week three, never.”",
-"talk": "Simpsons quotes, childhood stories with Jim and the snow-football crew (the garbage locker, McGuire), oddball trivia and math jokes, and bragging about week 2. Lots of 1990s wrestling, Godzilla and classic rock."
-},
-"Thomas": {
-"age": "Born in the early 1980s. Full House, The Matrix, V for Vendetta, Die Hard and The Shawshank Redemption are a late-1990s movie shelf.",
-"job": "Sales manager or account executive. The long, crowd-pleasing movie monologues read like a person who keeps a room entertained.",
-"salary": "About $105,000. One of the pool's biggest earners at $4,580 in winnings, and a guy who quotes Duck Dynasty while frog hunting.",
-"home": "New York or New Jersey. The Giants are the team he leans on most, by a mile, and he calls out Kevin Gilbride by name.",
-"football": "Giants first, with the Steelers as a clear second. Houston is the team he goes against most.",
-"culture": "Movie monologues, cartoons (The Nightmare Before Christmas, Rugrats) and reality TV.",
-"role": "The guy who posts a full movie scene and expects you to know which one it is.",
-"talk": "Long movie and TV quotes, often the whole scene: Shawshank, The Matrix, V for Vendetta, Die Hard, Full House, Rugrats, Nightmare Before Christmas. Plenty of Giants talk (“Go GIANTS!!!”) and riddles."
-},
-"RJ": {
-"age": "Born in the mid-1980s. He has young kids (“my 4 year old”), a wife named Jen, and a train-table-age son.",
-"job": "Lawyer or compliance officer. He writes the longest, most structured week names in the pool (7.3 words on average) and is happy to argue a point.",
-"salary": "About $135,000. Golf drivers, Patriots road trips and Venmo jokes suggest a comfortable professional salary.",
-"home": "New England roots (Rhode Island, by way of Buster), now living in New York or Virginia. Gourmet Virginia peanuts, Pats road trips and a jog he takes once a year.",
-"football": "Patriots through and through: New England is his best bet 65 times, and Pittsburgh is the team he goes against most.",
-"culture": "Dumb and Dumber, Napoleon Dynamite and dad jokes for his kids.",
-"role": "The family storyteller: every week is a report on his kids, his wife or Buster.",
-"talk": "Family life (his kids, his wife Jen, his parents), Patriots bragging and Tom Brady worship, dad jokes and long setups with a punchline. Some Dumb and Dumber and Napoleon Dynamite, and a lot of ribbing Buster and Jim."
-},
-"DMac": {
-"age": "Born in the late 1970s. J.P. Losman, Rob Johnson-era Bills grief, The Karate Kid and 1980s wrestling (Bam Bam Bigelow).",
-"job": "Journalist or sports writer; he joked about being “a doctor journalism man” and drops New York Times and YouTube links.",
-"salary": "About $75,000. Paying for Domino's in loose change shows up, and so does Vegas.",
-"home": "Western New York, near Buffalo. The Bills are his best bet 234 times, more than any player has bet any team.",
-"football": "The pool's biggest Bills fan. He goes against Miami and New England most, the Bills' oldest rivals.",
-"culture": "It's Always Sunny (“Rum Ham”), The Karate Kid, hip-hop lyrics and YouTube links.",
-"role": "The link-poster: half his names are a clip you have to go watch.",
-"talk": "Bills, Bills, Bills: grief, hope and old Bills players. Also a lot of YouTube and news links, It's Always Sunny, The Karate Kid, 1980s wrestling and hip-hop lyrics."
-},
-"Buster": {
-"age": "Born in the early 1960s. He calls 40 to 60 the golden years and is a grandfather (“Baby Sammie”).",
-"job": "Retired tradesman, probably a carpenter or contractor: cut, split, stack, firewood, a fruit tree, homemade wine and deer hunting.",
-"salary": "About $60,000 a year, retired. Winters in Florida as a snowbird, bike week in Daytona and lobster feasts.",
-"home": "Rhode Island (“Clueless in R I”), with winters in Florida.",
-"football": "A Cowboys fan who goes against the Steelers and Packers more than anyone else in his family.",
-"culture": "Macy's Thanksgiving Day Parade, Taylor Swift on the radio and dad jokes about witches.",
-"role": "Everyone's dad: big holiday wishes and a report on what he cooked this week.",
-"talk": "His life: hunting, firewood, Florida winters, Daytona bike week, what he ate for breakfast, lobster dinners, the grandkids and the holidays. Dad jokes and the occasional “I have no clue what's going on with these football games.”"
-},
-"Pops": {
-"age": "Born in the 1950s. He's the pool's dad (Sean: “Pops: Just wait until you have to work”), and Shaina gets the occasional “love to Shaina.”",
-"job": "Retired small-business owner or accountant. “Fiscal Cliff,” “If at first you don't succeed bet more $$$$” and “Brother can you spare a dime” lean toward money.",
-"salary": "About $85,000 a year in retirement. Very comfortable sending “Week 14 donation to RJ.”",
-"home": "Upstate New York or Buffalo roots. “Play the game in Buffalo. 5 feet of snow is perfect.”",
-"football": "Bills, through and through: Buffalo is his best bet 69 times. Jacksonville is the team he goes against most.",
-"culture": "Baseball as much as football: the Mets, the Yankees, A League of Their Own and Back to the Future.",
-"role": "The good sport: two hundred variations of “wait til next year.”",
-"talk": "Complaining about not winning (“Wait til next year,” “I sound like a Mets fan”), Bills hope, holiday wishes and baseball. Plenty of good-natured congratulations to whoever won."
-},
-"Bo": {
-"age": "Born in the mid-1980s. Napoleon Dynamite, Back to the Future, The Big Lebowski (“that rug brought the room together”) and a mother who does chores with Jim.",
-"job": "Bartender-turned-restaurant manager, or a hospitality job with late nights. Falling asleep before Thursday night games, Haxall Point on a Tuesday at 8 PM, and processed meats.",
-"salary": "About $70,000. University of Richmond basketball and Virginia politics, without the big-money flexing of the others.",
-"home": "Richmond, Virginia: Haxall Point, the University of Richmond (“Mooney is the losingest coach in UR history”) and Virginia governor races.",
-"football": "A Vikings fan in Virginia: “SKOL,” Brad Childress, Zimmer and Cousins. He goes against the Eagles and Bills most.",
-"culture": "The Big Lebowski, Wolf Creek, fantasy baseball and early-2000s hip-hop.",
-"role": "The heckler: most likely to name an opponent's quarterback in an unflattering way.",
-"talk": "Vikings misery, other people's quarterbacks, University of Richmond and Virginia politics, and R-rated jokes. Movie lines from The Big Lebowski, Napoleon Dynamite and Back to the Future."
-},
-"D Price": {
-"age": "Born in the late 1980s. Discovery Zone roller slides, The Office (Michael Scott), Harold & Kumar and Billy Madison.",
-"job": "Office manager or IT support, a person who does “Michael Scott” impressions on the job. “If you don't like your job, you don't go on strike; you go in every day and do it really half-assed.”",
-"salary": "About $70,000. The Price brothers jokingly “distribute the pick-em winnings,” a joke for someone still building up savings.",
-"home": "Pittsburgh area, like the rest of the Price family. The Steelers are his team, and he goes against Baltimore most.",
-"football": "Steelers first, with the Broncos and Seahawks as backups. He goes against the Ravens, the Steelers' rival, most.",
-"culture": "The Office, Harold & Kumar, Arrested Development and Chris Farley bits.",
-"role": "The bit guy: every name is a quote from a comedy, delivered with full commitment.",
-"talk": "Comedy bits and quotes: The Office (Michael Scott), Billy Madison, Harold & Kumar, Arrested Development, Chris Farley, Happy Gilmore. Some Steelers talk and Price-brothers jokes."
-},
-"Nils": {
-"age": "Born in the mid-1970s. He wrote surgical-training jokes in his 40s and had a full career by the 2020 pandemic.",
-"job": "Surgeon. Easily the clearest guess in the pool: “2 gallbladder, removal of foreign body, exploratory laparotomy, and appendectomy,” “white coat after DABS and FACS,” Hering's nerve and Rigler's sign.",
-"salary": "About $450,000. General surgeons in the Northeast earn well into six figures.",
-"home": "Western New York. The Bills are his best bet 174 times, and he writes “Buffalo buffalo Buffalo buffalo” like a local.",
-"football": "Bills and Lions fan, which is a hard way to live. He goes against the Steelers most.",
-"culture": "The Karate Kid, Cobra Kai and medical-school mnemonics.",
-"role": "The doctor in the chat. During 2020 his names were public-health updates.",
-"talk": "Surgery and medicine: surgical sayings, anatomy signs and, during 2020, pandemic updates. Also Bills Best Bet announcements, “Buffalo buffalo Buffalo” wordplay, and Karate Kid and Cobra Kai quotes."
-},
-"JLew": {
-"age": "Born in the late 1970s. Caddyshack, Airplane!, Top Gun, Dumb and Dumber and Revenge of the Nerds (“Lambda Lambda Lambda”).",
-"job": "Sales rep or financial advisor who travels to Vegas and South Dakota to hunt pheasants. Plenty of weekends away.",
-"salary": "About $110,000. Vegas trips, pheasant hunting in South Dakota and New York nights out.",
-"home": "Indiana: the Colts, “Fuck Purdue!!” (an Indiana University fan) and “Go Horse.”",
-"football": "Colts first, Packers second. He goes against the Texans most, Indianapolis's division rival.",
-"culture": "1980s comedies (Caddyshack, Airplane!) and James Bond (“Shaken, not stirred”).",
-"role": "The cheerleader: “Go Colts!!” comes up a lot, usually with two exclamation points.",
-"talk": "Colts cheering (“Go Colts!!,” “Go Horse”), 1980s comedy quotes (Caddyshack, Airplane!, Dumb and Dumber, Top Gun), Vegas trips and holiday greetings."
-},
-"Ron": {
-"age": "Born in the early 1970s. Remembers the Bounty Bowl and Buddy Ryan, and quotes The Great Gatsby, Dune and The Catcher in the Rye.",
-"job": "English teacher or librarian. He's the only player who quotes F. Scott Fitzgerald, J. D. Salinger and Frank Herbert in a football pool.",
-"salary": "About $75,000. A teacher's salary, plus Canadian breakfast stout on the weekends.",
-"home": "Philadelphia: the Tacony-Palmyra Bridge, Geno's, Xfinity Live, the Wing Bowl and the Sixers, Flyers and Phillies.",
-"football": "Eagles above all. He goes against Dallas most, which is the most Philadelphia thing possible.",
-"culture": "Classic novels, Philly sports radio and Silver Linings Playbook.",
-"role": "The literary one. His names read like a book club handout.",
-"talk": "Eagles and Philly sports (Foles, Andy Reid, Chip Kelly), quotes from classic novels (Gatsby, Dune, Catcher in the Rye, Hemingway), Latin jokes and Philadelphia landmarks."
-},
-"A Price": {
-"age": "Born in the early 1980s. Seinfeld (“I am Costanza, lord of the idiots”), Nickelback, Parks and Recreation (Duke Silver) and Tim Tebow.",
-"job": "Sells women's shoes, or at least claims to (“Envy me. That's my wife. Those are my kids and I sell women's shoes.”). Our real guess: a sales manager.",
-"salary": "About $85,000. Married, kids, and his self-esteem “100% dependent on my pick em score.”",
-"home": "Pittsburgh area. Part of the Price family, with the Steelers as his best bet.",
-"football": "Steelers, then Packers. He goes against the Browns most, the Steelers' oldest rival.",
-"culture": "Seinfeld, country music (“Fishin' in the Dark”) and Parks and Recreation.",
-"role": "The self-deprecating one: “I have low self esteem, and this pick em is largely the cause.”",
-"talk": "Seinfeld and George Costanza, country song lyrics (Fishin' in the Dark), Parks and Recreation, and self-deprecating jokes about how bad his picks make him feel."
-},
-"Barb": {
-"age": "Born in the early 1960s. RJ's mom (“RJ is almost as hot as his dad”), Lucas's grandmother, and she remembers a Grace who's “been gone for 30 years.”",
-"job": "Elementary school teacher or office manager. Holiday cookie packages, pumpkin carving and “Lucas, let's play in the leaves!”",
-"salary": "About $70,000. A Wine of the Month Club member with real estate closings and long weekends on the Cape.",
-"home": "Rhode Island: Lucky House, Hilltop, the Citizen's Club and three days on Cape Cod with the girls.",
-"football": "No single team. She leans toward the Panthers and Vikings and goes against the Bengals most.",
-"culture": "Christmas Vacation, Christmas music and million-dollar salsa.",
-"role": "The family's biggest fan: half her names are a love note to her husband or a dig at RJ.",
-"talk": "Family love notes (her husband, RJ, the grandkids), holidays, cookies and salsa, trips to the Cape and around Rhode Island. Some ribbing of RJ and Buster."
-},
-"Mike H": {
-"age": "Born in the late 1970s. Dazed and Confused, Talladega Nights, Old School, Billy Madison and Christmas Vacation.",
-"job": "Owns a small business, maybe a bar or a landscaping company. “I got a business to run. This is like my office as well as my home.”",
-"salary": "About $90,000. Running his own shop, with a Thanksgiving Stouffer's turkey joke.",
-"home": "Texas or the Southwest. A Cowboys fan who goes against the Eagles and Washington most, the classic Dallas pattern.",
-"football": "Cowboys, by a mile: Dallas is his best bet 74 times.",
-"culture": "Will Ferrell movies, Tommy Boy, Bad Santa and Forrest Gump.",
-"role": "The guy who quotes a whole movie scene, R-rated version.",
-"talk": "Movie scenes, usually R-rated: Dazed and Confused, Talladega Nights, Old School, Billy Madison, Bad Santa and Christmas Vacation. Plus Cowboys talk."
-},
-"Blake": {
-"age": "Born in the early 1980s. Billy Madison, The Big Lebowski, The Wolf of Wall Street, Borat, Ferris Bueller and The Simpsons.",
-"job": "Marketing or advertising: Brockmire, Anchorman and witty week names. “I always spend so much time thinking of a witty name.”",
-"salary": "About $110,000. One of the better pickers (.516) and a $3,870 winner.",
-"home": "Kentucky: Louder Than Life (the Louisville music festival) and college sports talk.",
-"football": "Patriots fan; New England is his best bet 75 times. He goes against Buffalo most.",
-"culture": "Will Ferrell, Sacha Baron Cohen and baseball (The Sandlot, A League of Their Own).",
-"role": "The comedy writer, who also apologizes when he runs out of ideas.",
-"talk": "Comedy quotes: Billy Madison, The Big Lebowski, Borat, The Wolf of Wall Street, Ferris Bueller, The Simpsons, Brockmire. Sometimes he admits he ran out of ideas."
-},
-"Travis": {
-"age": "Born in the late 1980s. Monty Python, Star Wars jokes, Borat, Step Brothers and a young daughter named Hallie.",
-"job": "Engineer or estimator who carries a tape measure (“that's a WAY better than calling it a tape measure!”). A math-and-measurement guy.",
-"salary": "About $95,000. Bets on elections and still golfs with Buster, Jim and RJ.",
-"home": "Indiana: the Colts are his team, and his little brother roots for the Broncos.",
-"football": "Colts first, best bet 65 times. He goes against Tampa Bay and Buffalo most.",
-"culture": "Dad jokes (“Lettuce turnip the beet!”), Star Wars and Will Ferrell.",
-"role": "The dad-joke machine: knock-knock jokes every week.",
-"talk": "Dad jokes and knock-knock jokes, Colts frustration, stories about his daughter Hallie, and Will Ferrell and Monty Python quotes."
-},
-"Divine1": {
-"age": "Born in the early 1970s. Ricky Williams, Hamburger Helper and “winner winner, chicken dinner.”",
-"job": "Sales or corporate manager who makes picks from meetings (“can I do this from my meeting?”).",
-"salary": "About $90,000. Thinks about “what to do with half a Billion” and enjoys a steak and a bottle of wine.",
-"home": "South Florida: a Dolphins diehard, with Miami as his best bet 32 times.",
-"football": "Dolphins and 49ers. He goes against the Steelers and Patriots most.",
-"culture": "Monday Night Football (“are you ready for some football?”) and blues lyrics.",
-"role": "The steady regular, there for 15 seasons, still asking “don't know why I'm still doing this.”",
-"talk": "Football commentary (Dolphins, the refs, the Saints and Colts streaks), holiday wishes and complaints about his luck (“If it weren't for bad luck, I'd have no luck at all”)."
-},
-"Watts": {
-"age": "Born in the early 1970s. Dazed and Confused, Talladega Nights, and deep-frying birds in the 1990s.",
-"job": "Navy veteran (“some amazing ping pong ball shows in the Navy”), now a contractor or maintenance supervisor.",
-"salary": "About $80,000. Veteran benefits plus a steady trade job.",
-"home": "Michigan: the Lions (“rebuilding since 1957”), the Detroit Tigers and Michigan football (“Wolverinegate”).",
-"football": "Lions fan through the tough years. He goes against the Giants and Bills most.",
-"culture": "Will Ferrell movies, Detroit sports radio and the Triple Crown.",
-"role": "The one Jim has to watch: the most likely to need a PG-13 filter.",
-"talk": "Lions and Detroit sports (Tigers, Michigan), digs at other team names, Navy stories, and the pool's most R-rated jokes. Dazed and Confused and Talladega Nights lines."
-},
-"BoJane": {
-"age": "Born in the early 1960s. A grandmother (“Bring Grammie good luck!!”) and Buster's sister or cousin.",
-"job": "Nurse or dental hygienist. Very caring, always celebrating veterans, birthdays and health in the new year.",
-"salary": "About $70,000. Patriots games for her birthday and frequent family get-togethers.",
-"home": "New England, probably Massachusetts or Rhode Island. “It's looking like New England weather!!”",
-"football": "Patriots fan; New England is her best bet 64 times. She goes against the Vikings most.",
-"culture": "Christmas songs, Madonna and Frank Sinatra (“I did it My Way!!!”).",
-"role": "The pool's greeting card: two exclamation points on every name.",
-"talk": "Holidays, birthdays and family shout-outs (Dad, the grandkids, DP), Patriots games, and Christmas songs, almost always with a few exclamation points."
-},
-"Will": {
-"age": "Born in the late 1980s. Hip-hop lyrics, a long run of YouTube music links and “Making million dollar deals from my iPhone.”",
-"job": "Sales or business development: “Making million dollar deals from my iPhone” and Ayn Rand-style quotes about money.",
-"salary": "About $95,000, with commission. “Living big dog style & straight coasting.”",
-"home": "Texas, maybe Dallas or Houston. He backs the Cowboys and Texans and goes against the Giants most.",
-"football": "Cowboys and Patriots, with no strong hate. He goes against the Giants most.",
-"culture": "Hip-hop and country music videos, mostly posted as YouTube links.",
-"role": "The DJ: his week name is often just a song you have to click.",
-"talk": "Music: YouTube links to songs (hip-hop and country), song lyrics, and hustle quotes like “Making million dollar deals from my iPhone.”"
-},
-"Brianna": {
-"age": "Born in the early 1990s. Harry Potter, The Big Bang Theory (“Soft kitty, warm kitty”) and How I Met Your Mother.",
-"job": "Scientist or lab tech (“A neutron walks into a bar...”), or a librarian who loves Dumbledore quotes.",
-"salary": "About $75,000. Married to Ron, with a household that follows Philadelphia sports.",
-"home": "Philadelphia area, married to Ron. She backs the Eagles more than anything else.",
-"football": "Eagles and Bills. She goes against the Lions most.",
-"culture": "Harry Potter, The Big Bang Theory and fantasy novels.",
-"role": "The quote collector: every name is a line from a book or show.",
-"talk": "Quotes from books and TV: Harry Potter (Dumbledore), The Big Bang Theory, How I Met Your Mother and romance-novel lines. Some Eagles."
-},
-"M Price": {
-"age": "Born in the late 1980s. Step Brothers, Major League, Curb Your Enthusiasm (“pretty, pretty good”) and The Office.",
-"job": "Software developer or analyst: a name written in binary that spells “steelers,” and “Double-blind random.”",
-"salary": "About $95,000. Jokes about Powerball and being unemployed on Black Friday, but programs in binary.",
-"home": "Pittsburgh area, like the rest of the Price family. The Steelers are his best bet 28 times.",
-"football": "Steelers first, then the Dolphins and Broncos. He goes against Dallas most.",
-"culture": "Curb Your Enthusiasm, Major League and baseball movies.",
-"role": "The nerd of the Price brothers: binary-code week names and statistical jokes.",
-"talk": "Comedy quotes (Step Brothers, Major League, Curb Your Enthusiasm), Steelers complaints, nerdy jokes (a name in binary) and holiday-season sarcasm."
-},
-"Khloufe": {
-"age": "Born around 1987. “I'm not 30. I'm 21 plus 9 years of drinking experience,” written around 2017.",
-"job": "Travels for work, maybe a flight attendant or international sales rep: Australia, London, Vegas and “Back in the states. Where should I go next.”",
-"salary": "About $80,000. Lots of trips, and still threatening to quit the pool every year.",
-"home": "Pittsburgh area. The Steelers are his best bet 105 times.",
-"football": "Steelers fan above all. He goes against the Dolphins and Bengals most.",
-"culture": "Talladega Nights (“if you're not first, you're last”) and Australian barbecues.",
-"role": "The guy who quits the pool every December and is back every September.",
-"talk": "Complaining about losing (“2nd place is the first loser,” “last week in the pool”), travel (Australia, London, Vegas), Steelers, and R-rated one-liners."
-},
-"DP": {
-"age": "Born in the late 1950s. Remembers Butch Songin (a 1960s Boston quarterback), the Radio Flyer wagon and Pete Rose.",
-"job": "Retired, probably a sports-business lawyer or accountant. He writes about NIL deals, guaranteed salaries and how teams pay players.",
-"salary": "About $90,000 a year in retirement. Winters in Mexico and pays for BoJane's entry for the rest of the season.",
-"home": "New England roots. He now spends part of the year in Mexico (“El fútbol en México es fútbol de verdad”).",
-"football": "Chiefs fan; Kansas City is his best bet 50 times. He goes against the Vikings and Bills most.",
-"culture": "Baseball history, college sports and The Lion King.",
-"role": "The sports-business columnist: every week is a question about money in sports.",
-"talk": "Sports business and money questions: NIL deals, salaries and the price of sneakers. Baseball history, jokes from Mexico and “I hope I get that Radio Flyer wagon.”"
-},
-"Nick C": {
-"age": "Born in the mid-1980s. Step Brothers, Anchorman, Dumb and Dumber, White Men Can't Jump and Old School.",
-"job": "Restaurant manager or bartender; there's a lot of bar-adjacent humor.",
-"salary": "About $70,000. A solid picker (.512) who's lost two weeks on a tiebreaker.",
-"home": "Washington, DC area. The Commanders are his best bet and his favorite team.",
-"football": "Commanders fan who goes against the Giants and Cowboys most, NFC East rivals.",
-"culture": "Will Ferrell, White Men Can't Jump and Dumb and Dumber.",
-"role": "The guy who blames Jim when he loses: “I blame Jim, this pool is rigged.”",
-"talk": "Movie quotes (Step Brothers, Anchorman, Dumb and Dumber, White Men Can't Jump), Commanders talk and blaming Jim for his tiebreaker losses."
-},
-"Dan": {
-"age": "Born in the late 1970s. Kingpin, Rocky, Happy Gilmore, Eminem and The Simpsons.",
-"job": "Bartender or bar owner: “Look for the drunk guy in the Brent Celek jersey on MNF!”",
-"salary": "About $65,000. Played eight seasons, then left the pool in 2016.",
-"home": "Philadelphia: the Garbage Picking, Field Goal Kicking Philadelphia Phenomenon (David Akers).",
-"football": "Eagles fan. He goes against the Bills and Cowboys most.",
-"culture": "Kingpin, Rocky and The Simpsons.",
-"role": "The Philly diehard.",
-"talk": "Eagles and Philly references, comedy quotes (Kingpin, Rocky, Happy Gilmore, The Simpsons) and YouTube links."
-},
-"Mac": {
-"age": "Born in the early 1990s. Recently got a new roommate who needs diapers changed (a new baby).",
-"job": "Teacher or coach: “Long week with a short weekend ahead,” paid-holiday jokes and fantasy football trades.",
-"salary": "About $65,000, with a new baby at home.",
-"home": "South Carolina: Gamecocks football and Oak Island, North Carolina, trips.",
-"football": "No single team. He backs the 49ers and Commanders most and goes against Dallas.",
-"culture": "Fantasy football and Southern sayings (“Ole blind hog finds an acorn”).",
-"role": "The grateful newcomer: “Thanks for putting together this physical distancing entertainment!”",
-"talk": "Thank-yous to Jim and the group, life updates (a new baby, Oak Island trips), Gamecocks football and Southern sayings."
-},
-"Heinz": {
-"age": "Born in the 1940s. Writes in ALL CAPS, the way people who learned to type on a typewriter do.",
-"job": "Retired, probably a German-trained engineer or machinist: short, practical week names.",
-"salary": "About $60,000 a year in retirement.",
-"home": "Probably Germany by birth, now in the United States. The name Heinz, the CAPS and the short names.",
-"football": "Giants and Ravens. He goes against Jacksonville most.",
-"culture": "Holidays and good wishes.",
-"role": "The optimist: “NEED SOME WINS” in 20 different ways.",
-"talk": "Short good-luck wishes in ALL CAPS: “NEED SOME WINS,” “HAPPY NEW YEAR,” “LOOKS LIKE ANOTHER GOOD WEEK.”"
-},
-"OscarsOscars": {
-"age": "Born in the early 1990s. Dragon Ball Z (“Super Sayian”), Brady Quinn and Lonely Island lyrics.",
-"job": "College student turned junior accountant or IT tech. Lots of “OscarsOscars” as a name, and short, low-effort week names.",
-"salary": "About $55,000. Prays for the Ravens and complains about tiebreakers.",
-"home": "Ohio: a Browns fan who goes against Buffalo and San Francisco.",
-"football": "Chargers, Browns and Panthers, the underdog shelf. He goes against Buffalo most.",
-"culture": "Anime and Sheryl Crow (“If it makes you happy”).",
-"role": "The guy who signs every week with his own username.",
-"talk": "Mostly just his own name, some YouTube links, and quick reactions to how badly his picks are going."
-},
-"DG": {
-"age": "Born in the late 1980s. Seinfeld (“These pretzels are making me thirsty,” the feats of strength), Jingle All the Way and Schitt's Creek.",
-"job": "Finance or crypto: “BTC to hit 70k by the Sunday night games.”",
-"salary": "About $100,000, plus a Bitcoin wallet.",
-"home": "Dallas area. A Cowboys fan who still says “Cowboys still suck but a little less than two weeks ago.”",
-"football": "Cowboys and Bills. He goes against the Steelers most.",
-"culture": "Seinfeld, Schitt's Creek and the Sex Pistols (“God save the queen”).",
-"role": "The hot-take generator: “Jingle All the Way is the best Christmas movie.”",
-"talk": "Hot takes about movies and TV (Jingle All the Way, Schitt's Creek), Seinfeld lines, Cowboys gripes, and crypto."
-},
-"Christian": {
-"age": "Born in the late 1970s. A son with a BB gun, Under Armour ads (“WE MUST PROTECT THIS HOUSE”) and Brett Favre jokes.",
-"job": "High school football coach or teacher in Texas: “Introducing your 3A div 2 Texas state champion Coldspring Trojans!!!”",
-"salary": "About $65,000. A Texas teacher's salary, plus whiskey and sardines for breakfast.",
-"home": "Coldspring, Texas. “East coast. West coast... I don't give a F, I'm from Texas.”",
-"football": "Texans and Patriots. He goes against Miami most.",
-"culture": "Texas high school football and Southern sayings.",
-"role": "The Texas booster club.",
-"talk": "Texas pride, high school football, country sayings (“Horseshoes and hand grenades”) and family jokes."
-},
-"Jon Campbell": {
-"age": "Born in the late 1980s. Will Smith lyrics, Back to the Future, Ace Ventura and Braves World Series talk.",
-"job": "Insurance agent or a sales job with a boss (“Don't tell my boss”).",
-"salary": "About $70,000. He just made his final car payment and now has “way more money to gamble.”",
-"home": "Atlanta. The Braves, Freddie Freeman and an apology to the city of Atlanta for jinxing the team.",
-"football": "Panthers first. He goes against the Titans and Steelers most.",
-"culture": "Fantasy football, baseball and 1990s hip-hop.",
-"role": "The fantasy football guy, with titles he'll tell you about.",
-"talk": "Braves baseball, fantasy football (his championships and his bench mistakes), 1990s hip-hop lyrics, and joking about his $10 a week."
-},
-"Shaina": {
-"age": "Born in the mid-1990s. Legally Blonde, the Fyre Festival documentary, Zoom and Webex jokes, and pandemic-era humor.",
-"job": "Corporate trainer or events coordinator: “Webinar platform rankings: Zoom > WebEx > Google Meet > Microsoft Teams.”",
-"salary": "About $75,000. A young professional's salary, with Rivers Casino stories.",
-"home": "Pittsburgh. Rivers Casino, Mike Tomlin quotes and the Steelers.",
-"football": "Steelers, all the way. She quotes Mike Tomlin weekly. She goes against the Colts most.",
-"culture": "Reality TV, Food Network and NFL Twitter.",
-"role": "The pool's columnist: her names read like a sports blog.",
-"talk": "Steelers, especially Mike Tomlin quotes, and sharp takes on other teams, written like a sports blog. Also Legally Blonde, Food Network and work-from-home jokes."
-},
-"Sara": {
-"age": "Born in the late 1980s. Pops's daughter-in-law (“When your FIL texts you just to talk trash”).",
-"job": "Teacher or nurse: Benadryl at 100 mg, a Halloween teacher costume, and a lot of YouTube links.",
-"salary": "About $70,000.",
-"home": "Buffalo area. Married into Pops's family and backs the Eagles and Bills.",
-"football": "Eagles and Bills. She goes against the Steelers most.",
-"culture": "YouTube clips and NFL highlight videos.",
-"role": "Pops's roaster: 24 of her names are about Pops.",
-"talk": "Roasting Pops: 24 of her names are jokes about his picks. Plus YouTube clips."
-},
-"Jen": {
-"age": "Born in the mid-1980s. RJ's wife. Elf (“I'm a cotton-headed ninny muggins”), Anchorman and The Office.",
-"job": "Chemistry teacher or pharmacist: “Potassium Nitrate. Don't hate, it's great. It can act like an oxidizer.”",
-"salary": "About $80,000. Picks on Friday and loves her two-day work week.",
-"home": "Lives with RJ, with roots in Denver. She went to see Peyton Manning play.",
-"football": "Broncos and Peyton Manning, even with a Patriots-fan husband. She goes against Dallas most.",
-"culture": "Will Ferrell, The Office and Ferris Bueller.",
-"role": "The comedy chemist.",
-"talk": "Will Ferrell (Elf, Anchorman), The Office, Ferris Bueller, chemistry jokes and Peyton Manning love."
-},
-"M Smith": {
-"age": "Born in the late 1980s. Varsity Blues, Rudy, Napoleon Dynamite and Rounders.",
-"job": "Poker player or financial trader: “I will splash the pot whenever the fk I please” and FanDuel.",
-"salary": "About $85,000, give or take a big pot.",
-"home": "Chicago: opening day at Wrigley and Cubs dread.",
-"football": "Cowboys and Vikings. He goes against Carolina most.",
-"culture": "Varsity Blues, Rounders and Napoleon Dynamite.",
-"role": "The card shark.",
-"talk": "Sports movie quotes (Varsity Blues, Rudy, The Waterboy, Rounders), poker talk and Cubs dread."
-},
-"Samanthony": {
-"age": "Born in the early 1990s. A couple (Samantha and Anthony) who expected a baby girl in 2020 and now have a toddler.",
-"job": "Two therapists: “When two psychotherapists chose your picks based on their favorite mascot.”",
-"salary": "About $150,000 combined.",
-"home": "A Packers fan and a Steelers fan who vacation in the Dominican Republic.",
-"football": "Packers and Steelers. They go against the Bengals most.",
-"culture": "Daniel Tiger's Neighborhood, Pokémon and Mister Rogers.",
-"role": "The young parents.",
-"talk": "Family life: their baby girl, the toddler, Daniel Tiger, vacations in the Dominican Republic. Plus Packers and Steelers."
-},
-"Mark Lynch": {
-"age": "Born around 1955. He remembers being in third grade when JFK was killed.",
-"job": "Still working (“Job going great I think”), probably a union tradesman or a public-works supervisor.",
-"salary": "About $70,000. “No Powerball win, got to stick with the day job.”",
-"home": "The Jersey Shore. “The Jersey Shore Will Rise Again” after Sandy.",
-"football": "Giants first, with the Dolphins and Bears as backups. He goes against the Patriots most.",
-"culture": "The Yankees and the Giants.",
-"role": "The easygoing veteran: “Go Somebody Not Sure Who.”",
-"talk": "Easygoing life updates and Giants or Jersey Shore notes, plus the admission he can't figure the season out."
-},
-"Pond": {
-"age": "Born in the late 1970s. Top Gun, The Matrix, Total Recall, Highlander, Goodfellas and Rounders.",
-"job": "Poker player or financial trader: “If you can't spot the sucker in your first half hour at the table then you are the sucker.”",
-"salary": "About $110,000. “We're not just doing this for money. We're doing it for a shitload of money!”",
-"home": "Probably the Northeast. No strong team: he leans toward the Titans and Cowboys and goes against Buffalo most.",
-"football": "A spread-the-love picker with no clear favorite.",
-"culture": "1980s action movies and Mean Girls (“Stop trying to make fetch happen”).",
-"role": "The movie buff who joined in 2023 and quotes a classic every week.",
-"talk": "Classic movie quotes: Top Gun, The Matrix, Goodfellas, Total Recall, Highlander, Rounders and Mean Girls."
-},
-"KP": {
-"age": "Born in the mid-1990s. Kenny Chesney lyrics, Talladega Nights, LinkedIn posts and Virginia Tech pride (“go hokies!”).",
-"job": "Marketing or social media: VoteGrayGaulding.com, LinkedIn shout-outs and Microsoft email jokes.",
-"salary": "About $65,000.",
-"home": "Virginia: a Hokies fan who backs Washington.",
-"football": "Commanders first. She goes against the Steelers most.",
-"culture": "Country music, Talladega Nights and NASCAR.",
-"role": "The hype person, cheering for everyone else's wins.",
-"talk": "Song lyrics (country and pop), shout-outs to other players' wins, holiday wishes and Hokies football."
-},
-"Jeff": {
-"age": "Born in the late 1970s. Married to Chrissy, with a family he calls the Earnshaw clan.",
-"job": "Family man with a regular 9-to-5, maybe an accountant: short names, mostly his family's name.",
-"salary": "About $75,000.",
-"home": "Philadelphia area. The Eagles are his team.",
-"football": "Eagles first. He goes against Buffalo and Tampa Bay most.",
-"culture": "Herman Cain jokes, 2012-era politics.",
-"role": "The guy who blames Jim: “jim is a bad influence,” in a dozen spellings.",
-"talk": "His family (“the Earnshaw clan,” “Jeff and Chrissy”) and blaming Jim: “jim is a bad influence.”"
-},
-"Ziz": {
-"age": "Born in the early 1980s. Back to the Future (“Roads? Where we're going...”), Fast Times at Ridgemont High and Led Zeppelin IV.",
-"job": "History or music teacher: Abe Lincoln trivia, Buzz Aldrin's mother's maiden name and a blues riff in B.",
-"salary": "About $70,000.",
-"home": "Michigan or Indiana. He backs the Lions and Colts and goes against the Texans most.",
-"football": "Lions and Colts.",
-"culture": "Back to the Future, Led Zeppelin and Press Your Luck (“No whammys”).",
-"role": "The trivia guy, with a fun fact every week.",
-"talk": "Trivia and fun facts (Lincoln, Buzz Aldrin), Back to the Future, Led Zeppelin, and dad jokes."
-},
-"P.S.": {
-"age": "Born in the late 1960s. Has a college-grad kid (“SWEET P is a college GRAD!!!!”).",
-"job": "Party planner or bar manager: “TIME FOR SHOTS,” margaritas and “GOOD, GREAT, GRAND, WONDERFUL... EVERYONE ON THE BUS!!”",
-"salary": "About $70,000. $27 an hour, by their own week name.",
-"home": "Probably Rhode Island, near Barb. Went to a game in Wisconsin, 50-yard line, row 21.",
-"football": "No single team: the 49ers, Cowboys and Jets. Goes against Buffalo most.",
-"culture": "Home Alone (“keep the change, ya filthy animal”) and Step Brothers.",
-"role": "The party starter: ALL CAPS and lots of exclamation points.",
-"talk": "Party talk in ALL CAPS: shots, margaritas, moving day, a kid's graduation, and Home Alone and Step Brothers quotes."
-},
-"Sam": {
-"age": "Born in the late 1980s. A mom with a young daughter, Hannah, who putts with a 9-iron.",
-"job": "Office manager or teacher who golfs every chance she gets: Nags Head golf trips and The Office (“Future Dwight”).",
-"salary": "About $70,000.",
-"home": "Rhode Island family (Buster's daughter), with trips to the Outer Banks.",
-"football": "Packers fan; Green Bay is her best bet 12 times.",
-"culture": "The Office and golf.",
-"role": "The occasional player, back whenever Hannah says “Mommy we need to do football picks!”",
-"talk": "Her daughter Hannah, golf trips to Nags Head, and The Office."
-},
-"Doc": {
-"age": "Born in the early 1980s. Ghostbusters (Peter Venkman), Teenage Mutant Ninja Turtles and Dust in the Wind.",
-"job": "History grad student or professor: the Battle of Tours, the Bolshevik Revolution and a name written in Russian.",
-"salary": "About $60,000.",
-"home": "Probably the Southwest: the Desert Tortoise and Las Vegas.",
-"football": "No favorite. He goes against Indianapolis most.",
-"culture": "History, 1980s movies and Disaronno on the rocks.",
-"role": "The history buff (two seasons, 2009 to 2011).",
-"talk": "History (the Battle of Tours, the Bolshevik Revolution), Ghostbusters and 1980s movies."
-},
-"Blueberry": {
-"age": "Born in the 1960s. “It's a Wonderful Life,” “Somewhere in Time” and a cat who picks the games.",
-"job": "Retired, or an artist; Clover the green crystal hedgehog and blinking lights.",
-"salary": "About $55,000.",
-"home": "Somewhere snowy: “Snowing love it.”",
-"football": "Ravens and Panthers. Goes against Kansas City and Seattle most.",
-"culture": "Classic movies and cats.",
-"role": "The cat lady: “My cat chose the answers.”",
-"talk": "Her cat, snow, classic movies and happy one-liners like “Living the dream.”"
-},
-"Nicklig": {
-"age": "Born in the mid-1980s. Anchorman, The Martian (“science the SHIT out of this”), Hot Tub Time Machine and Wedding Crashers.",
-"job": "Engineer or lab scientist: The Martian quote and “Week 6 proved I suck at science.”",
-"salary": "About $90,000.",
-"home": "New England. A Patriots fan who hates Peyton Manning.",
-"football": "Patriots first; he calls Tom Brady the GOAT. Goes against the Chargers most.",
-"culture": "Will Ferrell movies and The Martian.",
-"role": "The Brady defender.",
-"talk": "Will Ferrell movies, The Martian, Patriots and Tom Brady defense, and Peyton Manning hate."
-},
-"Faranoosh": {
-"age": "Born in the late 1980s. Elf, Anchorman, Christmas Vacation and lots of internet videos.",
-"job": "Server or bartender; Atlantic City weekends and beignets.",
-"salary": "About $55,000.",
-"home": "Washington, DC area. A Redskins fan of Persian heritage, by her own joke.",
-"football": "Washington first (RG3 era). Goes against the Cowboys most.",
-"culture": "Will Ferrell movies and late-night comedy.",
-"role": "The 2012-13 wild card.",
-"talk": "Washington and RG3, Atlantic City weekends, internet videos and Elf and Anchorman quotes."
-},
-"Supreme": {
-"age": "Born in the early 1980s. Grateful Dead (“Scarlet Begonias”), Bill O'Reilly's “we'll do it live” and Eddie Would Go.",
-"job": "Lawyer or law student: “Fourth Amendment” and “I knew it was a crime, and I did it anyways.”",
-"salary": "About $90,000.",
-"home": "Miami area: South Beach and Jacory Harris (the University of Miami quarterback).",
-"football": "Vikings and Bears. Goes against Detroit most.",
-"culture": "The Grateful Dead and surf culture.",
-"role": "The 2009-10 original who went to Sean's wedding.",
-"talk": "The Grateful Dead, Bill O'Reilly's “we'll do it live,” University of Miami football and legal jokes."
-},
-"Elizabeth": {
-"age": "Born in the late 1980s. Zoolander, Happy Gilmore, the honey badger video and Flight of the Conchords.",
-"job": "College student at Virginia Tech in 2010 (“I'm wasted at VA Tech!!”), likely a teacher now.",
-"salary": "About $60,000 today.",
-"home": "Virginia Tech, with a study abroad in Spain.",
-"football": "Saints and Broncos. Goes against the Raiders most.",
-"culture": "Viral videos and Adam Sandler movies.",
-"role": "The college kid in the 2010 pool.",
-"talk": "Movie quotes (Zoolander, Happy Gilmore), viral videos (the honey badger) and college life at Virginia Tech."
-},
-"Andrew": {
-"age": "Born in the late 1980s. Has a 2-year-old son making his picks in 2013, and quotes The Hunger Games.",
-"job": "Software developer or gamer: a proud LARPer.",
-"salary": "About $75,000.",
-"home": "Somewhere between Denver and New Orleans (“N'awlins bound”).",
-"football": "Broncos fan; Denver is his best bet 12 times. Goes against the Patriots most.",
-"culture": "The Hunger Games and live-action role-playing.",
-"role": "The guy who teases Christian.",
-"talk": "Teasing Christian, Broncos and Peyton Manning, and The Hunger Games."
-},
-"Hannah Banana": {
-"age": "A preschooler's entries, typed by a parent: “WE HAVE TO DO FOOTBALL PICKS!” and Dug from Up.",
-"job": "Preschooler (and future pool champion).",
-"salary": "About $0, plus allowance.",
-"home": "Rhode Island family, with a trip to Aruba.",
-"football": "Picks the Falcons, Texans and Cowboys most, probably by mascot.",
-"culture": "Up, Bluey-era cartoons and the Hot Dog Dance.",
-"role": "The pool's youngest player.",
-"talk": "Whatever a preschooler says that week: “WE HAVE TO DO FOOTBALL PICKS!” and quotes from Up."
-},
-"Tyler McBride": {
-"age": "Born in the late 1990s. CJ Stroud and Joe Burrow.",
-"job": "Recent graduate, maybe working in sales.",
-"salary": "About $55,000.",
-"home": "Houston: “let's go Texans!”",
-"football": "Texans, with CJ Stroud for MVP.",
-"culture": "NFL Twitter.",
-"role": "The Texans hype man.",
-"talk": "The Texans and CJ Stroud."
-},
-"Rob Lee": {
-"age": "Born in the 1970s. Tony Dorsett and Andre Agassi references.",
-"job": "Probably construction or a trade: “fixin to win.”",
-"salary": "About $65,000.",
-"home": "Texas. “Dallas Is America's Team.”",
-"football": "Cowboys, Cowboys, Cowboys. Goes against the Vikings most.",
-"culture": "Cowboys history.",
-"role": "The 2009 trash talker.",
-"talk": "The Cowboys, the Cowboys and trash talk."
-},
-"Todd": {
-"age": "Born in the early 1980s. Married, with a brother who's a Colts fan (“Sibling rivalry”).",
-"job": "Sales rep or HVAC tech. Canadian-American (“Canmerican”).",
-"salary": "About $75,000.",
-"home": "Denver or Canada. A Broncos fan with Canadian roots.",
-"football": "Broncos first. Goes against the Giants and Ravens most.",
-"culture": "Bathroom humor and Christmas Vacation.",
-"role": "The one-season wonder (2017), with a .536 picking record.",
-"talk": "Bathroom humor and Broncos versus Colts sibling rivalry."
-},
-"Aaron": {
-"age": "Born in the late 1980s. Talladega Nights (“down in my plums”), Dennis the Menace and Tim Tebow.",
-"job": "College student in 2012, a Florida Gators fan, now maybe in sales.",
-"salary": "About $60,000 today.",
-"home": "Florida: “a GATOR.. CHOMP CHOMP CHOMP.”",
-"football": "No clear favorite; goes against the Eagles and Steelers.",
-"culture": "Will Ferrell and Big Red gum ads.",
-"role": "The rowdy one-season guest.",
-"talk": "Florida Gators, Talladega Nights and teasing Jim."
-},
-"Sherry": {
-"age": "Born in the 1960s. Gone with the Wind (“Frankly my dear”) and A Christmas Story's FRAGILE lamp.",
-"job": "Horse-racing fan, maybe in hospitality: “neck & neck at the 1/4 pole.”",
-"salary": "About $60,000.",
-"home": "Probably the mid-Atlantic.",
-"football": "Bengals and Texans; goes against Dallas and Detroit.",
-"culture": "Classic movies and A Christmas Story.",
-"role": "The bucket-list player (2015).",
-"talk": "Old sayings and classic movies (Gone with the Wind, A Christmas Story)."
-},
-"Mel": {
-"age": "Born in the 1990s. “This isn't the REAL football” and “Messi is the GOAT.”",
-"job": "Works in tech: “404 Error.”",
-"salary": "About $70,000.",
-"home": "Probably outside the U.S. or a soccer-first household.",
-"football": "New this season; leans toward the 49ers and Packers.",
-"culture": "Soccer, especially Messi.",
-"role": "The soccer fan who's “Still Having Fun.”",
-"talk": "Soccer (Messi), being new to the pool and having fun."
-},
-"Jason K": {
-"age": "Born in the early 1980s. Anchorman, Arrested Development, Super Troopers and My Cousin Vinny.",
-"job": "Mechanic or engineer: “I Don't Know Too Many Monkeys Who Could Take Apart A Fuel Injector.”",
-"salary": "About $80,000.",
-"home": "Texas A&M fan (“BTHO miami”) who survived Hurricane Fiona.",
-"football": "No favorite; a hockey fan first (“Avs Repeat!!!”).",
-"culture": "Mitch Hedberg jokes and early-2000s comedies.",
-"role": "The hockey guy.",
-"talk": "Hockey, early-2000s comedy quotes and snack food."
-},
-"Mommy & Riley": {
-"age": "A mom and her little daughter playing together in 2010.",
-"job": "Parent of a toddler: Play-Doh, sticky tape and “I no wanna.”",
-"salary": "Not enough clues.",
-"home": "A Dolphins household: “DolFan from day 1.”",
-"football": "Packers and Dolphins best bets, and a .586 record, the best in the pool that season.",
-"culture": "Play-Doh.",
-"role": "The surprise contender.",
-"talk": "A toddler's week: Play-Doh, sticky tape and running late."
-},
-"Mark G": {
-"age": "Born in the late 1980s. Astros World Series, Chad Powers and Steve Miller (“Space cowboy”).",
-"job": "Engineer or analyst in Houston, with weekend trips to Nashville.",
-"salary": "About $90,000.",
-"home": "Houston: Astros fan and Texas A&M football watcher.",
-"football": "Titans and Chiefs; really an Astros fan.",
-"culture": "Baseball first.",
-"role": "The Astros fan in a football pool.",
-"talk": "The Houston Astros, Texas A&M and fantasy football misery."
-},
-"Riley": {
-"age": "A kid in the early 2010s: “Can I do that pick thingy Daddy?” and her first dance class.",
-"job": "Elementary school student (and guitarist: a new Fender Mini Strat).",
-"salary": "Allowance.",
-"home": "Divine1's family; Dolphins fans.",
-"football": "Dolphins, like Dad.",
-"culture": "Dance class and guitar.",
-"role": "Divine1's co-pilot.",
-"talk": "Kid stuff: dance class, a new guitar and going to Oma's house."
-}
+ "Gary": {
+  "age": "Born in the late 1950s. Calls 40 to 60 the good years, writes like a man who remembers the pool before smartphones, and has a wife who sometimes makes the picks.",
+  "job": "Retired engineer or a former manager at a German company. The names come from Munich, Europe, cruises, 14,100 feet and Key Largo, more like someone with time and a passport than a 9-to-5.",
+  "salary": "Comfortable retirement, around $95,000 a year in pension and savings. “Cruising on the way to Mexico” shows up five times.",
+  "home": "Grew up in Germany (“we are the champions of the world,” FC Bayern Munich), now in Florida. Hurricane Irma, St. Augustine, Jacksonville and “we still have 86” all point to the Sunshine State.",
+  "football": "A Dolphins man: Miami is the team he backs most beyond what the pool does, and Buffalo is the team he goes against most.",
+  "culture": "Soccer before football. The World Cup and Oktoberfest beer get as many names as the NFL.",
+  "role": "The pool's travel correspondent: every week is a postcard from somewhere new.",
+  "talk": "Travel postcards first: cruises, Las Vegas, Munich and Oktoberfest, Portugal, Paris, Switzerland, the Georgia mountains, the Keys and boating around Florida. Then Dolphins cheering (“Aqua & Orange”), Bayern Munich and the World Cup, Santa and St. Nicholas wishes every December, his little dog Fritz, and honest moaning about his picks (“It's December and I haven't won a dime”).",
+  "topics": [
+   [
+    "Travel",
+    "vegas|cruis|munich|europ|paris|portugal|switzerland|mexico|brazil|canada|mountain|ga\\b|georgia|keys|key lago|islamorada|naples|st\\.? augustine|daytona|nashville|tennessee|orlando|boating|sailing|long island|blue ridge|pokes peak|from .* with love|on the road"
+   ],
+   [
+    "Dolphins",
+    "dolphin|miami|aqua"
+   ],
+   [
+    "Germany and soccer",
+    "germany|bayern|muenchen|munich|mannschaft|world champ|world cup|october|oktober|allianz|maerzen"
+   ],
+   [
+    "Holidays",
+    "christmas|santa|hoho|nicolas|thanksgiving|turkey|new year"
+   ],
+   [
+    "Fritz the dog",
+    "fritz"
+   ],
+   [
+    "Groaning about his picks",
+    "suck|no luck|no win|winless|last place|haven't won|hopeless|don't know|clue|🤯"
+   ]
+  ],
+  "evidence": {
+   "age": "40 to 60|42 years|godmother|my girl|grand",
+   "job": "vegas|cruis|europ|boating|sailing|mountain",
+   "salary": "cruis|vegas|boating|sailing|switzerland",
+   "home": "irma|florida|st\\.? augustine|miami|naples|cocoa|satellite beach|germany|munich|bayern|europ",
+   "culture": "bayern|world cup|world champ|mannschaft|october|oktober",
+   "role": "from .* with love|on the road|back from|in the mountains|on the way"
+  },
+  "picks": [
+   "Best Bet most often: Pittsburgh 30 weeks, Green Bay 23 weeks, Kansas City 21 weeks.",
+   "Picks Miami 24 more times than the pool does, over 293 of their games; also Tennessee (+18), Dallas (+17).",
+   "Picks against Buffalo 33 more times than the pool does, over 306 games; also Baltimore (−19), New England (−18)."
+  ]
+ },
+ "Jim": {
+  "age": "Born in the mid-1980s. Happy Gilmore, Tommy Boy, Kingpin, The Sandlot, Napoleon Dynamite, Tropic Thunder and Office Space are the movies of someone who was a kid in the '90s, with Zeppelin and Pink Floyd lyrics on the side.",
+  "job": "Runs systems or data for a living, probably an IT or analytics manager. He built the pool's website and once named a week “set up the pool completely from the phone this time.”",
+  "salary": "About $120,000. The archive is 18 seasons of a well-run, self-built operation, which reads like a salaried tech job with spare evenings.",
+  "home": "North Jersey roots (Northvale and Mahwah come up), the same hometown as Sean and DMac, with Steelers loyalty on top. The Steelers are his best bet 76 times, and “throw rj in the allegheny” is a Pittsburgh river joke.",
+  "football": "Steelers, all the way: he backs Pittsburgh more than anyone backs any team. Indianapolis is the team he goes against most, by a wide margin.",
+  "culture": "Pure movie-quote energy: almost every name is a line from a 1990s or 2000s comedy.",
+  "role": "The commissioner who leaves the best one-liner in the chat and never explains it.",
+  "talk": "Almost all movie quotes and song lyrics. The comedies: Happy Gilmore (“to hell with that, I'm playing for Chubbs,” “shampoo is better”), Tommy Boy, Billy Madison, Office Space, Tropic Thunder, Napoleon Dynamite, Kingpin, The Sandlot, Shawshank (Zihuatanejo) and Rocky IV. The songs: Led Zeppelin, Pink Floyd, the Moody Blues and Lynyrd Skynyrd (“FREE BIRD”). Sprinkled in: north Jersey hometown inside jokes (Northvale Diner, Mahwah), pool-running notes and the odd Steelers line.",
+  "topics": [
+   [
+    "Movie quotes",
+    "chubbs|shampoo|simple jack|full retard|what would you say|zihuatanejo|wendy peffercorn|rocky|college for 7 years|mountains|mr\\. mccracken|ted\\b|stallion|fishing with dynamite|droids|bronco|roy|le baron|dufresne|gump|smash|gremlins|mogwai"
+   ],
+   [
+    "Song lyrics",
+    "free bird|stairway|swimming in a fish bowl|someone in my head|gathering gloom|cake out in the rain|feeling i get when i look to the west|get there fast|to be a rock|screen door|panama|sunny d|blisters"
+   ],
+   [
+    "North Jersey hometown",
+    "northvale|mahwah|609|old tappan|harrington|pool club|ms\\. lippy|tom emanski"
+   ],
+   [
+    "Other players",
+    "\\b(bo|rj|khloufe|pops|sean|nils|divine1|barbara|andrew|buster|jen|travis)\\b"
+   ],
+   [
+    "Steelers and football",
+    "steelers|terrible towel|baltimore|browns|marino|vinatieri|mahomes"
+   ],
+   [
+    "Running the pool",
+    "pool|jimcoin|phone this time|process driven"
+   ]
+  ],
+  "evidence": {
+   "age": "up, up, down|↑|rocky iv|1997|gremlins|nerf|myspace",
+   "job": "phone this time|process driven|jimcoin|pool",
+   "salary": "caesar|sports book|investment condo|credit card roulette|rivers casino|december golf",
+   "home": "northvale|mahwah|allegheny|steelers|terrible towel|pittsburgh",
+   "culture": "chubbs|shampoo|simple jack|what would you say|zihuatanejo|wendy peffercorn|rocky|college for 7 years|free bird|stairway|fish bowl",
+   "role": "^[a-z][^A-Z]*$"
+  },
+  "picks": [
+   "Best Bet most often: Pittsburgh 76 weeks, Kansas City 24 weeks, Arizona 20 weeks.",
+   "Picks Pittsburgh 121 more times than the pool does, over 306 of their games; also Jacksonville (+44), Atlanta (+40).",
+   "Picks against Indianapolis 153 more times than the pool does, over 303 games; also Baltimore (−67), Cincinnati (−48)."
+  ]
+ },
+ "Sean": {
+  "age": "Turned 40 around 2021. One name says “I'm 40, the wife is going to trade me in for a younger model,” so he was born around 1981.",
+  "job": "Teacher or school administrator, probably history or math. Billy Joel and the Suez Crisis, a 0.0666 repeating decimal, and Final Jeopardy all show up.",
+  "salary": "About $80,000. A steady public-sector pay band, married, with a pool habit that never goes above $10 a week.",
+  "home": "North Jersey, the same hometown crew as Jim and DMac (the garbage locker, McGuire and Pops all point to the same childhood neighborhood). A Jets fan, now raising his son Ryan.",
+  "football": "No single team. He leans toward the Texans and Broncos and goes against the Steelers most, which is useful in a group full of Steelers fans.",
+  "culture": "The Simpsons (“Dental Plan! Lisa needs braces!”), Godzilla, Metallica and 1990s wrestling.",
+  "role": "The trivia guy: “In 12 years of the pool I've won week two 6 times. Week three, never.”",
+  "talk": "Hometown nostalgia from north Jersey (Northvale, Old Tappan, Norwood, Harrington Park, the garbage locker, the Big Kids' snow-football record, Penny Cat), Jets misery (“The phenomenology of being a Jets fan,” a Wayne Chrebet statue), The Simpsons, 1980s cartoons and wrestling (He-Man, Thundercats, Lorenzo Lamas, Mills Lane), his son Ryan (RyRy, Yo Gabba Gabba), math and history trivia, and the running joke that he only wins week 2.",
+  "topics": [
+   [
+    "Hometown nostalgia",
+    "northvale|old tappan|norwood|harrington|ramsey|garbage locker|big kids|penny cat|snow football|mcguire|wood hall|hogan field|tonawanda|loft|normandy|40\\.979"
+   ],
+   [
+    "Week 2 bragging",
+    "week 2|week two|week three"
+   ],
+   [
+    "Jets",
+    "jets|chrebet|jet fan|rex ryan|boozer"
+   ],
+   [
+    "Simpsons and cartoons",
+    "simpsons|lisa|dental plan|mr\\. plow|bort|greyskull|snarf|yo gabba|dora|wubbix|pokemon|grimace|godzilla"
+   ],
+   [
+    "Wrestling and fights",
+    "royal rumble|lorenzo lamas|mills lane|bloodsport|kumite|dux|niccolardi|table"
+   ],
+   [
+    "Family",
+    "ryry|ryan|my wife|tiffany|tummy time"
+   ],
+   [
+    "Math and trivia",
+    "\\.0666|46\\.|percent|49\\.45|reversion|moment of inertia|polish notation|suez|ea-nasir|buck mulligan"
+   ]
+  ],
+  "evidence": {
+   "age": "i'm 40|25 years old|12 years of the pool|decade",
+   "job": "\\.0666|percent|suez|reversion|reverse polish|moment of inertia|final jeopardy|ea-nasir|phenomenology",
+   "salary": "at least i get paid|\\$10 a week|pension",
+   "home": "northvale|old tappan|norwood|harrington|ramsey|bergen|40\\.979|brendan byrne",
+   "culture": "simpsons|lisa|dental plan|mr\\. plow|godzilla|greyskull|snarf|royal rumble|metallica|november rain",
+   "role": "week 2|week two|i always win|occasionally win"
+  },
+  "picks": [
+   "Best Bet most often: New England 28 weeks, the Giants 24 weeks, Buffalo 24 weeks.",
+   "Picks Houston 19 more times than the pool does, over 301 of their games; also Denver (+17), Cleveland (+15).",
+   "Picks against Pittsburgh 22 more times than the pool does, over 303 games; also Kansas City (−20), New Orleans (−19)."
+  ]
+ },
+ "Thomas": {
+  "age": "Born in the early 1980s. Full House, The Matrix, V for Vendetta, Die Hard and The Shawshank Redemption are a late-1990s movie shelf.",
+  "job": "Sales manager or account executive. The long, crowd-pleasing movie monologues read like a person who keeps a room entertained.",
+  "salary": "About $105,000. One of the pool's biggest earners at $4,580 in winnings, and a guy who quotes Duck Dynasty while frog hunting.",
+  "home": "New York or New Jersey. The Giants are the team he leans on most, by a mile, and he calls out Kevin Gilbride by name.",
+  "football": "Giants first, with the Steelers as a clear second. Houston is the team he goes against most.",
+  "culture": "Movie monologues, cartoons (The Nightmare Before Christmas, Rugrats) and reality TV.",
+  "role": "The guy who posts a full movie scene and expects you to know which one it is.",
+  "talk": "Movie and TV scenes, often quoted in full: Shawshank, The Matrix, V for Vendetta, Die Hard (“Die Hard is a Christmas movie,” every year), Home Alone, Ace Ventura, The Waterboy (Captain Insano), Talladega Nights, Rick and Morty, South Park and It's Always Sunny. Also lots of YouTube links, pro wrestling (Chris Jericho, Danhausen, Mae Young), the Giants and the Mets, and his annual birthday weekend.",
+  "topics": [
+   [
+    "Movie and TV quotes",
+    "shawshank|honest man|spoon|remember, remember|fifth of november|die hard|filthy animal|ace ventura|captain insano|lightnin|nightmare|pumpkin king|griswold|grinch|wubba|poopy|riggity|matrix|walrus|show me the money|laces out|boy blue"
+   ],
+   [
+    "Giants",
+    "giants|big blue|eli|gilbride|nyg"
+   ],
+   [
+    "Mets",
+    "mets"
+   ],
+   [
+    "Wrestling",
+    "jericho|danhausen|mae young|powerbomb|phenomenal|round \\d|finish him|insano"
+   ],
+   [
+    "YouTube links",
+    "youtu"
+   ],
+   [
+    "Birthday weekend",
+    "birthday"
+   ]
+  ],
+  "evidence": {
+   "age": "full house|1\\.21 gigawatts|bye bye black bird|rugrats|honey boo boo",
+   "job": "business|money owns|show me the money|american express",
+   "salary": "mega million|money|show me the money",
+   "home": "giants|big blue|mets|eli|empire state",
+   "culture": "shawshank|honest man|spoon|fifth of november|die hard|ace ventura|captain insano|wubba|nightmare|pumpkin king|matrix",
+   "role": "youtu|”|\""
+  },
+  "picks": [
+   "Best Bet most often: the Giants 82 weeks, Pittsburgh 29 weeks, Green Bay 20 weeks.",
+   "Picks the Giants 110 more times than the pool does, over 296 of their games; also Pittsburgh (+56), Baltimore (+12).",
+   "Picks against Houston 23 more times than the pool does, over 305 games; also New Orleans (−20), Chicago (−18)."
+  ]
+ },
+ "RJ": {
+  "age": "Born in the mid-1980s. He has young kids (“my 4 year old”), a wife named Jen, and a train-table-age son.",
+  "job": "Lawyer or compliance officer. He writes the longest, most structured week names in the pool (7.3 words on average) and is happy to argue a point.",
+  "salary": "About $135,000. Golf drivers, Patriots road trips and Venmo jokes suggest a comfortable professional salary.",
+  "home": "New England roots (Rhode Island, by way of Buster), now living in New York or Virginia. Gourmet Virginia peanuts, Pats road trips and a jog he takes once a year.",
+  "football": "Patriots through and through: New England is his best bet 65 times, and Pittsburgh is the team he goes against most.",
+  "culture": "Dumb and Dumber, Napoleon Dynamite and dad jokes for his kids.",
+  "role": "The family storyteller: every week is a report on his kids, his wife or Buster.",
+  "talk": "His family (kids Madelyn, Lucas, Christina and Aubrey, his wife Jen, Buster and Barb), the Patriots (Brady, then Mac Jones, then Drake Maye: “Best betting NE until it works!!”), the Red Sox, golf, his ACL surgery, long dad-joke setups, and a lot of ribbing Jim, Ziz, Dan and Buster. Plenty of bathroom humor too.",
+  "topics": [
+   [
+    "Patriots and Brady",
+    "pats|patriots|brady|gronk|maye|mac jones|gillette|new england|\\bne\\b"
+   ],
+   [
+    "His kids",
+    "madelyn|lucas|christina|aubrey|my \\d year old|kids|daughter"
+   ],
+   [
+    "Buster and Barb",
+    "buster|barb"
+   ],
+   [
+    "Teasing other players",
+    "\\b(jim|ziz|dan|dmac|nick|travis|mike)\\b"
+   ],
+   [
+    "Red Sox and golf",
+    "sox|putt|driver|birdie|golf|fireball for pars"
+   ],
+   [
+    "Holidays",
+    "christmas|thanksgiving|turkey|halloween|new year|merry"
+   ],
+   [
+    "Bathroom humor",
+    "poop|shit|fart|deuce|throne|pee|crap"
+   ]
+  ],
+  "evidence": {
+   "age": "my 4 year old|kids|lucas|madelyn|christina|acl",
+   "job": "spreadsheet|smartest man|book smarts|answer key|collusion",
+   "salary": "newport|raymond james stadium suite|venmo|copas de vino|golf|driver",
+   "home": "401|newport|gillette|clueless in va|virginia|rhode",
+   "culture": "dumb and dumber|lloyd|napoleon|uncle rico|chardee|home alone|filthy animal|clark|wrecking ball",
+   "role": "jen|christina|lucas|buster|barb|my wife|my 4 year old"
+  },
+  "picks": [
+   "Best Bet most often: New England 65 weeks, Green Bay 21 weeks, Kansas City 16 weeks.",
+   "Picks New England 74 more times than the pool does, over 313 of their games; also Jacksonville (+20), Houston (+19).",
+   "Picks against Pittsburgh 48 more times than the pool does, over 302 games; also San Francisco (−28), Philadelphia (−24)."
+  ]
+ },
+ "DMac": {
+  "age": "Born in the late 1970s. J.P. Losman, Rob Johnson-era Bills grief, The Karate Kid and 1980s wrestling (Bam Bam Bigelow).",
+  "job": "Journalist or sports writer; he joked about being “a doctor journalism man” and drops New York Times and YouTube links.",
+  "salary": "About $75,000. Paying for Domino's in loose change shows up, and so does Vegas.",
+  "home": "Grew up in the same north Jersey hometown as Jim and Sean, but picked the Bills as his team. Buffalo is his best bet 234 times, more than any player has bet any team.",
+  "football": "The pool's biggest Bills fan. He goes against Miami and New England most, the Bills' oldest rivals.",
+  "culture": "It's Always Sunny (“Rum Ham”), The Karate Kid, hip-hop lyrics and YouTube links.",
+  "role": "The link-poster: half his names are a clip you have to go watch.",
+  "talk": "Bills, all the time: old-Bills grief (Doug Flutie, Billy Buffalo, J.P. Losman), new-Bills hope (“Let James Cook!”) and best-betting Buffalo. Also a huge number of YouTube links, 1980s and '90s wrestling (Brutus Beefcake, Texas Tornado, Too Cold Scorpio, the Mean Street Posse), north Jersey childhood jokes with Jim and Sean (Dairy n Deli, the garbage locker, Norwood), and movie lines from The Big Lebowski, Rocky and It's Always Sunny.",
+  "topics": [
+   [
+    "Bills",
+    "bills|buffalo|billieve|flutie|losman|james cook|josh allen|afc east"
+   ],
+   [
+    "YouTube links",
+    "youtu|http"
+   ],
+   [
+    "Wrestling",
+    "beefcake|tornado|scorpio|posse|jabroni|bigelow|royal rumble|\\brr\\b"
+   ],
+   [
+    "Hometown with Jim and Sean",
+    "norwood|dairy n deli|garbage locker|mullins|knowlton|bus stop bench|bizarro tommy|stack weak|1460|katie oates"
+   ],
+   [
+    "Movie lines",
+    "lebowski|malibu|rocky|mickey|rum ham|karate|sweep the leg|napoleon|longest yard"
+   ],
+   [
+    "Teasing Jim",
+    "\\bjim"
+   ]
+  ],
+  "evidence": {
+   "age": "nfl '95|zima|bud dry|geocities|excitebike|yasmine bleeth|cindy crawford|losman|flutie",
+   "job": "journalism|nytimes|business ethics|parlance",
+   "salary": "dominos with all change|pizza night|million dollars",
+   "home": "bills|buffalo|norwood|dairy n deli|ecu snow",
+   "culture": "rum ham|lebowski|sweep the leg|karate|bigelow|beefcake|tornado|scorpio|jabroni",
+   "role": "youtu|http"
+  },
+  "picks": [
+   "Best Bet most often: Buffalo 234 weeks, Baltimore 11 weeks, the Jets 10 weeks.",
+   "Picks Buffalo 117 more times than the pool does, over 295 of their games; also the Jets (+31), Oakland (+26).",
+   "Picks against Miami 53 more times than the pool does, over 283 games; also New England (−40), Detroit (−34)."
+  ]
+ },
+ "Buster": {
+  "age": "Born in the early 1960s. He calls 40 to 60 the golden years and is a grandfather (“Baby Sammie”).",
+  "job": "Retired tradesman, probably a carpenter or contractor: cut, split, stack, firewood, a fruit tree, homemade wine and deer hunting.",
+  "salary": "About $60,000 a year, retired. Winters in Florida as a snowbird, bike week in Daytona and lobster feasts.",
+  "home": "Rhode Island (“Clueless in R I”), with winters in Florida.",
+  "football": "A Cowboys fan who goes against the Steelers and Packers more than anyone else in his family.",
+  "culture": "Macy's Thanksgiving Day Parade, Taylor Swift on the radio and dad jokes about witches.",
+  "role": "Everyone's dad: big holiday wishes and a report on what he cooked this week.",
+  "talk": "His life in Rhode Island and Florida: hunting season and venison jerky, cutting and splitting firewood, his cats (Jitters and Thomas), his backhoe, Cape Coral winters, drag racing in Gainesville, Daytona bike week, Maui, Ireland, the grandkids (Maddy, Lucas, Hannah, “Mr. Toddler”), what he's cooking, and golf with RJ, Jim and Travis. Plus “Mr. Buster” in a lot of names and a run of “By ___” pun book titles.",
+  "topics": [
+   [
+    "Hunting and the outdoors",
+    "hunt|deer|buck|venison|jerky|coyote|wood|log on the fire|snow|backhoe|4 wheeler|fishing"
+   ],
+   [
+    "Florida and travel",
+    "cape coral|florida|fl keys|daytona|gainesville|maui|hawaii|ireland|nc |road trip|las vegas|lv\\b"
+   ],
+   [
+    "Family",
+    "rj|lucas|maddy|hannah|sammie|samantha|grandpa|gramps|daughter|brother|toddler|my boy|wife|fianc"
+   ],
+   [
+    "Food and drink",
+    "turkey|wings|lobster|prime rib|t bone|soup|pizza|wine|beer|budweiser|spaghetti|eggs|kfc|candy|apple pie|jerky"
+   ],
+   [
+    "Cats",
+    "jitters|thomas the cat|my cat|gitters"
+   ],
+   [
+    "Mr. Buster",
+    "mr\\.? ?buster"
+   ]
+  ],
+  "evidence": {
+   "age": "golden years|grandpa|gramps|toddler|time goes by|time just fl",
+   "job": "wood|cut, split|backhoe|work all day|8 hours|work work",
+   "salary": "snowbird|cape coral|maui|hawaii|daytona|work less and travel more",
+   "home": "\\bri\\b|cape coral|florida|fl keys",
+   "culture": "macy|thanksgiving day parade|tayler swift|bugs bunny|wabbit|yogi|homer|clark",
+   "role": "mr\\.? ?buster|ha ha|gobble"
+  },
+  "picks": [
+   "Best Bet most often: New England 22 weeks, San Francisco 21 weeks, Tennessee 20 weeks.",
+   "Picks Dallas 57 more times than the pool does, over 285 of their games; also Cleveland (+38), Cincinnati (+28).",
+   "Picks against Pittsburgh 67 more times than the pool does, over 292 games; also Green Bay (−48), Carolina (−38)."
+  ]
+ },
+ "Pops": {
+  "age": "Born in the 1950s. He's the pool's dad (Sean: “Pops: Just wait until you have to work”), and Shaina gets the occasional “love to Shaina.”",
+  "job": "Respiratory therapist. He names a week for Respiratory Care Week, and lines like “Fiscal Cliff” and “If at first you don't succeed bet more $$$$” show he still watches his money.",
+  "salary": "About $85,000 a year in retirement. Very comfortable sending “Week 14 donation to RJ.”",
+  "home": "Upstate New York or Buffalo roots. “Play the game in Buffalo. 5 feet of snow is perfect.”",
+  "football": "Bills, through and through: Buffalo is his best bet 69 times. Jacksonville is the team he goes against most.",
+  "culture": "Baseball as much as football: the Mets, the Yankees, A League of Their Own and Back to the Future.",
+  "role": "The good sport: two hundred variations of “wait til next year.”",
+  "talk": "Mostly good-natured complaining about losing (“Wait til next year,” “Just flippin a coin,” “I sound like a Mets fan”) and Bills hope (Andre Reed, Josh Allen, Labatt Blue when the Bills win). Then baseball (the Yankees, the Expos, the Mets), golf (Pinehurst No. 2, the Ryder Cup), Respiratory Care Week, Florida and holiday wishes, and congratulating whoever won.",
+  "topics": [
+   [
+    "Losing and coin flips",
+    "coin|flip|wait til|next year|can't win|can i do any worse|suck|no chance|need a win|still looking|lost season|getting late"
+   ],
+   [
+    "Bills",
+    "bills|buffalo|andre reed|josh allen|flutie|marrone|labatt"
+   ],
+   [
+    "Baseball",
+    "yank|mets|expos|a-rod|indians|dodgers|hot stove|baseball"
+   ],
+   [
+    "Golf",
+    "golf|pinehurst|ryder cup|birdie"
+   ],
+   [
+    "Holidays",
+    "christmas|thanksgiving|halloween|new year"
+   ],
+   [
+    "Congratulating others",
+    "ron won|\\bwon\\b|congrat|daughter-in-law|shaina"
+   ]
+  ],
+  "evidence": {
+   "age": "4 dead in ohio|ronald reagan|doug flutie|montreal expos|old guy|morfar|mormor",
+   "job": "respiratory|rc week|healthcare workers",
+   "salary": "golf|pinehurst|florida|vegas",
+   "home": "buffalo|bills|labatt|snow|toronto",
+   "culture": "yank|mets|expos|baseball|golf|pinehurst|ryder",
+   "role": "coin|wait til|next year|can't win|still trying|need a win"
+  },
+  "picks": [
+   "Best Bet most often: Buffalo 69 weeks, San Francisco 20 weeks, New England 19 weeks.",
+   "Picks Buffalo 79 more times than the pool does, over 284 of their games; also the Giants (+32), New England (+12).",
+   "Picks against Jacksonville 25 more times than the pool does, over 274 games; also Philadelphia (−23), Miami (−20)."
+  ]
+ },
+ "Bo": {
+  "age": "Born in the mid-1980s. Napoleon Dynamite, Back to the Future, The Big Lebowski (“that rug brought the room together”) and a mother who does chores with Jim.",
+  "job": "Bartender-turned-restaurant manager, or a hospitality job with late nights. Falling asleep before Thursday night games, Haxall Point on a Tuesday at 8 PM, and processed meats.",
+  "salary": "About $70,000. University of Richmond basketball and Virginia politics, without the big-money flexing of the others.",
+  "home": "Michigan roots (the Red Wings and Tigers come up), now in Richmond, Virginia: Haxall Point, the University of Richmond and Virginia governor races.",
+  "football": "A Vikings fan in Virginia: “SKOL,” Brad Childress, Zimmer and Cousins. He goes against the Eagles and Bills most.",
+  "culture": "The Big Lebowski, Wolf Creek, fantasy baseball and early-2000s hip-hop.",
+  "role": "The heckler: most likely to name an opponent's quarterback in an unflattering way.",
+  "talk": "Vikings misery (Ponder, Zimmer and Cousins, “For fuck's sake. Fucking Vikings.”), Detroit sports and Michigan (the Red Wings, the Tigers, Alan Trammell, “Go Blue!”), hockey and fantasy hockey, Richmond life (WRIR, Butcher Brown, the Spiders, Haxall Point), golf, and a steady stream of the pool's crudest one-liners.",
+  "topics": [
+   [
+    "Vikings",
+    "vikings|vikes|skol|cousins|zimmer|childress|ponder|bridgewater|mossed"
+   ],
+   [
+    "Detroit and Michigan",
+    "tigers|red wings|trammell|go blue|detroit"
+   ],
+   [
+    "Hockey",
+    "hockey|hirschier|nico"
+   ],
+   [
+    "Richmond",
+    "rva|wrir|richmond|butcher brown|spiders|haxall|mooney|brookwoods|pour house"
+   ],
+   [
+    "Golf",
+    "golf|gimme|black tees"
+   ],
+   [
+    "Food",
+    "gumbo|lasagna|grits|oxtail|gravy fries|spatchcock|salsa|buffet|processed meats"
+   ]
+  ],
+  "evidence": {
+   "age": "napoleon|doc brown|lebowski|rug|fleetwood|springsteen|teen spirit|dude where",
+   "job": "\\$9 an hour|thankful for work|google|federal reserve|drunk at|keg|pour house|steve's place",
+   "salary": "take it out of rent|christmas money|google|bj's wholesale",
+   "home": "rva|richmond|wrir|haxall|spiders|mooney|brookwoods|tigers|red wings|go blue",
+   "culture": "lebowski|rug|doc brown|wolf creek|fantasy|hockey|springsteen|art of noise",
+   "role": "vikings|vikes|for fuck|cousins|zimmer"
+  },
+  "picks": [
+   "Best Bet most often: New England 24 weeks, Minnesota 21 weeks, San Francisco 19 weeks.",
+   "Picks Arizona 16 more times than the pool does, over 273 of their games; also Detroit (+15), San Diego (+14).",
+   "Picks against Philadelphia 31 more times than the pool does, over 285 games; also Buffalo (−25), Green Bay (−18)."
+  ]
+ },
+ "D Price": {
+  "age": "Born in the late 1980s. Discovery Zone roller slides, The Office (Michael Scott), Harold & Kumar and Billy Madison.",
+  "job": "Office manager or IT support, a person who does “Michael Scott” impressions on the job. “If you don't like your job, you don't go on strike; you go in every day and do it really half-assed.”",
+  "salary": "About $70,000. The Price brothers jokingly “distribute the pick-em winnings,” a joke for someone still building up savings.",
+  "home": "Pittsburgh roots like the rest of the Price family, now in Texas: North Texas and “Gig 'Em” show up next to the Steelers.",
+  "football": "Steelers first, with the Broncos and Seahawks as backups. He goes against the Ravens, the Steelers' rival, most.",
+  "culture": "The Office, Harold & Kumar, Arrested Development and Chris Farley bits.",
+  "role": "The bit guy: every name is a quote from a comedy, delivered with full commitment.",
+  "talk": "Comedy and TV quotes (The Office, Seinfeld, The Simpsons, Billy Madison, Happy Gilmore, Lost's “4, 8, 15, 16, 23, 42,” Breaking Bad's “I am the one who knocks,” The Godfather), lots of YouTube links, Steelers and Penguins gripes (“Fire Matt Canada!”), Texas life (UNT, the Texas Ren Fest, snow in Texas), and shrugging about his picks (“i got nothin,” “Can't pick a win to save my life”).",
+  "topics": [
+   [
+    "Movie and TV quotes",
+    "lisa|kodos|frank grimes|memberberry|paddlin|one who knocks|4, 8, 15|cannoli|chinatown|playoffs\\?|award you no points|society|the dude|bozo|billy madison|happy|shooters"
+   ],
+   [
+    "YouTube links",
+    "youtu"
+   ],
+   [
+    "Steelers and Pittsburgh",
+    "steel|tomlin|matt canada|pit loses|pens|pittsburgh"
+   ],
+   [
+    "Texas and Denver",
+    "texas|unt\\b|denver|scottsdale|steamboat"
+   ],
+   [
+    "Shrugging about his picks",
+    "i got nothin|whatever|not my year|i suck|can't pick|no shot|well shit|time for a"
+   ],
+   [
+    "Politics jokes",
+    "ron paul|maga|audit the fed|stagflation|great again"
+   ]
+  ],
+  "evidence": {
+   "age": "discovery zone|4, 8, 15|toys r us|mitch hedberg|kodos",
+   "job": "torque wrench|snoozin' during meetings|work christmas party|middleman|work",
+   "salary": "mad money|price brothers|middleman",
+   "home": "texas|unt\\b|denver|steel|pens|tomlin",
+   "culture": "lisa|kodos|frank grimes|one who knocks|4, 8, 15|cannoli|chinatown|the dude|billy madison|michael scott",
+   "role": "youtu|”|\""
+  },
+  "picks": [
+   "Best Bet most often: Pittsburgh 25 weeks, Kansas City 21 weeks, Cincinnati 19 weeks.",
+   "Picks Pittsburgh 57 more times than the pool does, over 271 of their games; also Denver (+21), Seattle (+14).",
+   "Picks against Baltimore 30 more times than the pool does, over 274 games; also Buffalo (−17), Jacksonville (−15)."
+  ]
+ },
+ "Nils": {
+  "age": "Born in the mid-1970s. He wrote surgical-training jokes in his 40s and had a full career by the 2020 pandemic.",
+  "job": "Surgeon. Easily the clearest guess in the pool: “2 gallbladder, removal of foreign body, exploratory laparotomy, and appendectomy,” “white coat after DABS and FACS,” Hering's nerve and Rigler's sign.",
+  "salary": "About $450,000. General surgeons in the Northeast earn well into six figures.",
+  "home": "Brooklyn roots, though the Bills are his best bet 174 times, and he writes “Buffalo buffalo Buffalo buffalo” like a local.",
+  "football": "Bills and Lions fan, which is a hard way to live. He goes against the Steelers most.",
+  "culture": "The Karate Kid, Cobra Kai and medical-school mnemonics.",
+  "role": "The doctor in the chat. During 2020 his names were public-health updates.",
+  "talk": "Medicine, almost exclusively: hundreds of medical eponyms (Courvoisier's sign, McBurney's point, the Pringle maneuver, the ligament of Treitz), anatomy terms, famous ancient physicians (Hippocrates, Galen, Imhotep), surgical sayings, call-schedule complaints and, in 2020 and 2021, weekly COVID case counts and mask reminders. Breaks between seasons: Karate Kid and Cobra Kai quotes, Brooklyn (the R train, Flatbush) and “Best Bet Buffalo Bills.”",
+  "topics": [
+   [
+    "Medical signs and syndromes",
+    "sign|syndrome|maneuver|manuever|phenomenon|disease|test|triad|point|space|nerve|fissure|hernia|procedure|technique|tumor|node"
+   ],
+   [
+    "Anatomy",
+    "ampulla|acetabulum|buccinator|risorius|nucleus|tract|valves|ligament|tendon|ring|fissure|galea|tentorium|triangle|arc of"
+   ],
+   [
+    "Surgery and call",
+    "surg|incision|call|cholecyst|gallbladder|chest|operat|patient"
+   ],
+   [
+    "COVID updates",
+    "corona|covid|mask|cases|pandemic|vaccin|omicron|variant|plague|death"
+   ],
+   [
+    "Ancient physicians",
+    "imhotep|galen|hippocrates|asclepius|herophilus|erasistratus|dioscorides|empedocles|shushruta|abulcasis|oribasius|aretaeus|alcmaeon|hesy-ra|zhang|huangfu|esagil"
+   ],
+   [
+    "Bills",
+    "bills|buffalo"
+   ],
+   [
+    "Karate Kid and Cobra Kai",
+    "strike first|no mercy|karate|teach you|fears|annoying|fair fight|agile"
+   ]
+  ],
+  "evidence": {
+   "age": "24 hour call|white coat|dabs|facs|husband|richer or poorer",
+   "job": "surg|cholecyst|gallbladder|laparotomy|appendectomy|incision|call|white coat|sign",
+   "salary": "surg|doctor|dr\\.|white coat",
+   "home": "brooklyn|r train|flatbush|buffalo|bills|niagara",
+   "culture": "karate|cobra|strike first|no mercy|hulkamania|wolfman",
+   "role": "corona|covid|mask|cases|pandemic|vaccin"
+  },
+  "picks": [
+   "Best Bet most often: Buffalo 174 weeks, Detroit 30 weeks, Green Bay 11 weeks.",
+   "Picks Buffalo 113 more times than the pool does, over 268 of their games; also Detroit (+28), Houston (+20).",
+   "Picks against Pittsburgh 46 more times than the pool does, over 270 games; also the Jets (−32), Jacksonville (−30)."
+  ]
+ },
+ "JLew": {
+  "age": "Born in the late 1970s. Caddyshack, Airplane!, Top Gun, Dumb and Dumber and Revenge of the Nerds (“Lambda Lambda Lambda”).",
+  "job": "Sales rep or financial advisor who travels to Vegas and South Dakota to hunt pheasants. Plenty of weekends away.",
+  "salary": "About $110,000. Vegas trips, pheasant hunting in South Dakota and New York nights out.",
+  "home": "An Indiana Hoosier at heart (“Fuck Purdue!!,” “Go Horse”), now living in Minnesota, with a son named Charlie.",
+  "football": "Colts first, Packers second. He goes against the Texans most, Indianapolis's division rival.",
+  "culture": "1980s comedies (Caddyshack, Airplane!) and James Bond (“Shaken, not stirred”).",
+  "role": "The cheerleader: “Go Colts!!” comes up a lot, usually with two exclamation points.",
+  "talk": "Colts cheering (“Go Horse!,” Andrew Luck puns like “The Luckness Monster”), Indiana Hoosiers football (“Purdue Sucks!!!,” Cignetti's Crew, Big 10 champs), his son Charlie (“Charlie's Picks”), 1980s comedy quotes (Caddyshack, Airplane!, Top Gun, Revenge of the Nerds, Wayne's World), holidays, Vegas, and living with Minnesota snow.",
+  "topics": [
+   [
+    "Colts",
+    "colts|horse|luck|indy|chuck strong|freeney|mathis|angerer|fleener|donald brown|vinny"
+   ],
+   [
+    "Indiana Hoosiers",
+    "hoosier|iu\\b|i\\.u\\.|purdue|cignett|big 10|illini|scarlet knights|michiga"
+   ],
+   [
+    "His son Charlie",
+    "charlie|be a dad|dad"
+   ],
+   [
+    "1980s comedies",
+    "cinderella story|shirley|be...the ball|wrong week|chance|need for speed|lambda|enrico pallazzo|build it|shaken|caddyshack|wayne's world"
+   ],
+   [
+    "Holidays",
+    "christmas|thanksgiving|gobble|grinch|elf|frosty|halloween|monster mash"
+   ],
+   [
+    "Minnesota and travel",
+    "minnesota|mn livin|vegas|south dakota|az\\b|landed|blizzard|snow"
+   ]
+  ],
+  "evidence": {
+   "age": "cinderella story|shirley|lambda|top gun|need for speed|wayne's world|old man",
+   "job": "vegas|south dakota|landed|need a vacation",
+   "salary": "vegas|south dakota|euro treatments|got my ticket",
+   "home": "indy|colts|hoosier|iu\\b|purdue|minnesota|mn livin",
+   "culture": "cinderella story|shirley|be...the ball|wrong week|lambda|enrico|shaken|wayne's world",
+   "role": "go colts|go horse|giddy up|!!"
+  },
+  "picks": [
+   "Best Bet most often: Green Bay 34 weeks, Indianapolis 30 weeks, New England 26 weeks.",
+   "Picks Indianapolis 61 more times than the pool does, over 256 of their games; also Green Bay (+46), Baltimore (+22).",
+   "Picks against Houston 33 more times than the pool does, over 262 games; also Jacksonville (−24), Arizona (−20)."
+  ]
+ },
+ "Ron": {
+  "age": "Born in the early 1970s. Remembers the Bounty Bowl and Buddy Ryan, and quotes The Great Gatsby, Dune and The Catcher in the Rye.",
+  "job": "English teacher or librarian. He's the only player who quotes F. Scott Fitzgerald, J. D. Salinger and Frank Herbert in a football pool.",
+  "salary": "About $75,000. A teacher's salary, plus Canadian breakfast stout on the weekends.",
+  "home": "Philadelphia: the Tacony-Palmyra Bridge, Geno's, Xfinity Live, the Wing Bowl and the Sixers, Flyers and Phillies.",
+  "football": "Eagles above all. He goes against Dallas most, which is the most Philadelphia thing possible.",
+  "culture": "Classic novels, Philly sports radio and Silver Linings Playbook.",
+  "role": "The literary one. His names read like a book club handout.",
+  "talk": "Themed seasons. One year every name is a forgotten Eagles quarterback (Rodney Peete, Ty Detmer, Bobby Hoying); other years it's craft beers, infectious diseases, kids' TV shows, absurd celebrity baby names, old NFL kickers, quotes from Kurt Vonnegut, Fitzgerald and Hemingway, or random Amazon products. Between themes: Eagles grievances, Philly landmarks and Latin (“Kelly delenda est”).",
+  "topics": [
+   [
+    "Eagles",
+    "eagles|foles|sanchez|reid|kelly|mccoy|detmer|peete|hoying|pederson|barkley|wing bowl|desean"
+   ],
+   [
+    "Book quotes",
+    "so it goes|everything was beautiful|high-water|deaf-mutes|stock-market|fear is the mind|boats against|toynbee|lean forward|eisenhower"
+   ],
+   [
+    "Craft beers",
+    "stout|porter|lager|grande r|brawler|3 ?beans|thirsty trout|imperial"
+   ],
+   [
+    "Diseases",
+    "influenza|typhus|smallpox|yersenia|hantavirus|salmonella|measles|malaria|lepto|yellow fever|diphtheria|dengue|cholera|typhoid|pertussis|fever|polio|ebola|hiv|sars"
+   ],
+   [
+    "Kids' TV shows",
+    "muppet|mira|blaze|mickey|blues clues|chicken squad|baby shark|puppy dog|spidey|bubble guppies|pj masks|spookley|ryan's"
+   ],
+   [
+    "Philly",
+    "philly|philadelph|tacony|geno|xfinity|sixers|flyers|phillies|gritty|process"
+   ],
+   [
+    "Latin",
+    "delenda|bibamus|romani"
+   ]
+  ],
+  "evidence": {
+   "age": "bounty bowl|buddy|peete|detmer|koy|class of '88",
+   "job": "fitzgerald|vonnegut|hemingway|so it goes|delenda|boats against|toynbee|high-water",
+   "salary": "stout|porter|tesla|kirkland",
+   "home": "philly|philadelph|tacony|geno|xfinity|eagles|wing bowl|sixers|flyers",
+   "culture": "so it goes|everything was beautiful|fear is the mind|boats against|silver linings|steal your face",
+   "role": "detmer|peete|hoying|stout|porter|influenza|typhus|muppet|mickey"
+  },
+  "picks": [
+   "Best Bet most often: Philadelphia 35 weeks, Kansas City 22 weeks, Baltimore 20 weeks.",
+   "Picks Philadelphia 74 more times than the pool does, over 258 of their games; also Buffalo (+38), Jacksonville (+28).",
+   "Picks against Dallas 63 more times than the pool does, over 249 games; also Green Bay (−34), Pittsburgh (−30)."
+  ]
+ },
+ "A Price": {
+  "age": "Born in the early 1980s. Seinfeld (“I am Costanza, lord of the idiots”), Nickelback, Parks and Recreation (Duke Silver) and Tim Tebow.",
+  "job": "Sells women's shoes, or at least claims to (“Envy me. That's my wife. Those are my kids and I sell women's shoes.”). Our real guess: a sales manager.",
+  "salary": "About $85,000. Married, kids, and his self-esteem “100% dependent on my pick em score.”",
+  "home": "Pittsburgh roots, part of the Price family, now in Texas (UNT and Aggies jokes). The Steelers are still his best bet.",
+  "football": "Steelers, then Packers. He goes against the Browns most, the Steelers' oldest rival.",
+  "culture": "Seinfeld, country music (“Fishin' in the Dark”) and Parks and Recreation.",
+  "role": "The self-deprecating one: “I have low self esteem, and this pick em is largely the cause.”",
+  "talk": "Seinfeld above all: a whole run of names that are minor Seinfeld characters (Jack Klompus, Lloyd Braun, Jackie Chiles, Babu Bhatt, Donna Chang, Kenny Bania, Mabel Choate). Then country lyrics, Parks and Recreation, King of the Hill (Rusty Shackleford), Steelers and Pirates, Texas A&M (“Gig 'Em”) and lots of jokes about needing the money (“I really need this money,” “Need rent money”).",
+  "topics": [
+   [
+    "Seinfeld",
+    "klompus|lloyd braun|jackie chiles|bania|donna chang|babu|mabel choate|jake jarmel|sid fields|alice huang|marvin murchins|justin pitt|kramer|costanza|feats of strength|jerk store|moops|rebecca demornay|tony the mechanic|jason hanky|keith hernandez"
+   ],
+   [
+    "Needing the money",
+    "need the money|need this money|rent|income|college fund|stimulus|mortgaged"
+   ],
+   [
+    "Country lyrics",
+    "fishin' in the dark|down by the river|lazy yellow moon|across the field|son of a son of a sailor"
+   ],
+   [
+    "Steelers and Pittsburgh",
+    "steel|stillers|sixburgh|pirates|tebow"
+   ],
+   [
+    "Losing",
+    "last place|loser|mediocr|i stink|no chance|never win|need a win|:\\("
+   ],
+   [
+    "Other TV and movies",
+    "ron swanson|duke silver|griswold|clark|jobu|rusty shackleford|bernie lomax|one who knocks|big bang"
+   ]
+  ],
+  "evidence": {
+   "age": "seinfeld|costanza|tebow|nickelback|look at this photograph|sally jessy|kenny rogers roasters",
+   "job": "women's shoes|business is boomin|income|excel based",
+   "salary": "need the money|need this money|rent|income|e-class|mortgaged|college fund",
+   "home": "steel|stillers|sixburgh|pirates|gig em|btho|aggie|los robles",
+   "culture": "klompus|lloyd braun|jackie chiles|costanza|kramer|bania|babu|donna chang|duke silver|ron swanson|fishin",
+   "role": "loser|self esteem|i stink|never win|last place|mediocr"
+  },
+  "picks": [
+   "Best Bet most often: Pittsburgh 25 weeks, Green Bay 21 weeks, Kansas City 20 weeks.",
+   "Picks Pittsburgh 41 more times than the pool does, over 262 of their games; also Green Bay (+25), Denver (+22).",
+   "Picks against Cleveland 32 more times than the pool does, over 253 games; also San Francisco (−26), Buffalo (−19)."
+  ]
+ },
+ "Barb": {
+  "age": "Born in the early 1960s. RJ's mom (“RJ is almost as hot as his dad”), Lucas's grandmother, and she remembers a Grace who's “been gone for 30 years.”",
+  "job": "Probably a realtor: house closings come up again and again, along with her pets, holiday cookie packages and “Lucas, let's play in the leaves!”",
+  "salary": "About $70,000. A Wine of the Month Club member with real estate closings and long weekends on the Cape.",
+  "home": "Rhode Island: Lucky House, Hilltop, the Citizen's Club and three days on Cape Cod with the girls.",
+  "football": "No single team. She leans toward the Panthers and Vikings and goes against the Bengals most.",
+  "culture": "Christmas Vacation, Christmas music and million-dollar salsa.",
+  "role": "The family's biggest fan: half her names are a love note to her husband or a dig at RJ.",
+  "talk": "Family, pets and home life: love notes to her husband, RJ and the grandkids (Lucas, Aubrey, “Mrs. Toddler”), a long run of pet names (Dewey, Sweet Pea, Olive, Raffles, Spike, Fluffy), house closings and new homes, salsa and pie, Christmas and the Griswolds, Hilltop and Rhode Island spots, and trips (the Cape, Florida, the Zambezi).",
+  "topics": [
+   [
+    "Husband and family",
+    "husband|married|rj|lucas|aubrey|mrs\\.? toddler|mrs\\.? buster|grandkid|kids"
+   ],
+   [
+    "Pets",
+    "dewey|sweet pea|spike|raffles|olive|pretty bird|smelly ellie|petey|bucky|sunkist|blueberry|phoenix|bella|chloe|fluffy|daisy|colby|my cat|4 legs"
+   ],
+   [
+    "Homes and closings",
+    "home|closing|sold|nest|new joint|dump truck|gravel"
+   ],
+   [
+    "Food and cooking",
+    "salsa|pie|cookie|crumbl|cake|cannin|home brew|vodka|wine"
+   ],
+   [
+    "Holidays",
+    "christmas|griswold|grinch|rudolf|santa|pumpkin|trick or treat|thanksgiving|turkey|stockings"
+   ],
+   [
+    "Trips",
+    "cape|beach|florida|zambezi|trip|dtw|pvd|south"
+   ]
+  ],
+  "evidence": {
+   "age": "grace|gramma|20 years|10 years|mrs\\.? toddler|lucas|aubrey",
+   "job": "closing|sold|new home|nest|representative",
+   "salary": "wine of the month|cape|trip of a lifetime|zambezi|florida",
+   "home": "hilltop|lucky house|citizen|cape|pvd|\\bri\\b",
+   "culture": "christmas vacation|griswold|i love lucy|grinch|rudolf",
+   "role": "husband|rj|love|married"
+  },
+  "picks": [
+   "Best Bet most often: Detroit 42 weeks, Green Bay 37 weeks, Buffalo 24 weeks.",
+   "Picks Carolina 51 more times than the pool does, over 233 of their games; also Minnesota (+46), Philadelphia (+39).",
+   "Picks against Cincinnati 49 more times than the pool does, over 238 games; also Washington (−41), the Giants (−34)."
+  ]
+ },
+ "Mike H": {
+  "age": "Born in the late 1970s. Dazed and Confused, Talladega Nights, Old School, Billy Madison and Christmas Vacation.",
+  "job": "Owns a small business, maybe a bar or a landscaping company. “I got a business to run. This is like my office as well as my home.”",
+  "salary": "About $90,000. Running his own shop, with a Thanksgiving Stouffer's turkey joke.",
+  "home": "A Cowboys fan who also roots for the Red Sox, so maybe New England roots with a Dallas heart. He goes against the Eagles and Washington most, the classic Dallas pattern.",
+  "football": "Cowboys, by a mile: Dallas is his best bet 74 times.",
+  "culture": "Will Ferrell movies, Tommy Boy, Bad Santa and Forrest Gump.",
+  "role": "The guy who quotes a whole movie scene, R-rated version.",
+  "talk": "R-rated comedy quotes, constantly: Talladega Nights (“If you're not first, you're last,” “Shake n Bake”), Step Brothers, Old School, Happy Gilmore (“The price is wrong”), Christmas Vacation (“Shitter was full”), The Waterboy, Dodgeball, Varsity Blues, Super Troopers and South Park. Then the Cowboys (“DAK for MVP!,” “How bout them Cowboys”) and the Red Sox (“Fuck the Yankees!!”), plus a few YouTube links.",
+  "topics": [
+   [
+    "Comedy quotes",
+    "first,? your last|shake n bake|glass case|pee excellent|price is wrong|shitter|clark|filthy animal|bazinga|suck it trebek|throne of lies|meatloaf|bangarang|cornholio|turd ferguson|captain winky|the dude|hot route|red seven|plums|griswold"
+   ],
+   [
+    "Cowboys",
+    "cowboys|dak|dallas|nfc east|garrett"
+   ],
+   [
+    "Red Sox",
+    "sox|yankees"
+   ],
+   [
+    "YouTube links",
+    "youtu"
+   ],
+   [
+    "Christmas",
+    "christmas|santa|griswold"
+   ]
+  ],
+  "evidence": {
+   "age": "dazed|high school girls|talladega|old school|billy madison|varsity blues|limp bizkit",
+   "job": "business to run|my office|accountant",
+   "salary": "business|money|cashing checks",
+   "home": "cowboys|dallas|sox|kroger",
+   "culture": "talladega|shake n bake|step brothers|price is wrong|clark|griswold|waterboy|cornholio",
+   "role": "\\b(fuck|shit|ass|dick)\\b|motherf|bitch"
+  },
+  "picks": [
+   "Best Bet most often: Dallas 74 weeks, Buffalo 22 weeks, New England 17 weeks.",
+   "Picks Dallas 115 more times than the pool does, over 235 of their games; also Miami (+25), Tennessee (+24).",
+   "Picks against Philadelphia 56 more times than the pool does, over 241 games; also Washington (−45), Baltimore (−33)."
+  ]
+ },
+ "Blake": {
+  "age": "Born in the early 1980s. Billy Madison, The Big Lebowski, The Wolf of Wall Street, Borat, Ferris Bueller and The Simpsons.",
+  "job": "Marketing or advertising: Brockmire, Anchorman and witty week names. “I always spend so much time thinking of a witty name.”",
+  "salary": "About $110,000. One of the better pickers (.516) and a $3,870 winner.",
+  "home": "Kentucky: Louder Than Life (the Louisville music festival) and college sports talk.",
+  "football": "Patriots fan; New England is his best bet 75 times. He goes against Buffalo most.",
+  "culture": "Will Ferrell, Sacha Baron Cohen and baseball (The Sandlot, A League of Their Own).",
+  "role": "The comedy writer, who also apologizes when he runs out of ideas.",
+  "talk": "Movie and TV quotes from start to finish: Billy Madison (“Mr. Madison, what you've just said...”), Anchorman, Step Brothers, Seinfeld (Vandelay Industries, the Moops), The Simpsons (Troy McClure), It's Always Sunny (Dayman), The Big Lebowski, The Wolf of Wall Street, Borat, Willy Wonka and Back to the Future. Football bits mostly cheer the Patriots and complain about the Broncos and Tebow.",
+  "topics": [
+   [
+    "Movie and TV quotes",
+    "madison|lebowski|the dude|anchorman|burgundy|mahogany|step brothers|catalina|vandelay|moops|pretzels|troy mcclure|unpossible|dayman|snozberries|wonka|delorean|smalls|borat|kazakhstan|i love lamp|ma, the meatloaf|throne of lies|firefight|fire fight|piss excellence"
+   ],
+   [
+    "Patriots and Brady",
+    "pats|tb12|brady|belichick|mac jones"
+   ],
+   [
+    "Broncos and Tebow",
+    "broncos|tebow"
+   ],
+   [
+    "Jokes and one-liners",
+    "how did|what's the|aquarium|liquid paper|flat-earthers|pizza|hipster"
+   ]
+  ],
+  "evidence": {
+   "age": "billy madison|ferris|life moves pretty fast|simpsons|delorean|smurf",
+   "job": "witty|spreadsheet|talking to america|brockmire",
+   "salary": "21 koo koo roos|viva las vegas",
+   "home": "louder than life|parkwood|kentucky",
+   "culture": "madison|lebowski|anchorman|borat|wolf|simpsons|dayman|vandelay",
+   "role": "witty|ran out|witty-less"
+  },
+  "picks": [
+   "Best Bet most often: New England 75 weeks, Kansas City 16 weeks, San Francisco 16 weeks.",
+   "Picks New England 48 more times than the pool does, over 246 of their games; also Jacksonville (+17), Indianapolis (+16).",
+   "Picks against Buffalo 37 more times than the pool does, over 237 games; also Pittsburgh (−19), Kansas City (−16)."
+  ]
+ },
+ "Travis": {
+  "age": "Born in the late 1980s. Monty Python, Star Wars jokes, Borat, Step Brothers and a young daughter named Hallie.",
+  "job": "Engineer or estimator who carries a tape measure (“that's a WAY better than calling it a tape measure!”). A math-and-measurement guy.",
+  "salary": "About $95,000. Bets on elections and still golfs with Buster, Jim and RJ.",
+  "home": "Canadian-born (the Blue Jays, Boxing Day, and finally “Officially American”), now in Indiana, where the Colts are his team.",
+  "football": "Colts first, best bet 65 times. He goes against Tampa Bay and Buffalo most.",
+  "culture": "Dad jokes (“Lettuce turnip the beet!”), Star Wars and Will Ferrell.",
+  "role": "The dad-joke machine: knock-knock jokes every week.",
+  "talk": "Dad jokes and knock-knock jokes, endless Colts frustration (the QB carousel, “Vinny's gotta go,” “It's a difficult time to be a Colts fan”), golf trips with Buster, Jim and RJ, his daughter Hallie, Canadian touches (the Blue Jays, Boxing Day, “Officially American”), and Will Ferrell, Monty Python, Pirates of the Caribbean and Harry Potter quotes.",
+  "topics": [
+   [
+    "Dad jokes",
+    "knock|why was|what happens|what is a|what did|what does|why are there|why don't|why did|leading cause"
+   ],
+   [
+    "Colts",
+    "colts|vinny|irsay|luck|brisset|hoyer|minshew|daniel jones|indy"
+   ],
+   [
+    "Golf",
+    "golf|8-man|captains choice|garage golf"
+   ],
+   [
+    "His daughter Hallie",
+    "hallie"
+   ],
+   [
+    "Canada",
+    "blue jays|boxing day|canadian|officially american"
+   ],
+   [
+    "Movie quotes",
+    "meatloaf|stapler|prestige worldwide|shoot your eye out|rum gone|mudbloods|elderberries|scotty doesn't know|bangarang"
+   ]
+  ],
+  "evidence": {
+   "age": "hallie|marriage|0-51|1/1/2001",
+   "job": "tape measure|number hero|new job|linked in",
+   "salary": "golf trip|vegas|bet \\$500",
+   "home": "blue jays|boxing day|canadian|officially american|indy|colts",
+   "culture": "meatloaf|stapler|prestige|elderberries|vader|star wars|grogu|mudbloods",
+   "role": "knock|why was|what happens|what is a|what did|what does"
+  },
+  "picks": [
+   "Best Bet most often: Indianapolis 65 weeks, Green Bay 17 weeks, Denver 16 weeks.",
+   "Picks Indianapolis 98 more times than the pool does, over 245 of their games; also Arizona (+23), Cincinnati (+21).",
+   "Picks against Tampa Bay 26 more times than the pool does, over 244 games; also Buffalo (−25), Kansas City (−24)."
+  ]
+ },
+ "Divine1": {
+  "age": "Born in the early 1970s. Ricky Williams, Hamburger Helper and “winner winner, chicken dinner.”",
+  "job": "Sales or corporate manager who makes picks from meetings (“can I do this from my meeting?”).",
+  "salary": "About $90,000. Thinks about “what to do with half a Billion” and enjoys a steak and a bottle of wine.",
+  "home": "South Florida or at least a Dolphins diehard, with Miami as his best bet 32 times, and a son named Riley.",
+  "football": "Dolphins and 49ers. He goes against the Steelers and Patriots most.",
+  "culture": "Monday Night Football (“are you ready for some football?”) and blues lyrics.",
+  "role": "The steady regular, there for 15 seasons, still asking “don't know why I'm still doing this.”",
+  "talk": "Dolphins hope and Jets hate (“J.E.T.S. suck,” “pleasenoFINSloss”), his son Riley (“Riley does better than I do,” Riley's school harvest), holiday greetings, and a lot of shrugging about his picks (“This weeks looser,” “really bad at this,” “so close”). A few song lines too: Metallica, Nirvana, Vanilla Ice.",
+  "topics": [
+   [
+    "Dolphins",
+    "dolphin|fins|dolfan|miami|philbin|pennington"
+   ],
+   [
+    "Jets hate",
+    "j\\.?e\\.?t\\.?s|jets"
+   ],
+   [
+    "His son Riley",
+    "riley|baby g|it's a boy|daddy"
+   ],
+   [
+    "Shrugging about his picks",
+    "looser|loser|give up|over it|so+ close|bad at this|confused|worst season|dead la\\$t|here goes nothing"
+   ],
+   [
+    "Holidays",
+    "christmas|thanksgiving|turkey|hanukkah|new year"
+   ],
+   [
+    "Song lines",
+    "metallica|teen spirit|collaborate and listen|loser baby"
+   ]
+  ],
+  "evidence": {
+   "age": "since 2008|riley is 6|stop, collaborate|teen spirit|metallica",
+   "job": "meeting|back 2 work|holiday bonus|stark industries",
+   "salary": "steak|half a billion|holiday bonus|for the love of \\$",
+   "home": "dolphin|fins|dolfan|miami|disney|beach",
+   "culture": "metallica|teen spirit|collaborate and listen|schwartz|monday night",
+   "role": "maybe next|give up|looser|so+ close|here goes nothing"
+  },
+  "picks": [
+   "Best Bet most often: Miami 32 weeks, San Francisco 22 weeks, Green Bay 18 weeks.",
+   "Picks Miami 72 more times than the pool does, over 205 of their games; also San Francisco (+48), the Giants (+24).",
+   "Picks against Pittsburgh 34 more times than the pool does, over 213 games; also New England (−29), Minnesota (−29)."
+  ]
+ },
+ "Watts": {
+  "age": "Born in the early 1970s. Dazed and Confused, Talladega Nights, and deep-frying birds in the 1990s.",
+  "job": "Navy veteran (“some amazing ping pong ball shows in the Navy”), now a contractor or maintenance supervisor.",
+  "salary": "About $80,000. Veteran benefits plus a steady trade job.",
+  "home": "Michigan: the Lions (“rebuilding since 1959”), Miggy and the Detroit Tigers, and “Go Blue!!!!!!!!” Michigan football. His daughter is Mia.",
+  "football": "Lions fan through the tough years. He goes against the Giants and Bills most.",
+  "culture": "Will Ferrell movies, Detroit sports radio and the Triple Crown.",
+  "role": "The one Jim has to watch: the most likely to need a PG-13 filter.",
+  "talk": "Detroit and Michigan sports (the Lions “rebuilding since 1959,” Miggy's Triple Crown and the Tigers, “Go Blue!!!!!!!!” and Ohio State hate), digs at other teams' names, hunting season, golf with his wife, his daughter Mia, Will Ferrell and Super Troopers lines, and the pool's most X-rated one-liners.",
+  "topics": [
+   [
+    "Lions",
+    "lions|suh|fairley|stafford|detroit|nfc north|kings of the north|hutchinson"
+   ],
+   [
+    "Tigers and Michigan",
+    "tigers|miggy|triple crown|world series|go blue|michigan|ohio|osu|wolverine"
+   ],
+   [
+    "Digs at other teams",
+    "packer|bill anyway|vikes|giant|chargers|female ponies|yank"
+   ],
+   [
+    "Hunting and golf",
+    "hunt|deer|holes with the wife|golf"
+   ],
+   [
+    "Family",
+    "mia|daddy|wife|mom"
+   ],
+   [
+    "Movie lines",
+    "shake and bake|60% of the time|laces out|war room|alrighty then|beverage here|kitchen"
+   ]
+  ],
+  "evidence": {
+   "age": "in the 90,s|revenge of the nerds|deer hunter|peewee|brand new daddy",
+   "job": "navy|construction|3rd string tackle",
+   "salary": "just money i can make more|world series tickets|21 holes",
+   "home": "lions|detroit|tigers|go blue|michigan",
+   "culture": "shake and bake|60% of the time|laces out|war room|alrighty|bad santa|revenge of the nerds",
+   "role": "fuck|dick|shit|balls"
+  },
+  "picks": [
+   "Best Bet most often: Detroit 23 weeks, Green Bay 18 weeks, San Francisco 17 weeks.",
+   "Picks Detroit 34 more times than the pool does, over 206 of their games; also Philadelphia (+20), San Francisco (+18).",
+   "Picks against the Giants 30 more times than the pool does, over 208 games; also Buffalo (−26), Pittsburgh (−22)."
+  ]
+ },
+ "BoJane": {
+  "age": "Born in the early 1960s. A grandmother (“Bring Grammie good luck!!”) and Buster's sister or cousin.",
+  "job": "Retired or close to it, with time for grandkids Cooper and Aubrey and plenty of trips. She always celebrates veterans, birthdays and holidays.",
+  "salary": "About $70,000. Patriots games for her birthday and frequent family get-togethers.",
+  "home": "Virginia Beach (“back in VA,” the Neptune Festival), after time in Ohio and Rhode Island. She travels often: Cocoa Beach, Nashville, Aruba.",
+  "football": "Patriots fan; New England is her best bet 64 times. She goes against the Vikings most.",
+  "culture": "Christmas songs, Madonna and Frank Sinatra (“I did it My Way!!!”).",
+  "role": "The pool's greeting card: two exclamation points on every name.",
+  "talk": "Cheerful life updates with lots of exclamation points: birthdays (“It's my birthday month!”), holidays, the grandkids (Cooper, Aubrey Rosie), her son (“Sonny boy”), travel (Cocoa Beach, Nashville, Aruba, Disney, Raleigh, “Leaving on a jet plane”), Virginia falls, and cheering the Patriots and then the Chiefs.",
+  "topics": [
+   [
+    "Birthdays",
+    "birthday"
+   ],
+   [
+    "Holidays",
+    "christmas|thanksgiving|gobble|halloween|new year|santa|veterans|labor day|clocks|fall back"
+   ],
+   [
+    "Family",
+    "cooper|coop|aubrey|sonny boy|dad|grammie|son|offspring|son-in-law|hannah"
+   ],
+   [
+    "Travel",
+    "cocoa|florida|nashville|tn bound|aruba|disney|raleigh|hollywood|jet plane|cruis|northbound|southbound|ri!"
+   ],
+   [
+    "Patriots and Chiefs",
+    "patriots|new england|nee england|brady|chiefs|kc"
+   ],
+   [
+    "Weather",
+    "cold|brrr|summer|fall|snow"
+   ]
+  ],
+  "evidence": {
+   "age": "grammie|grandkid|cooper|aubrey|son-in-law|offspring",
+   "job": "veterans|officer and a gentlemen|vaccine",
+   "salary": "cruis|aruba|disney|patriots game|florida bound",
+   "home": "\\bva\\b|virginia|neptune|ohio|\\bri\\b",
+   "culture": "christmas time in the city|que sera|my way|madonna|brad paisley|don't stop believing|redrum",
+   "role": "!!"
+  },
+  "picks": [
+   "Best Bet most often: New England 64 weeks, Kansas City 35 weeks, Tampa Bay 27 weeks.",
+   "Picks New England 42 more times than the pool does, over 211 of their games; also Green Bay (+35), Miami (+30).",
+   "Picks against Minnesota 35 more times than the pool does, over 201 games; also Indianapolis (−23), Cincinnati (−23)."
+  ]
+ },
+ "Will": {
+  "age": "Born in the late 1980s. Hip-hop lyrics, a long run of YouTube music links and “Making million dollar deals from my iPhone.”",
+  "job": "Sales or business development: “Making million dollar deals from my iPhone” and Ayn Rand-style quotes about money.",
+  "salary": "About $95,000, with commission. “Living big dog style & straight coasting.”",
+  "home": "Texas: the Aggies, Saltgrass Steakhouse and Kevin Harvick. His daughter is Anna.",
+  "football": "Cowboys and Patriots, with no strong hate. He goes against the Giants most.",
+  "culture": "Hip-hop and country music videos, mostly posted as YouTube links.",
+  "role": "The DJ: his week name is often just a song you have to click.",
+  "talk": "Music (YouTube links to songs, plus lines from Led Zeppelin, the Doors, Rick James and country), coin-toss picks (the coins get named: “1972 Half Dollar,” “$1 Sacagawea”), Texas touches (the Aggies, Saltgrass, NASCAR's Kevin Harvick), his daughter Anna (“Anna's Picks,” “Anna Leigh Graduates”), and lots of placeholder names (“Left Blank,” “asdf”).",
+  "topics": [
+   [
+    "Music",
+    "youtu|break on through|fool in the rain|rick james|kriss kross|seminole wind|baby get ready|we are the world"
+   ],
+   [
+    "Coin tosses",
+    "coin|dollar|half|sacagawea|50/50|flip"
+   ],
+   [
+    "Texas",
+    "aggies|\\bags\\b|saltgrass|harvick|77 degrees|kountry"
+   ],
+   [
+    "Family",
+    "anna|destani"
+   ],
+   [
+    "Placeholder names",
+    "left blank|asdf|odsk|^\\W*$|week \\d name|your answer|my answer"
+   ]
+  ],
+  "evidence": {
+   "age": "kriss kross|we are the world|rick james|hey arnold|1987",
+   "job": "meetings all damn day|million dollar deals|sign here|another day, another dollar",
+   "salary": "million dollar|big dog|lobster feast|truck",
+   "home": "aggies|\\bags\\b|saltgrass|harvick|texas",
+   "culture": "youtu|break on through|fool in the rain|rick james|kriss kross|seminole wind",
+   "role": "youtu|coin|left blank"
+  },
+  "picks": [
+   "Best Bet most often: New England 24 weeks, Dallas 20 weeks, Denver 17 weeks.",
+   "Picks Dallas 27 more times than the pool does, over 200 of their games; also New Orleans (+21), New England (+18).",
+   "Picks against the Giants 27 more times than the pool does, over 200 games; also Miami (−23), Buffalo (−18)."
+  ]
+ },
+ "Brianna": {
+  "age": "Born in the early 1990s. Harry Potter, The Big Bang Theory (“Soft kitty, warm kitty”) and How I Met Your Mother.",
+  "job": "Scientist or lab tech (“A neutron walks into a bar...”), or a librarian who loves Dumbledore quotes.",
+  "salary": "About $75,000. Married to Ron, with a household that follows Philadelphia sports.",
+  "home": "Philadelphia area, married to Ron. She backs the Eagles more than anything else.",
+  "football": "Eagles and Bills. She goes against the Lions most.",
+  "culture": "Harry Potter, The Big Bang Theory and fantasy novels.",
+  "role": "The quote collector: every name is a line from a book or show.",
+  "talk": "Quotes from books and TV: Harry Potter (Dumbledore, “I solemnly swear I am up to no good”), Friends (“Pivot!,” “Unagi,” “How you doin'”), The Big Bang Theory and Grey's Anatomy. Also craft beers, the Phillies and baseball quotes, children's-book-style titles (“Puppy Play Care,” “Snowman Secret Service”), her boys, and complaints about her picks (“Why am I so bad at this?”).",
+  "topics": [
+   [
+    "Harry Potter",
+    "dumbledore|harry|hogwarts|solemnly swear|dwell on dreams|fear of a name|grow to b|age is foolish|well organized mind|blibbering|magic"
+   ],
+   [
+    "Friends",
+    "pivot|unagi|central perk|moo point|joey|how you doin|friendsgiving"
+   ],
+   [
+    "Big Bang and other TV",
+    "soft kitty|neutron|tested|grey's|superman|dinosaur"
+   ],
+   [
+    "Craft beers",
+    "creme brulee|creme brulle|ale|porter|burbon county|bells|victory at sea|fluxus|chocolate milk"
+   ],
+   [
+    "Phillies and baseball",
+    "phillies|baseball|babe ruth|red barber|ryan howard|turner"
+   ],
+   [
+    "Her picks",
+    "bad at this|probably be wrong|worst luck|life stinks|no help"
+   ]
+  ],
+  "evidence": {
+   "age": "class of 88|sesame street|friends|central perk|16th anniversary|7 years down",
+   "job": "neutron|statistics|kids germs|coffee, please",
+   "salary": "aruba|tahiti|okavango",
+   "home": "phillies|eagles|wentzylvania|gimbels",
+   "culture": "dumbledore|hogwarts|solemnly swear|pivot|unagi|soft kitty|grey's",
+   "role": "“|\"|-[A-Z]"
+  },
+  "picks": [
+   "Best Bet most often: Philadelphia 26 weeks, Buffalo 26 weeks, Kansas City 22 weeks.",
+   "Picks Philadelphia 78 more times than the pool does, over 190 of their games; also Buffalo (+36), Kansas City (+32).",
+   "Picks against Detroit 24 more times than the pool does, over 179 games; also the Chargers (−23), Atlanta (−19)."
+  ]
+ },
+ "M Price": {
+  "age": "Born in the late 1980s. Step Brothers, Major League, Curb Your Enthusiasm (“pretty, pretty good”) and The Office.",
+  "job": "Says he's “Happily Unemployed”; the binary-code and random-number-generator names suggest a tech or numbers background.",
+  "salary": "About $95,000. Jokes about Powerball and being unemployed on Black Friday, but programs in binary.",
+  "home": "Pittsburgh roots like the rest of the Price family (“You're In Steelers Country”), now in Charleston, South Carolina (“Chucktown”).",
+  "football": "Steelers first, then the Dolphins and Broncos. He goes against Dallas most.",
+  "culture": "Curb Your Enthusiasm, Major League and baseball movies.",
+  "role": "The nerd of the Price brothers: binary-code week names and statistical jokes.",
+  "talk": "Steelers through and through (“You're In Steelers Country,” “Stihl City,” “Mike Tomlin'd”), comedy quotes (Caddyshack, Old School, Major League, Seinfeld's “Serenity Now,” Curb Your Enthusiasm), SEC college football jokes (“AGGIE BAIT!,” “Hotty Toddy”), and self-roasting about being late and losing (“Late As Usual,” “Cellar Dweller,” “Choker”).",
+  "topics": [
+   [
+    "Steelers",
+    "steel|stihl|tomlin|roethlisberger|big ben|juju|antonio|\\bab\\b|shalieve"
+   ],
+   [
+    "Comedy quotes",
+    "ditch diggers|follow me|serenity now|pretty good|baseball player|dance with yo|inflatable arm|perfectomundo|double secret"
+   ],
+   [
+    "College football",
+    "aggie|hotty toddy|swamp|chucktown"
+   ],
+   [
+    "Late and losing",
+    "late|tardy|asleep|snoozin|choke|cellar|rock bottom|loser|worser|bringing up the rear"
+   ],
+   [
+    "Binary and nerd jokes",
+    "01110|random number|double-blind"
+   ]
+  ],
+  "evidence": {
+   "age": "early 90's|rat tails|magnum|agassi|phil collins",
+   "job": "01110|random number|double-blind|social justice|unemployed",
+   "salary": "powerball|unemployed|big benjamins|degenerate",
+   "home": "steel|stihl|pittsburgh|chucktown",
+   "culture": "pretty good|serenity now|ditch diggers|follow me|baseball player|phil collins",
+   "role": "01110|random number|double-blind"
+  },
+  "picks": [
+   "Best Bet most often: Pittsburgh 28 weeks, Green Bay 13 weeks, New England 13 weeks.",
+   "Picks Pittsburgh 38 more times than the pool does, over 178 of their games; also Miami (+28), Denver (+20).",
+   "Picks against Dallas 27 more times than the pool does, over 174 games; also Buffalo (−25), San Francisco (−24)."
+  ]
+ },
+ "Khloufe": {
+  "age": "Born around 1987. “I'm not 30. I'm 21 plus 9 years of drinking experience,” written around 2017.",
+  "job": "Travels for work, maybe a flight attendant or international sales rep: Australia, London, Vegas and “Back in the states. Where should I go next.”",
+  "salary": "About $80,000. Lots of trips, and still threatening to quit the pool every year.",
+  "home": "Pittsburgh area. The Steelers are his best bet 105 times.",
+  "football": "Steelers fan above all. He goes against the Dolphins and Bengals most.",
+  "culture": "Talladega Nights (“if you're not first, you're last”) and Australian barbecues.",
+  "role": "The guy who quits the pool every December and is back every September.",
+  "talk": "Steelers all the way (“Steelers for life,” “Fire Tomlin already”), travel and casinos (Australia, London, Lebanon, Vegas, Rivers Casino blackjack, FanDuel), Pittsburgh trips, and threatening to quit (“I will never win this pool,” “Last year if I don't win this,” “Always 2nd”). Plenty of crude one-liners and late-entry apologies.",
+  "topics": [
+   [
+    "Steelers",
+    "steel|pittsburgh|tomlin|boswell|\\bpit\\b"
+   ],
+   [
+    "Travel and casinos",
+    "australia|down under|london|lebanon|vegas|casino|blackjack|fanduel|new orleans|nyc|nordic lodge"
+   ],
+   [
+    "Quitting and losing",
+    "never win|last year|last season|quit|done with|why do i still|always 2nd|second place|losing|losses|first loser"
+   ],
+   [
+    "Late again",
+    "late|forgot|last second|last minute|almost missed"
+   ],
+   [
+    "Holidays",
+    "christmas|thanksgiving|new year|turkey|birthday"
+   ]
+  ],
+  "evidence": {
+   "age": "21 plus 9|i'm not 30|rip hef",
+   "job": "australia|london|lebanon|back in the states|always on the grind|everyday i'm hustlin",
+   "salary": "casino|blackjack|fanduel|vegas|180 bucks|190",
+   "home": "pittsburgh|steel",
+   "culture": "first,? you're|filthy animals|dick in a box|time machine",
+   "role": "never win|last year|last season|quit|done with this pool|i'm back"
+  },
+  "picks": [
+   "Best Bet most often: Pittsburgh 105 weeks, New England 14 weeks, Detroit 7 weeks.",
+   "Picks Pittsburgh 66 more times than the pool does, over 175 of their games; also Indianapolis (+19), Carolina (+14).",
+   "Picks against Miami 22 more times than the pool does, over 165 games; also Cincinnati (−22), Tennessee (−18)."
+  ]
+ },
+ "DP": {
+  "age": "Born in the late 1950s. Remembers Butch Songin (a 1960s Boston quarterback), the Radio Flyer wagon and Pete Rose.",
+  "job": "Retired, probably a sports-business lawyer or accountant. He writes about NIL deals, guaranteed salaries and how teams pay players.",
+  "salary": "About $90,000 a year in retirement. Winters in Mexico and pays for BoJane's entry for the rest of the season.",
+  "home": "New England roots. He now spends part of the year in Mexico (“El fútbol en México es fútbol de verdad”).",
+  "football": "Chiefs fan; Kansas City is his best bet 50 times. He goes against the Vikings and Bills most.",
+  "culture": "Baseball history, college sports and The Lion King.",
+  "role": "The sports-business columnist: every week is a question about money in sports.",
+  "talk": "Almost every name is a question about sports or life: money in sports (NIL, guaranteed contracts, “How does a NFL team pay players $50 million guaranteed?”), the Chiefs and Mahomes, the Yankees and Red Sox, golf (“All i want from Santa is a birdie!”), LSU and JMU, rugby, cricket and the Bundesliga, plus trips to the Dominican Republic, Cancun and Mexico.",
+  "topics": [
+   [
+    "Questions",
+    "\\?"
+   ],
+   [
+    "Money in sports",
+    "salar|paid|pays|pay players|guaranteed|nil|buyout|endorsed|million"
+   ],
+   [
+    "Chiefs and Mahomes",
+    "chiefs|mahomes|kansas city|dallas texans"
+   ],
+   [
+    "Baseball",
+    "yankee|red sox|judge|maris|pete rose|dodgers"
+   ],
+   [
+    "Golf",
+    "golf|birdie|mulligan|ace"
+   ],
+   [
+    "Travel",
+    "dominican|cancun|mexico|island|beach|winery"
+   ]
+  ],
+  "evidence": {
+   "age": "butch songin|radio flyer|pete rose|cassette|jimmy the greek|5:30pm, time for bed|yankees win! - 2009",
+   "job": "salar|guaranteed|nil|pays|buyout|union",
+   "salary": "dominican|cancun|mexico|golf|winery",
+   "home": "mexico|méxico|island|jmu|gimbles",
+   "culture": "lion king|nants ingonyama|rudy|friday night lights|halloween albums",
+   "role": "\\?"
+  },
+  "picks": [
+   "Best Bet most often: Kansas City 50 weeks, Tennessee 9 weeks, Green Bay 8 weeks.",
+   "Picks Kansas City 44 more times than the pool does, over 167 of their games; also Washington (+19), Indianapolis (+12).",
+   "Picks against Minnesota 24 more times than the pool does, over 150 games; also Buffalo (−23), Philadelphia (−22)."
+  ]
+ },
+ "Nick C": {
+  "age": "Born in the mid-1980s. Step Brothers, Anchorman, Dumb and Dumber, White Men Can't Jump and Old School.",
+  "job": "Restaurant manager or bartender; there's a lot of bar-adjacent humor.",
+  "salary": "About $70,000. A solid picker (.512) who's lost two weeks on a tiebreaker.",
+  "home": "Washington, DC area. The Commanders are his best bet and his favorite team.",
+  "football": "Commanders fan who goes against the Giants and Cowboys most, NFC East rivals.",
+  "culture": "Will Ferrell, White Men Can't Jump and Dumb and Dumber.",
+  "role": "The guy who blames Jim when he loses: “I blame Jim, this pool is rigged.”",
+  "talk": "Washington football (“HTTR!!!!,” Chase Young), comedy quotes (Step Brothers, Anchorman's “sex panther,” Dumb and Dumber, Zoolander, White Men Can't Jump, Big Daddy, Billy Madison), casino nights (Vegas, Charles Town), the Nationals, and gripes about losing on tiebreakers.",
+  "topics": [
+   [
+    "Washington",
+    "httr|redskins|washington|chase young|nats"
+   ],
+   [
+    "Comedy quotes",
+    "sex panther|goosfraba|scuba steve|billy hoyle|blue horseshoe|lloyd|chocula|triple stamp|orange mocha|letter q|sea world|meat wagon|60% of the time|candy shell|warm glass|count to ten"
+   ],
+   [
+    "Casinos",
+    "vegas|charles town|casino"
+   ],
+   [
+    "Tiebreakers and losing",
+    "tie breaker|tiebreaker|dead last|12-2|rigged|i figured"
+   ]
+  ],
+  "evidence": {
+   "age": "anchorman|step brothers|dumb and dumber|zoolander|grizzly adams|truffle shuffle",
+   "job": "bar|double and a shot|alano club",
+   "salary": "vegas|casino|charles town",
+   "home": "httr|redskins|washington|nats",
+   "culture": "sex panther|scuba steve|billy hoyle|lloyd|triple stamp|orange mocha|white men",
+   "role": "blame jim|rigged|tie breaker|jim"
+  },
+  "picks": [
+   "Best Bet most often: Washington 26 weeks, Kansas City 12 weeks, New England 11 weeks.",
+   "Picks Washington 62 more times than the pool does, over 148 of their games; also Seattle (+16), Atlanta (+16).",
+   "Picks against the Giants 24 more times than the pool does, over 144 games; also Dallas (−23), Carolina (−21)."
+  ]
+ },
+ "Dan": {
+  "age": "Born in the late 1970s. Kingpin, Rocky, Happy Gilmore, Eminem and The Simpsons.",
+  "job": "Bartender or bar owner: “Look for the drunk guy in the Brent Celek jersey on MNF!”",
+  "salary": "About $65,000. Played eight seasons, then left the pool in 2016.",
+  "home": "Philadelphia: the Garbage Picking, Field Goal Kicking Philadelphia Phenomenon (David Akers).",
+  "football": "Eagles fan. He goes against the Bills and Cowboys most.",
+  "culture": "Kingpin, Rocky and The Simpsons.",
+  "role": "The Philly diehard.",
+  "talk": "Eagles (Koy Detmer, McNabb, Nick Foles, “Folez is gud,” Wentzylvania), Giants and Cowboys hate, comedy and movie bits (Kingpin's Roy Munson, Seinfeld, The Simpsons, Breaking Bad's “Say my name,” Wu-Tang's Liquid Swords), Faranoosh jokes, and YouTube links.",
+  "topics": [
+   [
+    "Eagles",
+    "eagles|birds|mcnabb|detmer|foles|folez|wentz|celek|akers|philadelphia|andy reid"
+   ],
+   [
+    "Giants and Cowboys hate",
+    "giants|dallas"
+   ],
+   [
+    "Movie and TV bits",
+    "munson|kingpin|costanza|kodos|tanaka|say my name|liquid swords|dead man on campus|lionheart|dirty mike"
+   ],
+   [
+    "Faranoosh",
+    "faranoosh"
+   ],
+   [
+    "YouTube links",
+    "youtu"
+   ]
+  ],
+  "evidence": {
+   "age": "vhs|boner jams '03|lionheart|peter mcneeley|dead man on campus",
+   "job": "drunk guy|spearmint rhino|ceo",
+   "salary": "i need money|\\$cammin",
+   "home": "eagles|birds|philadelphia|celek|wentz",
+   "culture": "munson|kingpin|costanza|kodos|say my name|liquid swords",
+   "role": "eagles|birds|fuck dallas|giants suck"
+  },
+  "picks": [
+   "Best Bet most often: Philadelphia 24 weeks, New England 15 weeks, New Orleans 11 weeks.",
+   "Picks Philadelphia 27 more times than the pool does, over 136 of their games; also Indianapolis (+15), Baltimore (+13).",
+   "Picks against Buffalo 23 more times than the pool does, over 129 games; also Dallas (−21), the Giants (−16)."
+  ]
+ },
+ "Mac": {
+  "age": "Born in the early 1990s. Recently got a new roommate who needs diapers changed (a new baby).",
+  "job": "Teacher or coach: “Long week with a short weekend ahead,” paid-holiday jokes and fantasy football trades.",
+  "salary": "About $65,000, with a new baby at home.",
+  "home": "South Carolina: Gamecocks football and Oak Island, North Carolina, trips.",
+  "football": "No single team. He backs the 49ers and Commanders most and goes against Dallas.",
+  "culture": "Fantasy football and Southern sayings (“Ole blind hog finds an acorn”).",
+  "role": "The grateful newcomer: “Thanks for putting together this physical distancing entertainment!”",
+  "talk": "Mostly “I don't know”: dozens of variations on not knowing the answer (“Still don't know,” “Wish i knew the answer!”). Also Copper Tops, coaching fall ball, golf, Oak Island, fantasy football, his daughter Margot, thank-yous to Jim and the group, and the countdown to retirement.",
+  "topics": [
+   [
+    "Not knowing",
+    "know|answer|guess|idea|searching|trick question|wut"
+   ],
+   [
+    "Copper Tops",
+    "copper top|ct's"
+   ],
+   [
+    "Baseball and golf",
+    "fall ball|opening day|golf"
+   ],
+   [
+    "Family",
+    "margot|roommate|diapers|bottles|chip off"
+   ],
+   [
+    "Fantasy football",
+    "ffb"
+   ],
+   [
+    "Thanks to the group",
+    "thank|yall|family"
+   ]
+  ],
+  "evidence": {
+   "age": "retirement|roommate|diapers|margot|shamrock 7s",
+   "job": "fall ball|retirement|back to work|long week",
+   "salary": "pocket change|1000 pennies|deposit",
+   "home": "gamecocks|oak island|talley pond",
+   "culture": "ffb|fantasy|gamecocks|whammies",
+   "role": "know|answer|guess"
+  },
+  "picks": [
+   "Best Bet most often: San Francisco 23 weeks, Minnesota 20 weeks, Washington 19 weeks.",
+   "Picks Washington 49 more times than the pool does, over 133 of their games; also Arizona (+38), Jacksonville (+28).",
+   "Picks against Dallas 48 more times than the pool does, over 133 games; also Buffalo (−36), Chicago (−25)."
+  ]
+ },
+ "Heinz": {
+  "age": "Born in the 1940s. Writes in ALL CAPS, the way people who learned to type on a typewriter do.",
+  "job": "Retired, probably a German-trained engineer or machinist: short, practical week names.",
+  "salary": "About $60,000 a year in retirement.",
+  "home": "Probably Germany by birth, now in the United States. The name Heinz, the CAPS and the short names.",
+  "football": "Giants and Ravens. He goes against Jacksonville most.",
+  "culture": "Holidays and good wishes.",
+  "role": "The optimist: “NEED SOME WINS” in 20 different ways.",
+  "talk": "Short good-luck wishes in ALL CAPS: “NEED SOME WINS,” “HAPPY NEW YEAR,” “LOOKS LIKE ANOTHER GOOD WEEK.”",
+  "picks": [
+   "Best Bet most often: New England 14 weeks, the Giants 11 weeks, New Orleans 10 weeks.",
+   "Picks the Giants 18 more times than the pool does, over 115 of their games; also Baltimore (+16), San Francisco (+13).",
+   "Picks against Jacksonville 15 more times than the pool does, over 110 games; also Cleveland (−12), Detroit (−12)."
+  ]
+ },
+ "OscarsOscars": {
+  "age": "Born in the early 1990s. Dragon Ball Z (“Super Sayian”), Brady Quinn and Lonely Island lyrics.",
+  "job": "College student turned junior accountant or IT tech. Lots of “OscarsOscars” as a name, and short, low-effort week names.",
+  "salary": "About $55,000. Prays for the Ravens and complains about tiebreakers.",
+  "home": "Ohio: a Browns fan who goes against Buffalo and San Francisco.",
+  "football": "Chargers, Browns and Panthers, the underdog shelf. He goes against Buffalo most.",
+  "culture": "Anime and Sheryl Crow (“If it makes you happy”).",
+  "role": "The guy who signs every week with his own username.",
+  "talk": "Mostly just his own name, some YouTube links, and quick reactions to how badly his picks are going.",
+  "picks": [
+   "Best Bet most often: Seattle 12 weeks, Cincinnati 10 weeks, Kansas City 10 weeks.",
+   "Picks the Chargers 18 more times than the pool does, over 105 of their games; also Cleveland (+17), Carolina (+16).",
+   "Picks against Buffalo 29 more times than the pool does, over 133 games; also San Francisco (−23), Baltimore (−14)."
+  ]
+ },
+ "DG": {
+  "age": "Born in the late 1980s. Seinfeld (“These pretzels are making me thirsty,” the feats of strength), Jingle All the Way and Schitt's Creek.",
+  "job": "Finance or crypto: “BTC to hit 70k by the Sunday night games.”",
+  "salary": "About $100,000, plus a Bitcoin wallet.",
+  "home": "Dallas area. A Cowboys fan who still says “Cowboys still suck but a little less than two weeks ago.”",
+  "football": "Cowboys and Bills. He goes against the Steelers most.",
+  "culture": "Seinfeld, Schitt's Creek and the Sex Pistols (“God save the queen”).",
+  "role": "The hot-take generator: “Jingle All the Way is the best Christmas movie.”",
+  "talk": "Josh Allen (“In JA17 we trust,” “JA17 MVP”) and Dak Prescott hate (“Dak sucks,” “Dak > Purdy”), partying (“Let's party,” “Still partying”), hot takes on movies and TV (Jingle All the Way, Schitt's Creek, Gemini Man), Seinfeld (Festivus, the feats of strength), Christmas Vacation, and picks made from Thailand and Vietnam.",
+  "topics": [
+   [
+    "Josh Allen and the Bills",
+    "ja17|josh allen|bills"
+   ],
+   [
+    "Cowboys and Dak",
+    "dak|cowboys|romo"
+   ],
+   [
+    "Partying",
+    "party|partying"
+   ],
+   [
+    "Movie and TV takes",
+    "jingle all the way|gemini man|schitts|festivus|feats of strength|pretzels|clark|milk"
+   ],
+   [
+    "Travel",
+    "thailand|vietnam|aloha|rome"
+   ]
+  ],
+  "evidence": {
+   "age": "jingle all the way|seinfeld|festivus|tb12",
+   "job": "btc|bitcoin|70k",
+   "salary": "btc|gucci|thailand|vietnam",
+   "home": "cowboys|dak|bills|ja17",
+   "culture": "jingle all the way|schitts|festivus|feats of strength|pretzels|clark",
+   "role": "party|still having fun"
+  },
+  "picks": [
+   "Best Bet most often: Buffalo 15 weeks, Dallas 15 weeks, the Rams 10 weeks.",
+   "Picks Dallas 26 more times than the pool does, over 111 of their games; also Green Bay (+11), Buffalo (+10).",
+   "Picks against Pittsburgh 13 more times than the pool does, over 113 games; also Carolina (−11), the Giants (−10)."
+  ]
+ },
+ "Christian": {
+  "age": "Born in the late 1970s. A son with a BB gun, Under Armour ads (“WE MUST PROTECT THIS HOUSE”) and Brett Favre jokes.",
+  "job": "High school football coach or teacher in Texas: “Introducing your 3A div 2 Texas state champion Coldspring Trojans!!!”",
+  "salary": "About $65,000. A Texas teacher's salary, plus whiskey and sardines for breakfast.",
+  "home": "Coldspring, Texas. “East coast. West coast... I don't give a F, I'm from Texas.”",
+  "football": "Texans and Patriots. He goes against Miami most.",
+  "culture": "Texas high school football and Southern sayings.",
+  "role": "The Texas booster club.",
+  "talk": "Texas football at every level: the Coldspring Trojans, the Longhorns (“HOOK 'EM,” “UT BCS Champs '10,” “OU STILL SUCKS”), the Texans and Vince Young. Also country sayings (“Horseshoes and hand grenades,” “You gotta risk it to get the biscuit”), Shiner beer, Talladega Nights lines and family jokes.",
+  "topics": [
+   [
+    "Texas football",
+    "texas|trojans|hook 'em|ut |longhorn|ou still|texans|vy|pardee|dutch meyer|uh 4"
+   ],
+   [
+    "Country sayings",
+    "horseshoes|biscuit|piano player|field of daisys|google it|answers|risk it"
+   ],
+   [
+    "Food and drink",
+    "shiner|whiskey|sardines|turduckhen|cabbage|taco|corn bread"
+   ],
+   [
+    "Movie lines",
+    "tuxedo t-shirt|tuxeto|kramer|bluto|spacklet|spider"
+   ]
+  ],
+  "evidence": {
+   "age": "son|bb gun|favre|aarp",
+   "job": "state champion|coldspring|teachin|class",
+   "salary": "whiskey|sardines|shiner",
+   "home": "texas|coldspring|hook 'em|ut |houston|texans",
+   "culture": "tuxedo|tuxeto|kramer|bluto|spacklet|gipper",
+   "role": "texas|hook 'em|ut |state champ"
+  },
+  "picks": [
+   "Best Bet most often: New England 22 weeks, Houston 15 weeks, Green Bay 15 weeks.",
+   "Picks Houston 35 more times than the pool does, over 106 of their games; also New England (+15), Cleveland (+10).",
+   "Picks against Miami 15 more times than the pool does, over 103 games; also Philadelphia (−10), Seattle (−9)."
+  ]
+ },
+ "Jon Campbell": {
+  "age": "Born in the late 1980s. Will Smith lyrics, Back to the Future, Ace Ventura and Braves World Series talk.",
+  "job": "Insurance agent or a sales job with a boss (“Don't tell my boss”).",
+  "salary": "About $70,000. He just made his final car payment and now has “way more money to gamble.”",
+  "home": "Atlanta. The Braves, Freddie Freeman and an apology to the city of Atlanta for jinxing the team.",
+  "football": "Panthers first. He goes against the Titans and Steelers most.",
+  "culture": "Fantasy football, baseball and 1990s hip-hop.",
+  "role": "The fantasy football guy, with titles he'll tell you about.",
+  "talk": "Atlanta Braves baseball (Freddie Freeman, the World Series), fantasy football and fantasy baseball wins and losses, hockey, TV quotes (The Wire's “Omar's comin',” Star Trek's “Make it so,” The Simpsons, Futurama, Happy Gilmore, The Righteous Gemstones), 1990s hip-hop, wedding news and jokes about setting $10 on fire.",
+  "topics": [
+   [
+    "Braves",
+    "braves|bravos|freddie freeman|world series|atlanta"
+   ],
+   [
+    "Fantasy sports",
+    "fantasy|gaskin|darnold|christian watson"
+   ],
+   [
+    "TV and movie quotes",
+    "omar|make it so|forbidden donut|shut up and take my money|shampoo|baby billy|twooooo wars|killer|fahgedaboutit|principalities"
+   ],
+   [
+    "Hockey",
+    "hockey"
+   ],
+   [
+    "The $10 joke",
+    "\\$10|money|gamble|car payment"
+   ],
+   [
+    "Wedding",
+    "married|wedding"
+   ]
+  ],
+  "evidence": {
+   "age": "power of love|gats|poisonous mushroom|final car payment",
+   "job": "boss|productive",
+   "salary": "car payment|\\$10|gamble",
+   "home": "braves|atlanta|freddie",
+   "culture": "omar|make it so|donut|futurama|shampoo|baby billy|power of love",
+   "role": "fantasy"
+  },
+  "picks": [
+   "Best Bet most often: Carolina 20 weeks, Philadelphia 10 weeks, Kansas City 8 weeks.",
+   "Picks Carolina 19 more times than the pool does, over 94 of their games; also Dallas (+8), Chicago (+7).",
+   "Picks against Tennessee 10 more times than the pool does, over 94 games; also Pittsburgh (−9), Las Vegas (−9)."
+  ]
+ },
+ "Shaina": {
+  "age": "Born in the mid-1990s. Legally Blonde, the Fyre Festival documentary, Zoom and Webex jokes, and pandemic-era humor.",
+  "job": "Corporate trainer or events coordinator: “Webinar platform rankings: Zoom > WebEx > Google Meet > Microsoft Teams.”",
+  "salary": "About $75,000. A young professional's salary, with Rivers Casino stories.",
+  "home": "Pittsburgh. Rivers Casino, Mike Tomlin quotes and the Steelers.",
+  "football": "Steelers, all the way. She quotes Mike Tomlin weekly. She goes against the Colts most.",
+  "culture": "Reality TV, Food Network and NFL Twitter.",
+  "role": "The pool's columnist: her names read like a sports blog.",
+  "talk": "Steelers, through Mike Tomlin quotes (“We don't die, we multiply,” “The standard is the standard”), savage one-line roasts of other teams (Baltimore, the Browns, the Jaguars in London, Green Bay), hip-hop and pop lyrics (“Black and yellow,” Flo Rida, T-Pain), astrology jokes, Fyre Fest and work-from-home humor.",
+  "topics": [
+   [
+    "Mike Tomlin quotes",
+    "tomlin|standard is the standard"
+   ],
+   [
+    "Roasting other teams",
+    "baltimore|browns|jags|green bay|texans|raiders|rams|cardinals|minshew|cincinnati|ravens|shanahan|levis|burrow|watson"
+   ],
+   [
+    "Song lyrics",
+    "log cabin|drinks to drink|baggy sweat|shawties|tipsy|booty and the beast|cake in that skirt|black and yellow|sweat your outfit|bad, you gotta be bold"
+   ],
+   [
+    "Steelers",
+    "steel|pickett|tomlin"
+   ],
+   [
+    "Work and pop culture",
+    "zoom|webex|webinar|fyre|elle woods|food network|resume|alexa|mercury"
+   ]
+  ],
+  "evidence": {
+   "age": "zoom|webinar|fyre|elle woods|5 year anniversary",
+   "job": "webinar|zoom|webex|resume|working",
+   "salary": "rivers casino|vegan shoes",
+   "home": "pittsburgh|steel|tomlin|rivers casino|philly",
+   "culture": "elle woods|fyre|food network|log cabin|black and yellow|tipsy",
+   "role": "tomlin|baltimore resides|the raiders have|the texans offense"
+  },
+  "picks": [
+   "Best Bet most often: Pittsburgh 8 weeks, Seattle 7 weeks, the Chargers 7 weeks.",
+   "Picks Pittsburgh 30 more times than the pool does, over 88 of their games; also Houston (+13), Seattle (+6).",
+   "Picks against Indianapolis 18 more times than the pool does, over 85 games; also Atlanta (−9), Jacksonville (−7)."
+  ]
+ },
+ "Sara": {
+  "age": "Born in the late 1980s. Pops's daughter-in-law (“When your FIL texts you just to talk trash”).",
+  "job": "Teacher or nurse: Benadryl at 100 mg, a Halloween teacher costume, and a lot of YouTube links.",
+  "salary": "About $70,000.",
+  "home": "Buffalo area. Married into Pops's family and backs the Eagles and Bills.",
+  "football": "Eagles and Bills. She goes against the Steelers most.",
+  "culture": "YouTube clips and NFL highlight videos.",
+  "role": "Pops's roaster: 24 of her names are about Pops.",
+  "talk": "Roasting Pops, her father-in-law (“Reminded Pops he last won on 12/8/2014,” “Pops is calling tails on a double headed coin”) and DMac (“Sara > Dmac,” “Elite compared to DMAC”), YouTube clips, and medical terms (the Pelger-Huet anomaly, the annulus of Zinn, Schamroth's window).",
+  "topics": [
+   [
+    "Roasting Pops",
+    "pops|pop's|spop"
+   ],
+   [
+    "Teasing DMac",
+    "dmac|dave"
+   ],
+   [
+    "YouTube and links",
+    "youtu|http|twitter"
+   ],
+   [
+    "Medical terms",
+    "anomaly|disease|annulus|gliosis|nevus|effect|window|shift|gallbladder"
+   ],
+   [
+    "Married life",
+    "wife|missus|sickness|fil\\b"
+   ]
+  ],
+  "evidence": {
+   "age": "fil|wife|missus",
+   "job": "anomaly|disease|annulus|gliosis|nevus|schamroth|gallbladder|benadryl",
+   "salary": "putting green",
+   "home": "eagles|iggles|bills|buffalo",
+   "culture": "youtu|twitter|si\\.com",
+   "role": "pops"
+  },
+  "picks": [
+   "Best Bet most often: Philadelphia 22 weeks, Kansas City 12 weeks, Buffalo 10 weeks.",
+   "Picks Philadelphia 36 more times than the pool does, over 84 of their games; also Buffalo (+30), Baltimore (+14).",
+   "Picks against Pittsburgh 22 more times than the pool does, over 85 games; also the Jets (−15), Jacksonville (−14)."
+  ]
+ },
+ "Jen": {
+  "age": "Born in the mid-1980s. RJ's wife. Elf (“I'm a cotton-headed ninny muggins”), Anchorman and The Office.",
+  "job": "Chemistry teacher or pharmacist: “Potassium Nitrate. Don't hate, it's great. It can act like an oxidizer.”",
+  "salary": "About $80,000. Picks on Friday and loves her two-day work week.",
+  "home": "Lives with RJ, with roots in Denver. She went to see Peyton Manning play.",
+  "football": "Broncos and Peyton Manning, even with a Patriots-fan husband. She goes against Dallas most.",
+  "culture": "Will Ferrell, The Office and Ferris Bueller.",
+  "role": "The comedy chemist.",
+  "talk": "Will Ferrell lines (Elf's “cotton-headed ninny muggins,” Anchorman's Brick), The Office, Superbad, Ferris Bueller, Dirty Dancing (“I carried a watermelon?”), chemistry jokes, and Peyton Manning devotion (“Mrs. Jennifer Manning”).",
+  "topics": [
+   [
+    "Peyton Manning",
+    "peyton|manning"
+   ],
+   [
+    "Will Ferrell",
+    "ninny|brick|party in your pants|activities|elf|filthy animal"
+   ],
+   [
+    "The Office and other TV",
+    "dundie|kevin|michael|glansberg|watermelon|cameron frye|chance"
+   ],
+   [
+    "Chemistry",
+    "potassium|oxidizer|evolution"
+   ],
+   [
+    "Teasing the guys",
+    "dan|sean|frank"
+   ]
+  ],
+  "evidence": {
+   "age": "vcr|woobies|peyton|watermelon",
+   "job": "potassium|oxidizer|two-day work week|evolution",
+   "salary": "two-day work week",
+   "home": "delaware|peyton|broncos",
+   "culture": "ninny|brick|dundie|glansberg|watermelon|cameron frye",
+   "role": "peyton|manning"
+  },
+  "picks": [
+   "Best Bet most often: Denver 11 weeks, Green Bay 7 weeks, Houston 5 weeks.",
+   "Picks Denver 12 more times than the pool does, over 78 of their games; also Pittsburgh (+11), Indianapolis (+9).",
+   "Picks against Dallas 14 more times than the pool does, over 78 games; also San Diego (−9), Buffalo (−7)."
+  ]
+ },
+ "M Smith": {
+  "age": "Born in the late 1980s. Varsity Blues, Rudy, Napoleon Dynamite and Rounders.",
+  "job": "Poker player or financial trader: “I will splash the pot whenever the fk I please” and FanDuel.",
+  "salary": "About $85,000, give or take a big pot.",
+  "home": "Chicago: opening day at Wrigley and Cubs dread.",
+  "football": "Cowboys and Vikings. He goes against Carolina most.",
+  "culture": "Varsity Blues, Rounders and Napoleon Dynamite.",
+  "role": "The card shark.",
+  "talk": "Sports movies and comedies (Varsity Blues, Rudy, The Waterboy, Rounders, Napoleon Dynamite, Seinfeld's Festivus), Tony Romo and Johnny Football, Cubs opening day, poker (“I will splash the pot”), coin-flip picks and “Welp, here goes nothin.”",
+  "topics": [
+   [
+    "Sports movies",
+    "west canaan|varsity|rudy|bobby|80 percent mental|waterboy|hot ice|cinderella story"
+   ],
+   [
+    "Cowboys and Romo",
+    "romo|cowboys|johnny football"
+   ],
+   [
+    "Poker and betting",
+    "splash the pot|fanduel|make it rain|coin|flippin"
+   ],
+   [
+    "Seinfeld and TV",
+    "festivus|walrus|miss lippy|hootenanny|nudie magazine"
+   ]
+  ],
+  "evidence": {
+   "age": "varsity blues|johnny football|rg3|colt mccoy",
+   "job": "splash the pot|fanduel|poker",
+   "salary": "make it rain|75 million|splash",
+   "home": "wrigley|cubs",
+   "culture": "varsity|rudy|waterboy|festivus|rounders",
+   "role": "splash the pot|coin|here goes nothin"
+  },
+  "picks": [
+   "Best Bet most often: Dallas 12 weeks, Seattle 10 weeks, Green Bay 9 weeks.",
+   "Picks Dallas 16 more times than the pool does, over 81 of their games; also Minnesota (+15), New Orleans (+12).",
+   "Picks against Carolina 12 more times than the pool does, over 80 games; also Buffalo (−9), Washington (−7)."
+  ]
+ },
+ "Samanthony": {
+  "age": "Born in the early 1990s. A couple (Samantha and Anthony) who expected a baby girl in 2020 and now have a toddler.",
+  "job": "Two therapists: “When two psychotherapists chose your picks based on their favorite mascot.”",
+  "salary": "About $150,000 combined.",
+  "home": "A Packers fan and a Steelers fan who vacation in the Dominican Republic.",
+  "football": "Packers and Steelers. They go against the Bengals most.",
+  "culture": "Daniel Tiger's Neighborhood, Pokémon and Mister Rogers.",
+  "role": "The young parents.",
+  "talk": "Family life (baby Hannah's first Christmas, toddler molars, potty training, Daniel Tiger), golf (“3 putt sam,” “Compete against par”), the Packers-and-Steelers house divided, beach vacations, and silly kids' songs.",
+  "topics": [
+   [
+    "Kids and family",
+    "baby|hannah|toddler|potty|daniel tiger|mom|daddy|neighborhood"
+   ],
+   [
+    "Packers and Steelers",
+    "packers|steelers|cheesehead|12th man"
+   ],
+   [
+    "Golf",
+    "putt|par|golf|turkey scramble"
+   ],
+   [
+    "Vacations",
+    "beach|vacation|d\\.r\\.|hotel"
+   ]
+  ],
+  "evidence": {
+   "age": "baby|toddler|potty|hannah's first",
+   "job": "psychotherapists",
+   "salary": "d\\.r\\.|beach|vacation|hotel heaven",
+   "home": "packers|steelers|cheesehead",
+   "culture": "daniel tiger|neighborhood|pokemon|gotta catch|congo",
+   "role": "baby|toddler|potty"
+  },
+  "picks": [
+   "Best Bet most often: Green Bay 16 weeks, Kansas City 10 weeks, Pittsburgh 6 weeks.",
+   "Picks Green Bay 18 more times than the pool does, over 71 of their games; also Kansas City (+13), Pittsburgh (+12).",
+   "Picks against Cincinnati 8 more times than the pool does, over 73 games; also Indianapolis (−7), Seattle (−6)."
+  ]
+ },
+ "Mark Lynch": {
+  "age": "Born around 1955. He remembers being in third grade when JFK was killed.",
+  "job": "Still working (“Job going great I think”), probably a union tradesman or a public-works supervisor.",
+  "salary": "About $70,000. “No Powerball win, got to stick with the day job.”",
+  "home": "The Jersey Shore. “The Jersey Shore Will Rise Again” after Sandy.",
+  "football": "Giants first, with the Dolphins and Bears as backups. He goes against the Patriots most.",
+  "culture": "The Yankees and the Giants.",
+  "role": "The easygoing veteran: “Go Somebody Not Sure Who.”",
+  "talk": "Easygoing notes about a tough season (“Can't figure this year out yet,” “Just Can't Get It Right”), the Giants and the Yankees, New Jersey and the Jersey Shore after Sandy, holiday wishes and remembering JFK.",
+  "topics": [
+   [
+    "Tough season",
+    "can't|tough|bad start|suck|rough|figure|need a"
+   ],
+   [
+    "Giants and Yankees",
+    "giants|yankees|jets|bears|dolphin"
+   ],
+   [
+    "New Jersey",
+    "jersey"
+   ],
+   [
+    "Holidays",
+    "christmas|xmas|thanksgiv|new  ?year"
+   ]
+  ],
+  "evidence": {
+   "age": "jfk|old and forgetful",
+   "job": "day job|job going",
+   "salary": "powerball|big money",
+   "home": "jersey",
+   "culture": "yankees|giants",
+   "role": "go sombody|whoever|not sure"
+  },
+  "picks": [
+   "Best Bet most often: the Giants 13 weeks, San Diego 4 weeks, Indianapolis 4 weeks.",
+   "Picks the Giants 27 more times than the pool does, over 64 of their games; also Miami (+18), Chicago (+14).",
+   "Picks against New England 20 more times than the pool does, over 67 games; also Green Bay (−9), Dallas (−9)."
+  ]
+ },
+ "Pond": {
+  "age": "Born in the late 1970s. Top Gun, The Matrix, Total Recall, Highlander, Goodfellas and Rounders.",
+  "job": "Poker player or financial trader: “If you can't spot the sucker in your first half hour at the table then you are the sucker.”",
+  "salary": "About $110,000. “We're not just doing this for money. We're doing it for a shitload of money!”",
+  "home": "Probably the Northeast. No strong team: he leans toward the Titans and Cowboys and goes against Buffalo most.",
+  "football": "A spread-the-love picker with no clear favorite.",
+  "culture": "1980s action movies and Mean Girls (“Stop trying to make fetch happen”).",
+  "role": "The movie buff who joined in 2023 and quotes a classic every week.",
+  "talk": "Classic movie quotes, one a week: Top Gun (“Talk to me Goose,” “The data on the MiG is inaccurate”), The Matrix, Goodfellas, American Psycho, The Outsiders (“Stay gold, Ponyboy”), Dr. Strangelove, Total Recall, Highlander, Good Will Hunting, Rounders, Old School, Mean Girls and Talladega Nights.",
+  "topics": [
+   [
+    "Top Gun",
+    "goose|mig|hard deck|pilot|dangerous|you think, you're dead|wingman"
+   ],
+   [
+    "Other movie quotes",
+    "blue pill|gangster|cohaagen|highlander|fetch|ponyboy|videotapes|führer|harvard|sucker|loaded guns|ninja|first, you're last|shitload of money|matt damon|carp"
+   ]
+  ],
+  "evidence": {
+   "age": "top gun|highlander|total recall|outsiders|goodfellas",
+   "job": "sucker|table|shitload of money",
+   "salary": "shitload of money|money",
+   "home": "harvard|boston",
+   "culture": "goose|blue pill|gangster|ponyboy|videotapes|fetch",
+   "role": "goose|blue pill|ponyboy|gangster|fetch"
+  },
+  "picks": [
+   "Best Bet most often: Buffalo 7 weeks, Dallas 5 weeks, Baltimore 5 weeks.",
+   "Picks Tennessee 7 more times than the pool does, over 62 of their games; also Dallas (+5), the Jets (+5).",
+   "Picks against Buffalo 7 more times than the pool does, over 69 games; also Tampa Bay (−6), Detroit (−6)."
+  ]
+ },
+ "KP": {
+  "age": "Born in the mid-1990s. Kenny Chesney lyrics, Talladega Nights, LinkedIn posts and Virginia Tech pride (“go hokies!”).",
+  "job": "Marketing or social media: VoteGrayGaulding.com, LinkedIn shout-outs and Microsoft email jokes.",
+  "salary": "About $65,000.",
+  "home": "Virginia: a Hokies fan who backs Washington.",
+  "football": "Commanders first. She goes against the Steelers most.",
+  "culture": "Country music, Talladega Nights and NASCAR.",
+  "role": "The hype person, cheering for everyone else's wins.",
+  "talk": "Song lyrics (country, pop and rock), shout-outs to other players (Travis's new job, Khloufe's records, RJ's Maye), Bible verses (Philippians 4:13, Proverbs), holiday and birthday wishes, Talladega Nights and Indiana football (Cignetti, Mendoza).",
+  "topics": [
+   [
+    "Song lyrics",
+    "get there fast|take me higher|everybody know somebody|rains gonna wash|watching me|hold them|long way to the top|breathe in|raise your glass|safe and sound"
+   ],
+   [
+    "Shout-outs to others",
+    "travis|kloufe|khloufe|rj|jim|tom|brooke|papa"
+   ],
+   [
+    "Bible verses",
+    "philippians|proverbs|bethlehem|hallelujah|amen"
+   ],
+   [
+    "Holidays",
+    "christmas|santa|halloween|thanksgiving|new year|birthday|clocks"
+   ],
+   [
+    "Indiana and college football",
+    "cignetti|mendoza|hokies"
+   ]
+  ],
+  "evidence": {
+   "age": "talladega|20th yr|gta 6",
+   "job": "votegraygaulding|linked in|microsoft",
+   "salary": "fat caaaash",
+   "home": "hokies|cignetti|mendoza",
+   "culture": "talladega|spider monke|get there fast|take me higher|long way to the top",
+   "role": "good job|congrat|happy birthday|shout|kloufe is"
+  },
+  "picks": [
+   "Best Bet most often: Buffalo 10 weeks, Washington 5 weeks, San Francisco 5 weeks.",
+   "Picks Washington 18 more times than the pool does, over 67 of their games; also Baltimore (+6).",
+   "Picks against Pittsburgh 6 more times than the pool does, over 68 games; also Cleveland (−5)."
+  ]
+ },
+ "Jeff": {
+  "age": "Born in the late 1970s. Married to Chrissy, with a family he calls the Earnshaw clan.",
+  "job": "Family man with a regular 9-to-5, maybe an accountant: short names, mostly his family's name.",
+  "salary": "About $75,000.",
+  "home": "Philadelphia area. The Eagles are his team.",
+  "football": "Eagles first. He goes against Buffalo and Tampa Bay most.",
+  "culture": "Herman Cain jokes, 2012-era politics.",
+  "role": "The guy who blames Jim: “jim is a bad influence,” in a dozen spellings.",
+  "talk": "His family (“the Earnshaw clan,” “Jeff and Chrissy”) and blaming Jim: “jim is a bad influence.”",
+  "picks": [
+   "Best Bet most often: Philadelphia 11 weeks, Baltimore 6 weeks, New England 5 weeks.",
+   "Picks Philadelphia 15 more times than the pool does, over 57 of their games; also Pittsburgh (+8), New Orleans (+8).",
+   "Picks against Buffalo 10 more times than the pool does, over 55 games; also Tampa Bay (−9), Detroit (−8)."
+  ]
+ },
+ "Ziz": {
+  "age": "Born in the early 1980s. Back to the Future (“Roads? Where we're going...”), Fast Times at Ridgemont High and Led Zeppelin IV.",
+  "job": "History or music teacher: Abe Lincoln trivia, Buzz Aldrin's mother's maiden name and a blues riff in B.",
+  "salary": "About $70,000.",
+  "home": "Michigan or Indiana. He backs the Lions and Colts and goes against the Texans most.",
+  "football": "Lions and Colts.",
+  "culture": "Back to the Future, Led Zeppelin and Press Your Luck (“No whammys”).",
+  "role": "The trivia guy, with a fun fact every week.",
+  "talk": "Trivia and fun facts (Lincoln, Buzz Aldrin), Back to the Future, Led Zeppelin, and dad jokes.",
+  "picks": [
+   "Best Bet most often: New England 10 weeks, Green Bay 8 weeks, Seattle 5 weeks.",
+   "Picks Detroit 8 more times than the pool does, over 46 of their games; also Indianapolis (+7), Buffalo (+5).",
+   "Picks against Houston 7 more times than the pool does, over 49 games; also Cleveland (−6), Oakland (−5)."
+  ]
+ },
+ "P.S.": {
+  "age": "Born in the late 1960s. Has a college-grad kid (“SWEET P is a college GRAD!!!!”).",
+  "job": "Party planner or bar manager: “TIME FOR SHOTS,” margaritas and “GOOD, GREAT, GRAND, WONDERFUL... EVERYONE ON THE BUS!!”",
+  "salary": "About $70,000. $27 an hour, by their own week name.",
+  "home": "Probably Rhode Island, near Barb. Went to a game in Wisconsin, 50-yard line, row 21.",
+  "football": "No single team: the 49ers, Cowboys and Jets. Goes against Buffalo most.",
+  "culture": "Home Alone (“keep the change, ya filthy animal”) and Step Brothers.",
+  "role": "The party starter: ALL CAPS and lots of exclamation points.",
+  "talk": "Party talk, mostly in caps: shots, margaritas and party weekends, moving day, a kid's college graduation, a trip to Lambeau, Home Alone and Step Brothers quotes, and the occasional Aaron Rodgers rant.",
+  "topics": [
+   [
+    "Parties and drinks",
+    "shots|party|margarita|juice boxes|bus"
+   ],
+   [
+    "Family news",
+    "grad|sweet p|tootsie|moving"
+   ],
+   [
+    "Guessing",
+    "guess|pick'm|flipping"
+   ],
+   [
+    "Movie quotes",
+    "filthy animal|earmuff|richard parker|billy peed"
+   ]
+  ],
+  "evidence": {
+   "age": "college grad|sweet p|tootsie",
+   "job": "\\$27/hr|party|bus",
+   "salary": "\\$27/hr",
+   "home": "wisconsin|barb",
+   "culture": "filthy animal|earmuff|billy",
+   "role": "!!!|shots|party"
+  },
+  "picks": [
+   "Best Bet most often: Dallas 7 weeks, Green Bay 7 weeks, New England 6 weeks.",
+   "Picks San Francisco 12 more times than the pool does, over 55 of their games; also Dallas (+9), the Jets (+8).",
+   "Picks against Buffalo 8 more times than the pool does, over 55 games; also Washington (−7), Carolina (−7)."
+  ]
+ },
+ "Sam": {
+  "age": "Born in the late 1980s. A mom with a young daughter, Hannah, who putts with a 9-iron.",
+  "job": "Office manager or teacher who golfs every chance she gets: Nags Head golf trips and The Office (“Future Dwight”).",
+  "salary": "About $70,000.",
+  "home": "Rhode Island family (Buster's daughter), with trips to the Outer Banks.",
+  "football": "Packers fan; Green Bay is her best bet 12 times.",
+  "culture": "The Office and golf.",
+  "role": "The occasional player, back whenever Hannah says “Mommy we need to do football picks!”",
+  "talk": "Her daughter Hannah, golf trips to Nags Head, and The Office.",
+  "picks": [
+   "Best Bet most often: Green Bay 12 weeks, Miami 4 weeks, Minnesota 3 weeks.",
+   "Picks Green Bay 10 more times than the pool does, over 43 of their games; also Baltimore (+9), Kansas City (+8).",
+   "Picks against Tennessee 7 more times than the pool does, over 40 games; also Chicago (−7), New England (−6)."
+  ]
+ },
+ "Doc": {
+  "age": "Born in the early 1980s. Ghostbusters (Peter Venkman), Teenage Mutant Ninja Turtles and Dust in the Wind.",
+  "job": "History grad student or professor: the Battle of Tours, the Bolshevik Revolution and a name written in Russian.",
+  "salary": "About $60,000.",
+  "home": "Probably the Southwest: the Desert Tortoise and Las Vegas.",
+  "football": "No favorite. He goes against Indianapolis most.",
+  "culture": "History, 1980s movies and Disaronno on the rocks.",
+  "role": "The history buff (two seasons, 2009 to 2011).",
+  "talk": "History (the Battle of Tours, the Bolshevik Revolution), Ghostbusters and 1980s movies.",
+  "picks": [
+   "Best Bet most often: Oakland 4 weeks, Tennessee 4 weeks, Cincinnati 3 weeks.",
+   "Picks Washington 5 more times than the pool does, over 32 of their games.",
+   "Picks against Indianapolis 6 more times than the pool does, over 36 games; also New Orleans (−5), Philadelphia (−5)."
+  ]
+ },
+ "Blueberry": {
+  "age": "Born in the 1960s. “It's a Wonderful Life,” “Somewhere in Time” and a cat who picks the games.",
+  "job": "Retired, or an artist; Clover the green crystal hedgehog and blinking lights.",
+  "salary": "About $55,000.",
+  "home": "Somewhere snowy: “Snowing love it.”",
+  "football": "Ravens and Panthers. Goes against Kansas City and Seattle most.",
+  "culture": "Classic movies and cats.",
+  "role": "The cat lady: “My cat chose the answers.”",
+  "talk": "Her cat, snow, classic movies and happy one-liners like “Living the dream.”",
+  "picks": [
+   "Best Bet most often: Tennessee 4 weeks, Carolina 4 weeks, Pittsburgh 4 weeks.",
+   "Picks Baltimore 14 more times than the pool does, over 32 of their games; also Carolina (+9), Minnesota (+7).",
+   "Picks against Kansas City 10 more times than the pool does, over 35 games; also Seattle (−10), Houston (−7)."
+  ]
+ },
+ "Nicklig": {
+  "age": "Born in the mid-1980s. Anchorman, The Martian (“science the SHIT out of this”), Hot Tub Time Machine and Wedding Crashers.",
+  "job": "Engineer or lab scientist: The Martian quote and “Week 6 proved I suck at science.”",
+  "salary": "About $90,000.",
+  "home": "New England. A Patriots fan who hates Peyton Manning.",
+  "football": "Patriots first; he calls Tom Brady the GOAT. Goes against the Chargers most.",
+  "culture": "Will Ferrell movies and The Martian.",
+  "role": "The Brady defender.",
+  "talk": "Will Ferrell movies, The Martian, Patriots and Tom Brady defense, and Peyton Manning hate.",
+  "picks": [
+   "Best Bet most often: Pittsburgh 6 weeks, the Jets 3 weeks, New England 3 weeks.",
+   "Picks New England 6 more times than the pool does, over 30 of their games.",
+   "Picks against San Diego 9 more times than the pool does, over 28 games; also Cleveland (−5)."
+  ]
+ },
+ "Faranoosh": {
+  "age": "Born in the late 1980s. Elf, Anchorman, Christmas Vacation and lots of internet videos.",
+  "job": "Server or bartender; Atlantic City weekends and beignets.",
+  "salary": "About $55,000.",
+  "home": "Washington, DC area. A Redskins fan of Persian heritage, by her own joke.",
+  "football": "Washington first (RG3 era). Goes against the Cowboys most.",
+  "culture": "Will Ferrell movies and late-night comedy.",
+  "role": "The 2012-13 wild card.",
+  "talk": "Washington and RG3, Atlantic City weekends, internet videos and Elf and Anchorman quotes.",
+  "picks": [
+   "Best Bet most often: Washington 9 weeks, Denver 6 weeks, New Orleans 3 weeks.",
+   "Picks Washington 10 more times than the pool does, over 25 of their games.",
+   "Picks against Dallas 7 more times than the pool does, over 25 games; also Cincinnati (−5), the Giants (−5)."
+  ]
+ },
+ "Supreme": {
+  "age": "Born in the early 1980s. Grateful Dead (“Scarlet Begonias”), Bill O'Reilly's “we'll do it live” and Eddie Would Go.",
+  "job": "Lawyer or law student: “Fourth Amendment” and “I knew it was a crime, and I did it anyways.”",
+  "salary": "About $90,000.",
+  "home": "Miami area: South Beach and Jacory Harris (the University of Miami quarterback).",
+  "football": "Vikings and Bears. Goes against Detroit most.",
+  "culture": "The Grateful Dead and surf culture.",
+  "role": "The 2009-10 original who went to Sean's wedding.",
+  "talk": "The Grateful Dead, Bill O'Reilly's “we'll do it live,” University of Miami football and legal jokes.",
+  "picks": [
+   "Best Bet most often: Green Bay 6 weeks, the Giants 5 weeks, Minnesota 3 weeks.",
+   "Picks Minnesota 5 more times than the pool does, over 23 of their games; also Chicago (+5)."
+  ]
+ },
+ "Elizabeth": {
+  "age": "Born in the late 1980s. Zoolander, Happy Gilmore, the honey badger video and Flight of the Conchords.",
+  "job": "College student at Virginia Tech in 2010 (“I'm wasted at VA Tech!!”), likely a teacher now.",
+  "salary": "About $60,000 today.",
+  "home": "Virginia Tech, with a study abroad in Spain.",
+  "football": "Saints and Broncos. Goes against the Raiders most.",
+  "culture": "Viral videos and Adam Sandler movies.",
+  "role": "The college kid in the 2010 pool.",
+  "talk": "Movie quotes (Zoolander, Happy Gilmore), viral videos (the honey badger) and college life at Virginia Tech.",
+  "picks": [
+   "Best Bet most often: Washington 4 weeks, New England 3 weeks, the Giants 3 weeks.",
+   "Picks New Orleans 6 more times than the pool does, over 20 of their games."
+  ]
+ },
+ "Andrew": {
+  "age": "Born in the late 1980s. Has a 2-year-old son making his picks in 2013, and quotes The Hunger Games.",
+  "job": "Software developer or gamer: a proud LARPer.",
+  "salary": "About $75,000.",
+  "home": "Somewhere between Denver and New Orleans (“N'awlins bound”).",
+  "football": "Broncos fan; Denver is his best bet 12 times. Goes against the Patriots most.",
+  "culture": "The Hunger Games and live-action role-playing.",
+  "role": "The guy who teases Christian.",
+  "talk": "Teasing Christian, Broncos and Peyton Manning, and The Hunger Games.",
+  "picks": [
+   "Best Bet most often: Denver 12 weeks, Cincinnati 2 weeks, Pittsburgh 2 weeks.",
+   "Picks Denver 5 more times than the pool does, over 20 of their games.",
+   "Picks against New England 8 more times than the pool does, over 19 games; also Arizona (−6)."
+  ]
+ },
+ "Hannah Banana": {
+  "age": "A preschooler's entries, typed by a parent: “WE HAVE TO DO FOOTBALL PICKS!” and Dug from Up.",
+  "job": "Preschooler (and future pool champion).",
+  "salary": "About $0, plus allowance.",
+  "home": "Rhode Island family, with a trip to Aruba.",
+  "football": "Picks the Falcons, Texans and Cowboys most, probably by mascot.",
+  "culture": "Up, Bluey-era cartoons and the Hot Dog Dance.",
+  "role": "The pool's youngest player.",
+  "talk": "Whatever a preschooler says that week: “WE HAVE TO DO FOOTBALL PICKS!” and quotes from Up.",
+  "picks": [
+   "Best Bet most often: Dallas 4 weeks, Houston 3 weeks, the Rams 3 weeks.",
+   "Picks Atlanta 5 more times than the pool does, over 17 of their games.",
+   "Picks against Cincinnati 6 more times than the pool does, over 20 games; also Philadelphia (−6)."
+  ]
+ },
+ "Tyler McBride": {
+  "age": "Born in the late 1990s. CJ Stroud and Joe Burrow.",
+  "job": "Recent graduate, maybe working in sales.",
+  "salary": "About $55,000.",
+  "home": "Houston: “let's go Texans!”",
+  "football": "Texans, with CJ Stroud for MVP.",
+  "culture": "NFL Twitter.",
+  "role": "The Texans hype man.",
+  "talk": "The Texans and CJ Stroud.",
+  "picks": [
+   "Best Bet most often: Houston 6 weeks, Tampa Bay 5 weeks, Cincinnati 2 weeks."
+  ]
+ },
+ "Rob Lee": {
+  "age": "Born in the 1970s. Tony Dorsett and Andre Agassi references.",
+  "job": "Probably construction or a trade: “fixin to win.”",
+  "salary": "About $65,000.",
+  "home": "Texas. “Dallas Is America's Team.”",
+  "football": "Cowboys, Cowboys, Cowboys. Goes against the Vikings most.",
+  "culture": "Cowboys history.",
+  "role": "The 2009 trash talker.",
+  "talk": "The Cowboys, the Cowboys and trash talk.",
+  "picks": [
+   "Best Bet most often: Indianapolis 5 weeks, New England 3 weeks, Dallas 3 weeks.",
+   "Picks Detroit 5 more times than the pool does, over 16 of their games; also Dallas (+5), San Diego (+5).",
+   "Picks against Minnesota 8 more times than the pool does, over 18 games; also Miami (−5), Houston (−5)."
+  ]
+ },
+ "Todd": {
+  "age": "Born in the early 1980s. Married, with a brother who's a Colts fan (“Sibling rivalry”).",
+  "job": "Sales rep or HVAC tech. Canadian-American (“Canmerican”).",
+  "salary": "About $75,000.",
+  "home": "Denver or Canada. A Broncos fan with Canadian roots.",
+  "football": "Broncos first. Goes against the Giants and Ravens most.",
+  "culture": "Bathroom humor and Christmas Vacation.",
+  "role": "The one-season wonder (2017), with a .536 picking record.",
+  "talk": "Bathroom humor and Broncos versus Colts sibling rivalry.",
+  "picks": [
+   "Best Bet most often: Jacksonville 3 weeks, New England 3 weeks, Denver 3 weeks.",
+   "Picks Denver 5 more times than the pool does, over 16 of their games; also Kansas City (+5)."
+  ]
+ },
+ "Aaron": {
+  "age": "Born in the late 1980s. Talladega Nights (“down in my plums”), Dennis the Menace and Tim Tebow.",
+  "job": "College student in 2012, a Florida Gators fan, now maybe in sales.",
+  "salary": "About $60,000 today.",
+  "home": "Florida: “a GATOR.. CHOMP CHOMP CHOMP.”",
+  "football": "No clear favorite; goes against the Eagles and Steelers.",
+  "culture": "Will Ferrell and Big Red gum ads.",
+  "role": "The rowdy one-season guest.",
+  "talk": "Florida Gators, Talladega Nights and teasing Jim.",
+  "picks": [
+   "Best Bet most often: Denver 2 weeks, Seattle 2 weeks, New Orleans 2 weeks."
+  ]
+ },
+ "Sherry": {
+  "age": "Born in the 1960s. Gone with the Wind (“Frankly my dear”) and A Christmas Story's FRAGILE lamp.",
+  "job": "Horse-racing fan, maybe in hospitality: “neck & neck at the 1/4 pole.”",
+  "salary": "About $60,000.",
+  "home": "Probably the mid-Atlantic.",
+  "football": "Bengals and Texans; goes against Dallas and Detroit.",
+  "culture": "Classic movies and A Christmas Story.",
+  "role": "The bucket-list player (2015).",
+  "talk": "Old sayings and classic movies (Gone with the Wind, A Christmas Story).",
+  "picks": [
+   "Best Bet most often: New England 5 weeks, Washington 2 weeks, Denver 2 weeks."
+  ]
+ },
+ "Mel": {
+  "age": "Born in the 1990s. “This isn't the REAL football” and “Messi is the GOAT.”",
+  "job": "Works in tech: “404 Error.”",
+  "salary": "About $70,000.",
+  "home": "Probably outside the U.S. or a soccer-first household.",
+  "football": "New this season; leans toward the 49ers and Packers.",
+  "culture": "Soccer, especially Messi.",
+  "role": "The soccer fan who's “Still Having Fun.”",
+  "talk": "Soccer (Messi), being new to the pool and having fun.",
+  "picks": [
+   "Best Bet most often: San Francisco 4 weeks, Green Bay 3 weeks, Jacksonville 2 weeks."
+  ]
+ },
+ "Jason K": {
+  "age": "Born in the early 1980s. Anchorman, Arrested Development, Super Troopers and My Cousin Vinny.",
+  "job": "Mechanic or engineer: “I Don't Know Too Many Monkeys Who Could Take Apart A Fuel Injector.”",
+  "salary": "About $80,000.",
+  "home": "Texas A&M fan (“BTHO miami”) who survived Hurricane Fiona.",
+  "football": "No favorite; a hockey fan first (“Avs Repeat!!!”).",
+  "culture": "Mitch Hedberg jokes and early-2000s comedies.",
+  "role": "The hockey guy.",
+  "talk": "Hockey, early-2000s comedy quotes and snack food.",
+  "picks": [
+   "Best Bet most often: Buffalo 2 weeks, Tennessee 2 weeks, Tampa Bay 1 week."
+  ]
+ },
+ "Mommy & Riley": {
+  "age": "A mom and her little daughter playing together in 2010.",
+  "job": "Parent of a toddler: Play-Doh, sticky tape and “I no wanna.”",
+  "salary": "Not enough clues.",
+  "home": "A Dolphins household: “DolFan from day 1.”",
+  "football": "Packers and Dolphins best bets, and a .586 record, the best in the pool that season.",
+  "culture": "Play-Doh.",
+  "role": "The surprise contender.",
+  "talk": "A toddler's week: Play-Doh, sticky tape and running late.",
+  "picks": [
+   "Best Bet most often: Green Bay 5 weeks, Miami 3 weeks, Tampa Bay 1 week."
+  ]
+ },
+ "Mark G": {
+  "age": "Born in the late 1980s. Astros World Series, Chad Powers and Steve Miller (“Space cowboy”).",
+  "job": "Engineer or analyst in Houston, with weekend trips to Nashville.",
+  "salary": "About $90,000.",
+  "home": "Houston: Astros fan and Texas A&M football watcher.",
+  "football": "Titans and Chiefs; really an Astros fan.",
+  "culture": "Baseball first.",
+  "role": "The Astros fan in a football pool.",
+  "talk": "The Houston Astros, Texas A&M and fantasy football misery.",
+  "picks": [
+   "Best Bet most often: Tennessee 4 weeks, Kansas City 2 weeks, Indianapolis 1 week."
+  ]
+ },
+ "Riley": {
+  "age": "A kid in the early 2010s: “Can I do that pick thingy Daddy?” and her first dance class.",
+  "job": "Elementary school student (and guitarist: a new Fender Mini Strat).",
+  "salary": "Allowance.",
+  "home": "Divine1's family; Dolphins fans.",
+  "football": "Dolphins, like Dad.",
+  "culture": "Dance class and guitar.",
+  "role": "Divine1's co-pilot.",
+  "talk": "Kid stuff: dance class, a new guitar and going to Oma's house.",
+  "picks": [
+   "Best Bet most often: Miami 1 week, the Giants 1 week, Green Bay 1 week."
+  ]
+ }
 }

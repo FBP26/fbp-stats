@@ -367,6 +367,19 @@
   .name-guess h4 { margin: 0 0 4px; color: var(--accent); font: 11px Arial, sans-serif; letter-spacing: 1px; text-transform: uppercase; }
   .name-guess .name-dossier-grid { margin-top: 10px; }
   .name-talk { margin: 6px 0 18px; font-size: 17px; line-height: 1.5; }
+  .name-topics { display: flex; flex-wrap: wrap; gap: 8px; margin: -6px 0 20px; align-items: flex-start; }
+  .name-topics .name-proof { flex: 1 1 220px; margin: 0; }
+  .name-topics .name-proof[open] { flex-basis: 100%; order: -1; }
+  .name-topics .name-receipts { columns: 2 320px; max-height: none; }
+  .name-proof { margin-top: 8px; border: 1px solid var(--border); border-radius: 6px; background: color-mix(in srgb, var(--panel) 80%, transparent); }
+  .name-proof summary { cursor: pointer; padding: 6px 10px; font: 12px Arial, sans-serif; color: var(--muted, #888); list-style: none; display: flex; justify-content: space-between; gap: 8px; }
+  .name-proof summary::-webkit-details-marker { display: none; }
+  .name-proof summary::before { content: "▸"; margin-right: 4px; }
+  .name-proof[open] summary::before { content: "▾"; }
+  .name-proof summary b { color: var(--accent); margin-left: auto; }
+  .name-receipts { margin: 0; padding: 4px 10px 8px 24px; max-height: 260px; overflow: auto; font-size: 13px; line-height: 1.45; }
+  .name-receipts li small { margin-left: 6px; color: var(--muted, #888); font-size: 11px; white-space: nowrap; }
+  .name-guess > .name-proof { margin-top: 14px; }
   .name-fun { display: grid; gap: 14px; margin-top: 14px; }
   .name-fun .week-name-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
   .name-fun .week-name-columns:empty { display: none; }
@@ -7924,13 +7937,29 @@ function websiteWeekNameFun(rows, name) {
 // Playful guesses about each player (age, job, salary...), written from their week names and pick habits. data/name_profiles.json
 let websiteNameProfilesPromise = null;
 const websiteNameProfiles = () => websiteNameProfilesPromise ||= fetch("data/name_profiles.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : {}).catch(() => ({}));
-function websiteFillNameGuess(host, name) {
+function websiteFillNameGuess(host, name, rows = []) {
   const box = host.querySelector("[data-name-guess]"); if (!box) return;
+  const esc = websiteEscapeHtml;
+  const rx = src => { try { return new RegExp(src, "i"); } catch (e) { return null; } };
+  const seen = new Set(), names = rows.filter(row => { const k = row.weekName.toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; });
+  const match = src => { const r = rx(src); return r ? names.filter(row => r.test(row.weekName)) : []; };
+  const nameList = hits => `<ul class="name-receipts">${hits.slice().reverse().map(row => `<li>${esc(row.weekName)}<small>${esc(row.season)}${row.week ? ` · ${/^\d+$/.test(String(row.week)) ? "Wk " + row.week : esc(String(row.week))}` : ""}</small></li>`).join("")}</ul>`;
+  const receipt = (label, hits) => hits.length ? `<details class="name-proof"><summary>${label} <b>${hits.length}</b></summary>${nameList(hits)}</details>` : "";
   websiteNameProfiles().then(all => {
     const p = all[name];
-    if (!p) { box.innerHTML = `<h4>Playful guesses</h4><p class="analysis-note">Not enough week names yet to guess who ${websiteEscapeHtml(name)} is in real life.</p>`; return; }
-    const rows = [["Age", p.age], ["Occupation", p.job], ["Salary", p.salary], ["Roots", p.home], ["Football heart", p.football], ["Pop culture diet", p.culture], ["Group-chat role", p.role]].filter(([, v]) => v);
-    box.innerHTML = `${p.talk ? `<h4>What ${websiteEscapeHtml(name)} usually posts about</h4><p class="name-talk">${websiteEscapeHtml(p.talk)}</p>` : ""}<h4>Who ${websiteEscapeHtml(name)} might be in real life</h4><p class="analysis-note">Playful guesses from their week names and the teams they pick for and against, not facts.</p><div class="name-dossier-grid">${rows.map(([k, v]) => `<div class="week-name-fact"><strong>${k}</strong><p>${websiteEscapeHtml(v)}</p></div>`).join("")}</div>`;
+    const allNames = names.length ? receipt("Every week name we read", names) : "";
+    if (!p) { box.innerHTML = `<h4>Playful guesses</h4><p class="analysis-note">Not enough week names yet to guess who ${esc(name)} is in real life.</p>${allNames}`; return; }
+    const ev = p.evidence || {};
+    const topics = (p.topics || []).map(([label, src]) => [label, match(src)]).filter(([, hits]) => hits.length).sort((x, y) => y[1].length - x[1].length);
+    const topicHtml = topics.length ? `<div class="name-topics">${topics.map(([label, hits]) => `<details class="name-proof"><summary>${esc(label)} <b>${hits.length}</b></summary>${nameList(hits)}</details>`).join("")}</div>` : "";
+    const rowsOut = [["Age", p.age, "age"], ["Occupation", p.job, "job"], ["Salary", p.salary, "salary"], ["Roots", p.home, "home"], ["Football heart", p.football, null], ["Pop culture diet", p.culture, "culture"], ["Group-chat role", p.role, "role"]].filter(([, v]) => v);
+    const cell = ([k, v, key]) => {
+      let proof = "";
+      if (key === null && p.picks && p.picks.length) proof = `<details class="name-proof"><summary>The picks behind this</summary><ul class="name-receipts">${p.picks.map(t => `<li>${esc(t)}</li>`).join("")}</ul></details>`;
+      else if (key && ev[key]) proof = receipt("Names behind this", match(ev[key]));
+      return `<div class="week-name-fact"><strong>${k}</strong><p>${esc(v)}</p>${proof}</div>`;
+    };
+    box.innerHTML = `${p.talk ? `<h4>What ${esc(name)} usually posts about</h4><p class="name-talk">${esc(p.talk)}</p>${topicHtml}` : ""}<h4>Who ${esc(name)} might be in real life</h4><p class="analysis-note">Playful guesses from all ${names.length} of their week names and the teams they pick for and against, not facts. Open any “Names behind this” to see the receipts.</p><div class="name-dossier-grid">${rowsOut.map(cell).join("")}</div>${allNames}`;
   });
 }
 function renderProfileWeekNames(name, playerId, hostId = "names-week-name-analysis") {
@@ -7966,7 +7995,7 @@ function renderProfileWeekNames(name, playerId, hostId = "names-week-name-analys
   const notableSection = notableNames.length ? `<section><h4>Notable names</h4><div class="week-name-list">${notableHtml}</div></section>` : "";
   const historySection = `<section id="${historyId}" class="week-name-history"><h4>All-time week names</h4><div class="explorer-controls"><label>Search week names<input type="search" data-name-history-search placeholder="Search names"></label></div><p class="analysis-note">Every saved week name. Sort any column; click a Record for picks and Best Bet, or a ranked finish for the standings.</p><div data-name-history-table></div></section>`;
   host.innerHTML = `<div class="week-name-summary"><div>${metricValue(analysisRows.length)}<span>Name entries</span></div><div>${metricValue(names.size)}<span>Different known names</span></div><div>${metricValue(repeatValue)}<span>${websiteEscapeHtml(repeatMetric[1])}</span></div><div>${metricValue(avgWords.toFixed(1))}<span>Words per name</span></div></div><section class="name-guess" data-name-guess></section>${websiteWeekNameFun(analysisRows, name)}${notableSection ? `<div class="week-name-columns single">${notableSection}</div>` : ""}${historySection}`;
-  websiteFillNameGuess(host, name);
+  websiteFillNameGuess(host, name, analysisRows);
   const historyHost = host.querySelector("[data-name-history-table]"), search = host.querySelector("[data-name-history-search]");
   const historyColumns = [{ label: "Season", key: "season", value: row => row.season }, { label: "Week", key: "week", value: row => Number(row.weekOrder || 0) }, { label: "Week name", key: "name", value: row => row.weekName }, { label: "Record", key: "record", value: row => Number(row.displayWins || 0) - Number(row.displayLosses || 0) }, { label: "Rank", key: "rank", value: row => Number(row.rank || 999) }, { label: "Money", key: "money", value: row => Number(row.moneyAward || 0) }];
   const renderHistory = () => {
