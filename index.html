@@ -2946,6 +2946,7 @@ function websiteShowNeedsRow() {
   const need = websiteCurrentInsights?.needs?.[name], impacts = websiteCurrentInsights?.impacts?.[name];
   const gameHeaders = [...table.querySelectorAll("thead th.pg-game:not(.pg-week-name)")];
   const firstGameColumn = gameHeaders[0]?.cellIndex ?? -1;
+  const impactTotal = (impacts || []).reduce((total, value) => total + (value == null ? 0 : Math.abs(value)), 0);
   // Row of impacts lined up under each pick.
   const row = document.createElement("tr");
   row.className = "pg-needs-row";
@@ -2954,12 +2955,13 @@ function websiteShowNeedsRow() {
     const gameIndex = firstGameColumn >= 0 ? column - firstGameColumn : -1;
     if (selectedCell.classList.contains("pg-week-name")) {
       cell.className = "pg-needs-label";
-      cell.textContent = !websiteCurrentInsights ? "Working it out…" : need?.out ? "No winning paths left" : need?.won ? "Won the week" : need?.must?.length ? `Needs ${need.must.map(item => String(item.winner).toUpperCase()).join(", ")}` : "Win chance +/−";
+      cell.textContent = !websiteCurrentInsights ? "Working it out…" : need?.out ? "No winning paths left" : need?.won ? "Won the week" : need?.must?.length ? `Needs ${need.must.map(item => String(item.winner).toUpperCase()).join(", ")}` : "How much each game matters";
     } else if (gameIndex >= 0 && gameIndex < gameHeaders.length && impacts && impacts[gameIndex] != null) {
-      const value = impacts[gameIndex] * 100;
-      cell.className = `pg-impact ${value > 0.05 ? "up" : value < -0.05 ? "down" : ""}`;
+      // Dec 19 (Jim): each game's share of everything that has moved or can still move this player's chance, past games included (adds to 100%).
+      const raw = impacts[gameIndex], share = impactTotal ? Math.abs(raw) * 100 / impactTotal : 0;
+      cell.className = `pg-impact ${share >= 0.5 && raw > 0 ? "up" : share >= 0.5 && raw < 0 ? "down" : ""}`;
       const chip = document.createElement("span");
-      chip.textContent = `${value > 0 ? "+" : value < 0 ? "−" : ""}${Math.abs(value).toFixed(1)}%`;
+      chip.textContent = share > 0 && share < 0.5 ? "<1%" : `${Math.round(share)}%`;
       cell.appendChild(chip);
     }
     row.appendChild(cell);
