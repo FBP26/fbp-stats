@@ -578,6 +578,17 @@
   #week-one-table .picks-grid .pg-player { position: sticky; left: 0; z-index: 2; width: 96px; min-width: 96px; max-width: 96px; overflow: hidden; text-overflow: ellipsis; }
   #week-one-table .picks-grid .pg-week-name { width: 147px; min-width: 147px; max-width: 147px; }
   #week-one-table .picks-grid thead .pg-player { z-index: 3; }
+  /* Dec 19 (Jim): the header row stays put while scrolling the grid; Pool picks row; one-line week names on phones. */
+  #week-one-table { max-height: calc(100svh - 70px); overflow: auto !important; overscroll-behavior: contain; }
+  #week-one-table .picks-grid thead th { position: sticky; top: 0; z-index: 2; background-color: var(--panel-2); }
+  #week-one-table .picks-grid thead th.pg-player { left: 0; z-index: 4; }
+  #week-one-table .picks-grid tfoot td { position: sticky; bottom: 0; z-index: 2; background: var(--panel); border-top: 2px solid var(--border); color: var(--muted); font-size: 10px; }
+  #week-one-table .picks-grid tfoot td.pg-player { left: 0; z-index: 4; color: var(--text); text-align: left; font-weight: bold; }
+  #week-one-table .picks-grid tfoot td b { color: var(--text); }
+  @media (max-width: 700px) {
+    #week-one-table td.pg-week-name { white-space: nowrap !important; overflow: hidden; text-overflow: ellipsis; max-width: 150px; }
+    #week-one-table tr.website-row-selected td.pg-week-name { white-space: normal !important; }
+  }
   #week-one-table .picks-grid tbody tr:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
   .weekly-pick-win, .weekly-bb-win { color: var(--positive); font-weight: bold; }
   .weekly-pick-loss, .weekly-bb-loss { color: var(--danger); font-weight: bold; }
@@ -2685,6 +2696,11 @@ async function websiteWarmOdds(data) {
   } catch (error) {
     console.warn(`Odds will be worked out on the page: ${error.message}`);
   }
+}
+function websiteOddsReady(data) {
+  const key = websiteProbabilitySignature(data, {});
+  websiteRestoreStoredOdds(key);
+  return websiteProbabilityCache.has(key) && websiteExactPathCache.has(key);
 }
 async function websitePreparePlayersAsync(data) {
   await websiteWarmOdds(data);
@@ -5130,7 +5146,10 @@ async function renderWebsiteWeekOne(currentWeekRequest = null, currentRaceReques
     if (!/^\d+(?:\.\d+)?$/.test(String(data.actualTiebreaker || ""))) data.actualTiebreaker = "";
     await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
     startWebsiteAnalytics();
-    if (!liveView) {
+    // Dec 19: draw the in-between grid (before the odds) only on a first load with nothing on screen yet.
+    const oddsReady = !data.playoff?.picksHidden && websiteOddsReady(data);
+    if (oddsReady) websitePreparePlayers(data);
+    if (!liveView && !hasExistingBoard && !oddsReady) {
       renderWebsiteWeekOneGrid(data, "Week X");
       decorateWebsiteWeekOneHeaders(data);
       await new Promise(resolve => setTimeout(resolve, 0));
@@ -5291,13 +5310,28 @@ function renderWebsiteWeekOneGridClean(data) {
   html += `<th class="pg-bb-hdr">BB</th><th class="pg-sum-hdr">TB${tiebreakDetail}</th></tr></thead><tbody>`;
   rows.forEach(row => {
     const selected = row.name === websiteSelectedWeekPlayer;
-    html += `<tr tabindex="0" aria-selected="${selected}" data-week-player="${websiteEscapeHtml(row.name)}"${selected ? ' class="website-row-selected"' : ""}><td class="pg-player">${row.name}</td><td class="pg-sum-cell pg-week-name">${row.weekName || ""}</td><td class="pg-sum-cell pg-w">${row.wins ?? ""}</td><td class="pg-sum-cell pg-l">${row.losses ?? ""}</td><td class="pg-sum-cell">${websiteWinPercentText(row.winPercent)}</td><td class="pg-sum-cell">${row.winProbability || ""}</td><td class="pg-sum-cell">${row.pathsToVictory ?? ""}</td>`;
+    html += `<tr tabindex="0" aria-selected="${selected}" data-week-player="${websiteEscapeHtml(row.name)}"${selected ? ' class="website-row-selected"' : ""}><td class="pg-player">${row.name}</td><td class="pg-sum-cell pg-week-name" title="${websiteEscapeHtml(String(row.weekName || "").replace(/<[^>]*>/g, ""))}">${row.weekName || ""}</td><td class="pg-sum-cell pg-w">${row.wins ?? ""}</td><td class="pg-sum-cell pg-l">${row.losses ?? ""}</td><td class="pg-sum-cell">${websiteWinPercentText(row.winPercent)}</td><td class="pg-sum-cell">${row.winProbability || ""}</td><td class="pg-sum-cell">${row.pathsToVictory ?? ""}</td>`;
     row.picks.forEach((pick, index) => { html += `<td class="${websiteWeekOnePickClass(data, index, pick)}">${displayTeam(pick, index)}</td>`; });
     const bestBetIndex = row.picks.findIndex(pick => pick === row.bestBet);
     const bestBetClass = bestBetIndex < 0 ? "pg-bb-none" : websiteWeekOnePickClass(data, bestBetIndex, row.bestBet).replace("pg-pick", "pg-bb");
     html += `<td class="${bestBetClass}">${bestBetIndex < 0 ? row.bestBet || "" : displayTeam(row.bestBet, bestBetIndex)}</td><td class="pg-sum-cell">${row.tiebreaker || ""}</td></tr>`;
   });
-  table.innerHTML = `${html}</tbody></table>`;
+  // Dec 19 (Jim): a "Pool picks" row shows how the field split on each game (favorite–underdog).
+  const poolPicks = (data.favorites || []).map((favorite, index) => { const picked = rows.map(row => String(row.picks?.[index] || "").toUpperCase()).filter(Boolean); const favoriteCount = picked.filter(pick => pick === String(favorite || "").toUpperCase()).length; return `<td class="pg-pool-cell" title="${favoriteCount} picked ${websiteEscapeHtml(String(favorite || "").toUpperCase())}, ${picked.length - favoriteCount} picked ${websiteEscapeHtml(String(data.underdogs?.[index] || "").toUpperCase())}"><b>${favoriteCount}</b>–${picked.length - favoriteCount}</td>`; }).join("");
+  html += `</tbody><tfoot><tr class="pg-pool-row"><td class="pg-player">Pool picks</td><td class="pg-pool-note">favorite–underdog</td><td></td><td></td><td></td><td></td><td></td>${poolPicks}<td></td><td></td></tr></tfoot>`;
+  // Dec 19 (Jim): refreshes keep the scroll spot and slide rows to their new places instead of jumping.
+  const previousTops = new Map(), previousScroll = { top: table.scrollTop, left: table.scrollLeft };
+  table.querySelectorAll("tbody tr[data-week-player]").forEach(row => previousTops.set(row.dataset.weekPlayer, row.getBoundingClientRect().top));
+  table.innerHTML = `${html}</table>`;
+  table.scrollTop = previousScroll.top; table.scrollLeft = previousScroll.left;
+  if (previousTops.size && !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+    table.querySelectorAll("tbody tr[data-week-player]").forEach(row => {
+      const before = previousTops.get(row.dataset.weekPlayer);
+      if (before == null) return;
+      const shift = before - row.getBoundingClientRect().top;
+      if (Math.abs(shift) > 1) row.animate?.([{ transform: `translateY(${shift}px)` }, { transform: "none" }], { duration: 450, easing: "ease-out" });
+    });
+  }
   const selectRow = row => {
     websiteSelectedWeekPlayer = row.dataset.weekPlayer === websiteSelectedWeekPlayer ? "" : row.dataset.weekPlayer;
     table.querySelectorAll("tbody tr").forEach(candidate => {
