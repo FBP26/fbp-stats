@@ -420,6 +420,10 @@
   .week-name-list { display: grid; gap: 0; }
   .week-name-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; padding: 9px 0; border-top: 1px solid var(--border); font: 13px/1.35 Arial, sans-serif; }
   .week-name-row small { display: block; margin-top: 3px; color: var(--muted); }
+  .name-fun .week-name-row { grid-template-columns: minmax(96px, 32%) minmax(0, 1fr); align-items: start; }
+  .name-fun .week-name-row strong { overflow-wrap: anywhere; }
+  .name-fun .week-name-row > span { text-align: left; min-width: 0; }
+  .name-fun .week-name-row small { overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
   #view-names .week-name-columns { margin-bottom: 14px; }
   .week-name-history { margin-top: 0; overflow-x: auto; }
   .week-name-history .name-history-name { min-width: 220px; max-width: 560px; white-space: normal; overflow-wrap: anywhere; text-align: left; color: var(--text); }
