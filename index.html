@@ -2956,6 +2956,13 @@ function websiteStickGridEdges() {
 function websiteQueueGridEdges() { if (!websiteGridEdgeFrame) websiteGridEdgeFrame = requestAnimationFrame(websiteStickGridEdges); }
 addEventListener("scroll", websiteQueueGridEdges, { passive: true });
 addEventListener("resize", websiteQueueGridEdges, { passive: true });
+// Dec 19 (Jim): on the Names page, clicking anywhere inside an open collapsible list closes it (not just its title row).
+document.addEventListener("click", event => {
+  const panel = event.target.closest?.("#view-names details[open]");
+  if (!panel || event.target.closest("summary, a, button, input, select, textarea, label")) return;
+  if (String(window.getSelection?.() || "").trim()) return;
+  panel.open = false;
+});
 // Dec 19 (Jim): places a fixed pop-up just below a header and keeps it on screen. The app zoom setting scales the page,
 // so screen positions are converted to page pixels using the measured scale (works with any zoom level or browser).
 function websitePlacePopover(popover, anchorElement) {
@@ -8549,7 +8556,7 @@ function websiteFillNameGuess(host, name, rows = []) {
   const receipt = (label, hits) => hits.length ? `<details class="name-proof"><summary>${label} <b>${hits.length}</b></summary>${nameList(hits)}</details>` : "";
   websiteNameProfiles().then(all => {
     const p = all[name];
-    const allNames = names.length ? receipt("Every week name we read", names) : "";
+    const allNames = ""; // Dec 19 (Jim): the full list is already in "All-time week names" below.
     if (!p) { box.innerHTML = `<h4>Playful guesses</h4><p class="analysis-note">Not enough week names yet to guess who ${esc(name)} is in real life.</p>${allNames}`; return; }
     const ev = p.evidence || {};
     const topics = (p.topics || []).map(([label, src]) => [label, match(src)]).filter(([, hits]) => hits.length).sort((x, y) => y[1].length - x[1].length);
