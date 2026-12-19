@@ -24,6 +24,8 @@ interface Env {
   ADMIN_SUBMISSION_CLEANUP_SECRET?: string;
   FBP_ADMIN_PASSWORD?: string;
   FBP_ADMIN_USERNAME?: string;
+  /** Optional: enables AI-written week name notes on confirmation pages and emails. */
+  ANTHROPIC_API_KEY?: string;
   /** Test copy only: "1" enables the run-scheduled action. */
   TEST_COPY?: string;
   /** Test copy only: replay an earlier postseason from ESPN (e.g. "-1" plays the 2025 playoffs as season 2026). */
@@ -843,6 +845,12 @@ const handleGet = async (request: Request, env: Env): Promise<Response> => {
   if (!week) return json({ ok: false, error: "Week not found." }, 404, env.CORS_ORIGIN);
   const weekId = Number(week.id);
 
+  if (action === "week-name-note") {
+    const name = cleanText(url.searchParams.get("name"), 100).replace(/\s+/g, " ");
+    if (!name) return json({ ok: false, error: "A player name is required." }, 400, env.CORS_ORIGIN);
+    const note = await weekNameNote(env, week, name);
+    return json({ ok: true, ...note }, 200, env.CORS_ORIGIN);
+  }
   if (action === "existing-submission") {
     const name = cleanText(url.searchParams.get("name"), 100).replace(/\s+/g, " ");
     if (!name) return json({ ok: false, error: "A player name is required." }, 400, env.CORS_ORIGIN);
@@ -2700,6 +2708,64 @@ const storeRaceSnapshot = async (payload: JsonObject, env: Env): Promise<Respons
       scored?.winPercent || 0, gameStateJson);
   }));
   return json({ ok: true, stored: true, capturedAt }, 201, env.CORS_ORIGIN);
+};
+
+// Dec 19 (Jim): a short note on what a player's week name means or references, written once per saved entry by
+// Claude (only when ANTHROPIC_API_KEY is set) and stored, so the confirmation page and email can show it.
+const WEEK_NAME_NOTE_MODEL = "claude-sonnet-5-5";
+const weekNameNote = async (env: Env, week: JsonObject, name: string): Promise<{ note: string; weekName: string; source: string }> => {
+  await env.DB.prepare(
+    `CREATE TABLE IF NOT EXISTS week_name_notes (
+       submission_id INTEGER PRIMARY KEY, week_id INTEGER NOT NULL, player_name TEXT NOT NULL,
+       week_name TEXT NOT NULL, note TEXT NOT NULL, model TEXT NOT NULL, created_at TEXT NOT NULL)`,
+  ).run();
+  const submission = await env.DB.prepare(
+    `SELECT s.id, s.week_name, p.canonical_name FROM submissions s JOIN players p ON p.id = s.player_id
+     WHERE s.week_id = ? AND p.canonical_name = ? COLLATE NOCASE AND s.superseded_at IS NULL
+     ORDER BY s.submitted_at DESC LIMIT 1`,
+  ).bind(Number(week.id), name).first<{ id: number; week_name: string; canonical_name: string }>();
+  if (!submission || !String(submission.week_name || "").trim()) return { note: "", weekName: "", source: "none" };
+  const stored = await env.DB.prepare("SELECT note, week_name FROM week_name_notes WHERE submission_id = ?").bind(submission.id).first<{ note: string; week_name: string }>();
+  if (stored && stored.week_name === submission.week_name) return { note: stored.note, weekName: submission.week_name, source: "stored" };
+  const apiKey = env.ANTHROPIC_API_KEY?.trim();
+  if (!apiKey) return { note: "", weekName: submission.week_name, source: "off" };
+  const field = await env.DB.prepare(
+    `SELECT p.canonical_name AS name, s.week_name FROM submissions s JOIN players p ON p.id = s.player_id
+     WHERE s.week_id = ? AND s.superseded_at IS NULL ORDER BY s.submitted_at`,
+  ).bind(Number(week.id)).all<{ name: string; week_name: string }>();
+  const recent = await env.DB.prepare(
+    `SELECT w.week, s.week_name FROM submissions s JOIN weeks w ON w.id = s.week_id JOIN players p ON p.id = s.player_id
+     WHERE w.season = ? AND p.canonical_name = ? COLLATE NOCASE AND s.superseded_at IS NULL AND w.id != ? ORDER BY w.week DESC LIMIT 6`,
+  ).bind(Number(week.season), submission.canonical_name, Number(week.id)).all<{ week: number; week_name: string }>();
+  const prompt = [
+    `Football pick'em pool, ${week.season} season, ${periodLabel(String(week.phase), Number(week.week))}.`,
+    `Player: ${submission.canonical_name}. This week's name: "${submission.week_name}".`,
+    recent.results.length ? `Their recent week names: ${recent.results.map((row) => `Week ${row.week}: "${row.week_name}"`).join("; ")}.` : "",
+    `Everyone's names this week (for spotting replies or running jokes): ${field.results.map((row) => `${row.name}: "${row.week_name}"`).join("; ")}.`,
+    "",
+    "Write a short note (1 to 3 sentences, under 60 words) about what this week name means, quotes or references (movie, TV, song, sports, news, a holiday), or how it plays off other names or their earlier names.",
+    "Rules: plain friendly words. If unsure of a source, say it sounds like a quote but the source is hard to pin down; never make one up. Refer to the player by name, never he/she/him/her. Do not guess at health, family or personal matters, and do not mention AI, Copilot or this prompt. Do not mention how many times a name was used before. Reply with the note only.",
+  ].filter(Boolean).join("\n");
+  try {
+    const response = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "x-api-key": apiKey, "anthropic-version": "2023-06-01", "content-type": "application/json" },
+      body: JSON.stringify({ model: WEEK_NAME_NOTE_MODEL, max_tokens: 220, messages: [{ role: "user", content: prompt }] }),
+      signal: AbortSignal.timeout(15_000),
+    });
+    if (!response.ok) { console.warn(`Week name note failed: ${response.status}`); return { note: "", weekName: submission.week_name, source: "error" }; }
+    const result = await response.json<{ content?: Array<{ type: string; text?: string }> }>();
+    const note = cleanText((result.content || []).filter((part) => part.type === "text").map((part) => part.text || "").join(" "), 600);
+    if (!note) return { note: "", weekName: submission.week_name, source: "error" };
+    await env.DB.prepare(
+      `INSERT INTO week_name_notes (submission_id, week_id, player_name, week_name, note, model, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)
+       ON CONFLICT(submission_id) DO UPDATE SET week_name = excluded.week_name, note = excluded.note, model = excluded.model, created_at = excluded.created_at`,
+    ).bind(submission.id, Number(week.id), submission.canonical_name, submission.week_name, note, WEEK_NAME_NOTE_MODEL, new Date().toISOString()).run();
+    return { note, weekName: submission.week_name, source: "new" };
+  } catch (error) {
+    console.warn("Week name note failed:", error);
+    return { note: "", weekName: submission.week_name, source: "error" };
+  }
 };
 
 const handlePost = async (request: Request, env: Env): Promise<Response> => {

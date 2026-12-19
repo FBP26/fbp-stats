@@ -4480,7 +4480,15 @@ async function renderConfirmationWeekName(submission) {
     const key = `${submission.season}-${submission.phase || "REGULAR_SEASON"}-${submission.week}`;
     const notes = await fetch(`data/week_name_notes.json?v=${encodeURIComponent(key)}`, { cache: "no-cache" }).then(response => response.ok ? response.json() : {});
     const playerName = String(submission.name || "").trim().toLowerCase();
-    const note = Object.entries(notes?.[key] || {}).find(([name]) => name.trim().toLowerCase() === playerName)?.[1] || "";
+    let note = Object.entries(notes?.[key] || {}).find(([name]) => name.trim().toLowerCase() === playerName)?.[1] || "";
+    // No hand-written note: ask the pool server, which writes one for this saved entry (when switched on) and remembers it.
+    if (!note && WEBSITE_SUBMISSIONS_ENDPOINT && submission.mode !== "test") {
+      try {
+        const params = new URLSearchParams({ action: "week-name-note", season: String(submission.season), week: String(submission.week), phase: String(submission.phase || "REGULAR_SEASON"), name: String(submission.name || "").trim() });
+        const reply = await fetch(`${WEBSITE_SUBMISSIONS_ENDPOINT}?${params}`, { cache: "no-store", signal: AbortSignal.timeout(18000) }).then(response => response.json());
+        if (reply?.ok && reply.note && String(reply.weekName || "").trim() === weekName) note = String(reply.note);
+      } catch (error) { console.warn("Week name note from the pool server is unavailable:", error.message); }
+    }
     const norm = value => String(value || "").toLowerCase().replace(/[^a-z0-9]+/g, "");
     let repeat = "";
     try {
