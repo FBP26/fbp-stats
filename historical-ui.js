@@ -225,27 +225,10 @@ function setupSeasonCombinedViews() {
       requestAnimationFrame(() => Chart.getChart(event.target.value === "contrarian" ? "season-contrarian-chart" : "season-consistency-chart")?.resize());
     };
   }
+  // Dec 19 (Jim): Best bet accuracy shows the chart and the weekly results table together (like Standings and Tiebreakers).
   const bestBetChart = document.getElementById("season-bb-chart")?.closest(".chart-wrap");
   const bestBetTable = document.getElementById("season-bb-grid");
-  if (bestBetChart && bestBetTable && !document.getElementById("season-best-bet-view")) {
-    const chartHeading = bestBetChart.previousElementSibling;
-    const tableHeading = bestBetTable.previousElementSibling;
-    if (chartHeading?.tagName === "H3") chartHeading.textContent = "Best bet accuracy";
-    if (tableHeading?.tagName === "H3") tableHeading.remove();
-    const controls = document.createElement("div");
-    controls.className = "explorer-controls";
-    controls.style.cssText = "grid-template-columns:minmax(190px,280px);margin:0 0 12px";
-    controls.innerHTML = '<label>View<select id="season-best-bet-view"><option value="table">Weekly results</option><option value="chart">Chart</option></select></label>';
-    bestBetChart.before(controls);
-    bestBetChart.after(bestBetTable);
-    bestBetChart.hidden = true;
-    bestBetTable.hidden = false;
-    document.getElementById("season-best-bet-view").onchange = event => {
-      bestBetChart.hidden = event.target.value !== "chart";
-      bestBetTable.hidden = event.target.value !== "table";
-      if (event.target.value === "chart") requestAnimationFrame(() => Chart.getChart("season-bb-chart")?.resize());
-    };
-  }
+  if (bestBetChart && bestBetTable) { bestBetChart.hidden = false; bestBetTable.hidden = false; }
 }
 
 function setupProfileBestWeeksViews() {

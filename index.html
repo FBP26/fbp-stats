@@ -67,7 +67,7 @@
 <noscript><link href="https://unpkg.com/tabulator-tables@5.6.0/dist/css/tabulator.min.css" rel="stylesheet"><link href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet"><link href="map.css?v=20260909-4" rel="stylesheet"></noscript>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chartjs-chart-sankey@0.14.0/dist/chartjs-chart-sankey.min.js"></script>
-<script src="historical-ui.js?v=20260903-1"></script>
+<script src="historical-ui.js?v=20261219-1"></script>
 <style>
   :root { color-scheme: dark; }
   :root[data-theme="light"] { color-scheme: light; --bg: #f5f7f8; --panel: #ffffff; --panel-2: #e9eef1; --border: #bac6cd; --text: #18262f; --muted: #52636e; --accent: #755600; --accent-2: #8a6200; --positive: #17683f; --positive-bg: #e0f1e6; --danger: #a72938; --danger-bg: #fae3e6; }
@@ -967,6 +967,9 @@
   .live-race-track { display: none; position: relative; height: 340px; overflow: hidden; border-block: 1px solid var(--border); background: linear-gradient(90deg, #0f171e 0 54px, transparent 54px); }
   .live-race-leader { position: absolute; inset: 20% 2% auto; overflow: hidden; color: #ffffff0d; font-family: Georgia, serif; font-size: var(--leader-size, clamp(58px, 13vw, 150px)); font-weight: bold; line-height: 1.25; letter-spacing: 0; text-align: center; text-overflow: ellipsis; white-space: nowrap; transform: translateY(-50%); transition: opacity 350ms ease; pointer-events: none; }
   .race-chart-wrap > .live-race-leader, .live-race-line-wrap > .live-race-leader { z-index: 0; }
+  #season-live-race-leader { display: none; }
+  .season-short-table { margin-top: 14px; }
+  .season-short-note { margin: 0 0 6px; color: var(--muted); font-size: 11px; }
   .race-chart-wrap > canvas, .live-race-line-wrap > canvas { position: relative; z-index: 1; }
   .race-frame-badge { position: absolute; z-index: 2; top: 14px; right: 18px; max-width: min(310px, 58%); padding: 7px 9px; border: 1px solid #ffcf4066; border-radius: 4px; background: #0d1117e8; color: var(--accent); font: bold 11px/1.3 Consolas, monospace; text-align: right; pointer-events: none; }
   .race-frame-badge small { display: block; margin-top: 2px; color: var(--text); font: 10px/1.25 Arial, sans-serif; }
@@ -6158,6 +6161,11 @@ function seasonStandings(season) {
 function seasonWeekList(season) {
   return [...new Set(websiteSeasonRows(season).map(row => row.week))].sort((a, b) => Number(a) - Number(b));
 }
+// Dec 19 (Jim): weeks still being played are left out of season records, tiebreakers, head to head and the player chart.
+function seasonFinishedWeekList(season) {
+  const rows = websiteSeasonRows(season);
+  return seasonWeekList(season).filter(week => !rows.some(row => row.week === week && row.live));
+}
 function populateSeasonChoices() {
   const select = document.getElementById("season-choice");
   select.innerHTML = "";
@@ -6168,7 +6176,7 @@ function populateSeasonChoices() {
 function renderSeason(resetPlayer = false) {
   const season = document.getElementById("season-choice").value;
   const standings = seasonStandings(season);
-  const weeks = seasonWeekList(season);
+  const weeks = seasonWeekList(season), finishedWeeks = seasonFinishedWeekList(season);
   if (!standings.length) return;
   const champion = standings[0];
   const seasonComplete = standings.some(player => player.seasonComplete);
@@ -6178,17 +6186,17 @@ function renderSeason(resetPlayer = false) {
     ["Win %", `${(champion.winPct * 100).toFixed(1)}%`],
     ["Weeks won", champion.weeksWon]
   ].map(([label, value]) => `<div class="metric"><span>${label}</span><strong>${value}</strong></div>`).join("") + (websiteLiveSeasonLabel && websiteLiveSeasonRows.some(row => row.season === season) ? `<p class="season-live-note">${websiteEscapeHtml(websiteLiveSeasonLabel)}</p>` : "");
-  const progress = seasonProgress(standings, weeks);
+  const progress = seasonProgress(standings, finishedWeeks);
   const playoffRows = {};
   websiteWeeks.filter(row => row.season === season && row.competition === "playoffs").forEach(row => { playoffRows[row.playerId] = row; });
   standings.forEach(player => {
     player.weeksLed = progress.filter(step => step.leaderPct?.playerId === player.playerId).length;
-    player.top5Weeks = weeks.filter(week => { const rank = Number(player.weekMap[week]?.rank); return rank && rank <= 5; }).length;
+    player.top5Weeks = finishedWeeks.filter(week => { const rank = Number(player.weekMap[week]?.rank); return rank && rank <= 5; }).length;
   });
   const topRows = [...standings].sort((a, b) => b.winPct - a.winPct || b.wins - a.wins || a.name.localeCompare(b.name)).slice(0, 10);
   if (seasonTopChart) seasonTopChart.destroy();
   seasonTopChart = new Chart(document.getElementById("season-top-chart"), { type: "bar", data: { labels: topRows.map(row => row.name), datasets: [{ label: "Win %", data: topRows.map(row => Number((row.winPct * 100).toFixed(2))), barText: topRows.map(row => `${row.name} ${row.wins}-${row.losses} · ${(row.winPct * 100).toFixed(1)}%`), backgroundColor: topRows.map((row, index) => ["#d4af37", "#c0c0c0", "#cd7f32"][index] || "#8ca7ffbb"), borderColor: topRows.map((row, index) => ["#d4af37", "#c0c0c0", "#cd7f32"][index] || "#8ca7ff"), borderWidth: 1 }] }, options: { indexAxis: "y", responsive: true, maintainAspectRatio: false, scales: { x: { beginAtZero: false, position: "top", suggestedMin: Math.max(0, Math.min(...topRows.map(row => row.winPct * 100)) - 3), ticks: { color: "#91a0ae", callback: value => value + "%" }, grid: { color: "#2a3744" } }, y: { ticks: { display: false }, grid: { color: "#2a3744" } } }, plugins: { legend: { display: false }, title: { display: true, text: "Top 10", color: "#e8eef5", font: { size: 15, weight: "normal" }, padding: { bottom: 12 } }, tooltip: { enabled: false, external: context => profileChartTooltip(context, index => historicalSeasonSummaryHtml(topRows[index].name, season)) } } } });
-  renderSeasonNotes(standings, weeks, progress);
+  renderSeasonNotes(standings, finishedWeeks, progress);
   renderSeasonWeeksGrid(standings, weeks, playoffRows);
   if (seasonTable) { seasonTable.destroy(); seasonTable = null; }
   const seasonTableHost = document.getElementById("season-table");
@@ -6198,9 +6206,9 @@ function renderSeason(resetPlayer = false) {
   renderSeasonLiveRace();
   renderSeasonMoney(standings, weeks, progress);
   renderSeasonConsistency(standings, weeks);
-  renderSeasonHeadToHead(standings, weeks);
-  renderSeasonTiebreakers(standings, weeks);
-  renderSeasonTiebreakerGrid(standings, weeks);
+  renderSeasonHeadToHead(standings, finishedWeeks);
+  renderSeasonTiebreakers(standings, finishedWeeks);
+  renderSeasonTiebreakerGrid(standings, finishedWeeks);
   renderSeasonPickCharts(standings, weeks);
   if (!websitePicks.length) loadDrilldown().then(() => { renderSeasonPickCharts(standings, weeks); renderSeasonWeeksGrid(standings, weeks, playoffRows); });
   const playerSelect = document.getElementById("season-player");
@@ -6208,7 +6216,7 @@ function renderSeason(resetPlayer = false) {
   playerSelect.innerHTML = "";
   [...standings].sort((a, b) => String(a.name).localeCompare(String(b.name))).forEach(row => playerSelect.add(new Option(row.name, row.playerId)));
   playerSelect.value = resetPlayer || !standings.some(row => row.playerId === previous) ? champion.playerId : previous;
-  renderSeasonPlayer(standings, weeks);
+  renderSeasonPlayer(standings, finishedWeeks);
   document.querySelector("#view-season > .panel")?.append(document.getElementById("season-notes"));
 }
 function renderSeasonWeeksGrid(standings, weeks, playoffRows = {}) {
@@ -6244,6 +6252,7 @@ function renderSeasonWeeksGrid(standings, weeks, playoffRows = {}) {
   });
   html += '</tbody></table>';
   element.innerHTML = html;
+  websiteSplitShortSeasonRows(element, standings);
   element.querySelectorAll("th[data-sort]").forEach(header => header.addEventListener("click", () => {
     const body = element.querySelector("tbody"), key = header.dataset.sort, ascending = header.dataset.direction !== "asc";
     const rows = [...body.rows].sort((left, right) => { const a = left.dataset[key] ?? "", b = right.dataset[key] ?? ""; const numeric = key !== "name"; return (numeric ? Number(a) - Number(b) : a.localeCompare(b)) * (ascending ? 1 : -1); });
@@ -6252,9 +6261,42 @@ function renderSeasonWeeksGrid(standings, weeks, playoffRows = {}) {
     rows.forEach(row => body.append(row));
   }));
 }
+// Dec 19 (Jim): players with fewer than 5 weeks played go in a small table under the big one.
+function websiteSplitShortSeasonRows(element, standings, minimumWeeks = 5) {
+  const table = element?.querySelector("table");
+  if (!table?.tBodies[0]) return;
+  element.querySelector(".season-short-table")?.remove();
+  const weeksByName = new Map(standings.map(player => [String(player.name).trim(), player.weeks]));
+  const nameOf = row => [...row.cells].map(cell => cell.textContent.trim()).find(text => weeksByName.has(text));
+  const shortRows = [...table.tBodies[0].rows].filter(row => { const name = nameOf(row); return name && weeksByName.get(name) < minimumWeeks; });
+  if (!shortRows.length) return;
+  const wrap = document.createElement("div");
+  wrap.className = "season-short-table";
+  wrap.innerHTML = `<p class="season-short-note">Fewer than ${minimumWeeks} weeks played</p>`;
+  const small = document.createElement("table");
+  small.className = table.className;
+  if (table.tHead) small.appendChild(table.tHead.cloneNode(true));
+  const body = small.createTBody();
+  shortRows.forEach(row => body.appendChild(row));
+  wrap.appendChild(small);
+  table.after(wrap);
+  const renumber = rows => rows.forEach((row, index) => { if (/^\d+$/.test(row.cells[0]?.textContent.trim() || "")) row.cells[0].textContent = String(index + 1); });
+  renumber([...table.tBodies[0].rows]); renumber([...body.rows]);
+}
 function renderSeasonHeadToHead(standings, weeks) {
-  const players = standings.filter(player => player.qualified).slice(0, 8);
   const element = document.getElementById("season-h2h");
+  // Dec 19 (Jim): pick a player to see their record against everyone; "Top 8" keeps the grid.
+  let picker = document.getElementById("season-h2h-player");
+  if (!picker) {
+    element.insertAdjacentHTML("beforebegin", '<div class="explorer-controls" style="grid-template-columns:minmax(190px,280px);margin:0 0 12px"><label>Show<select id="season-h2h-player"></select></label></div>');
+    picker = document.getElementById("season-h2h-player");
+    picker.onchange = () => { const season = document.getElementById("season-choice").value; renderSeasonHeadToHead(seasonStandings(season), seasonFinishedWeekList(season)); };
+  }
+  const everyone = standings.filter(player => player.qualified);
+  const chosen = picker.value;
+  picker.innerHTML = '<option value="">Top 8</option>' + [...everyone].sort((a, b) => String(a.name).localeCompare(String(b.name))).map(player => `<option value="${websiteEscapeHtml(String(player.playerId))}">${websiteEscapeHtml(player.name)} vs everyone</option>`).join("");
+  picker.value = everyone.some(player => String(player.playerId) === chosen) ? chosen : "";
+  const players = everyone.slice(0, 8);
   if (players.length < 2) { element.innerHTML = ""; return; }
   const record = (a, b) => {
     let wins = 0, losses = 0, ties = 0;
@@ -6266,6 +6308,14 @@ function renderSeasonHeadToHead(standings, weeks) {
     });
     return { wins, losses, ties };
   };
+  if (picker.value) {
+    const focus = everyone.find(player => String(player.playerId) === picker.value);
+    const lines = everyone.filter(player => player.playerId !== focus.playerId).map(other => ({ other, ...record(focus, other) }))
+      .sort((left, right) => (right.wins - right.losses) - (left.wins - left.losses) || right.wins - left.wins || String(left.other.name).localeCompare(String(right.other.name)));
+    const totals = lines.reduce((sum, line) => ({ wins: sum.wins + line.wins, losses: sum.losses + line.losses, ties: sum.ties + line.ties }), { wins: 0, losses: 0, ties: 0 });
+    element.innerHTML = `<table class="picks-grid"><thead><tr><th class="pg-player">${websiteEscapeHtml(focus.name)} vs</th><th class="pg-sum-hdr">Weeks ahead</th><th class="pg-sum-hdr">Behind</th><th class="pg-sum-hdr">Tied</th></tr></thead><tbody>${lines.map(line => { const played = line.wins + line.losses, rate = played ? line.wins / played : .5, cls = rate >= .65 ? "sg-win1" : rate >= .5 ? "sg-top5" : rate >= .35 ? "sg-top10" : "sg-rest"; return `<tr><td class="pg-player">${websiteEscapeHtml(line.other.name)}</td><td class="${cls}">${line.wins}</td><td class="pg-sum-cell">${line.losses}</td><td class="pg-sum-cell">${line.ties}</td></tr>`; }).join("")}</tbody><tfoot><tr><td class="pg-player">Total</td><td class="pg-sum-cell">${totals.wins}</td><td class="pg-sum-cell">${totals.losses}</td><td class="pg-sum-cell">${totals.ties}</td></tr></tfoot></table>`;
+    return;
+  }
   let html = '<table class="picks-grid"><thead><tr><th class="pg-player">Beat \u2193 / vs \u2192</th>';
   players.forEach(player => { html += `<th class="pg-game">${player.name}</th>`; });
   html += '<th class="pg-sum-hdr">Total</th></tr></thead><tbody>';
@@ -6374,7 +6424,7 @@ function renderSeasonNotes(standings, weeks, progress) {
   const bestStreaks = bestTies(streaks, item => item.best);
   if (bestStreaks.length) cards.push(["Longest top 5 streak", `${bestStreaks[0].best} weeks`, joinTies(bestStreaks.map(item => `${item.player.name} (W${item.startWeek}\u2013${item.endWeek})`))]);
   const leaders = bestTies(standings.filter(player => player.weeksLed > 0), player => player.weeksLed);
-  if (leaders.length) cards.push(["Most weeks atop the standings", `${leaders[0].weeksLed} of ${weeks.length}`, joinTies(leaders.map(player => `${player.name} (finished ${player.seasonRank != null ? ordinal(player.seasonRank) : "unranked"})`))]);
+  if (leaders.length) cards.push(["Most weeks atop the standings", `${leaders[0].weeksLed} of ${weeks.length}`, joinTies(leaders.map(player => `${player.name} (${standings.some(item => item.seasonComplete) ? "finished" : "currently"} ${player.seasonRank != null ? ordinal(player.seasonRank) : "unranked"})`))]);
   const changeWeeks = [];
   progress.forEach((step, index) => { if (index && step.leaderPct && progress[index - 1].leaderPct && step.leaderPct.playerId !== progress[index - 1].leaderPct.playerId) changeWeeks.push(step.week); });
   cards.push(["Lead changes", `${changeWeeks.length}`, changeWeeks.length ? `Changed hands at ${joinTies(changeWeeks.map(week => `W${week}`), 6)}` : "One player led all season"]);
@@ -6427,7 +6477,23 @@ function renderSeasonMoney(standings, weeks, progress) {
     stack: "money"
   }));
   if (seasonMoneyChart) seasonMoneyChart.destroy();
+  // Dec 19 (Jim): each piece of a money bar says which week (or Playoffs / Season) it came from.
+  const moneySegmentLabels = { id: "moneySegmentLabels", afterDatasetsDraw(chart) {
+    const { ctx } = chart;
+    ctx.save(); ctx.font = "bold 11px Arial, sans-serif"; ctx.fillStyle = "#0d1f19"; ctx.textAlign = "right"; ctx.textBaseline = "middle";
+    chart.data.datasets.forEach((dataset, datasetIndex) => chart.getDatasetMeta(datasetIndex).data.forEach((bar, index) => {
+      const award = dataset.awardDetails?.[index];
+      if (!award || !Number(award.amount)) return;
+      const label = award.awardType === "season" ? "Season" : award.awardType === "playoff" ? "Playoffs" : `W${award.week}`;
+      const left = Math.min(bar.base, bar.x), right = Math.max(bar.base, bar.x);
+      const nameWidth = datasetIndex === 0 ? ctx.measureText(dataset.barText?.[index] || "").width + 24 : 0;
+      if (right - left - nameWidth < ctx.measureText(label).width + 10) return;
+      ctx.fillText(label, right - 6, bar.y);
+    }));
+    ctx.restore();
+  } };
   seasonMoneyChart = new Chart(document.getElementById("season-money-chart"), {
+    plugins: [moneySegmentLabels],
     type: "bar",
     data: { labels: earners.map(entry => entry.name), datasets },
     options: {
@@ -7291,6 +7357,7 @@ function renderSeasonBestBetGrid(standings, weeks) {
   });
   html += '</tbody></table>';
   element.innerHTML = html;
+  websiteSplitShortSeasonRows(element, standings);
 }
 function renderSeasonTiebreakerGrid(standings, weeks) {
   const element = document.getElementById("season-tb-grid");
@@ -7332,6 +7399,7 @@ function renderSeasonTiebreakerGrid(standings, weeks) {
   });
   html += '</tbody></table>';
   element.innerHTML = html;
+  websiteSplitShortSeasonRows(element, standings);
 }
 function renderSeasonTiebreakers(standings, weeks) {
   const rows = standings.map(player => {
@@ -7383,7 +7451,7 @@ function showSeasonLiveRaceFrame(index) {
   if (seasonLiveRaceSelectedPlayer && !players.some(player => player.name === seasonLiveRaceSelectedPlayer)) seasonLiveRaceSelectedPlayer = "";
   seasonLiveRaceChart.data.labels = visibleFrames.map(item => item.label);
   const rankView = historicalRaceUsesRank("season-live-race");
-  seasonLiveRaceChart.data.datasets = players.map(player => { const focused = seasonLiveRaceSelectedPlayer === player.name, dimmed = seasonLiveRaceSelectedPlayer && !focused, color = dimmed ? websiteRaceColor(player.name, .18) : websiteRaceColor(player.name), data = visibleFrames.map(item => { const value = item.players.find(candidate => candidate.name === player.name); return !value ? null : rankView ? historicalRaceRank(item, value, metric) : value[metric]; }); return { label: player.name, data, borderColor: color, backgroundColor: websiteRaceColor(player.name, dimmed ? .04 : .2), borderWidth: focused ? 4 : dimmed ? 1 : 2, pointRadius: context => rankView && context.dataIndex === data.length - 1 ? 4 : 0, pointHoverRadius: 4, pointHitRadius: 8, tension: .18, spanGaps: true }; });
+  seasonLiveRaceChart.data.datasets = players.map(player => { const focused = seasonLiveRaceSelectedPlayer === player.name, dimmed = seasonLiveRaceSelectedPlayer && !focused, color = dimmed ? websiteRaceColor(player.name, .18) : websiteRaceColor(player.name), data = visibleFrames.map(item => { const value = item.players.find(candidate => candidate.name === player.name); return !value ? null : rankView ? historicalRaceRank(item, value, metric) : value[metric]; }); return { label: player.name, data, borderColor: color, backgroundColor: websiteRaceColor(player.name, dimmed ? .04 : .2), borderWidth: focused ? 4 : dimmed ? 1 : 2, pointRadius: context => rankView && context.dataIndex === data.length - 1 ? 4 : 0, pointHoverRadius: 4, pointHitRadius: 8, tension: 0, spanGaps: true }; });
   configureHistoricalRaceDisplay(seasonLiveRaceChart, "season-live-race", metric, players.length, "season-live-race-scale");
   if (!rankView) {
     seasonLiveRaceChart.options.scales.y.title.text = metric === "winPct" ? "Cumulative win percentage" : metric === "gap" ? "Cumulative wins behind leader" : "Cumulative wins including Best Bet wins";
@@ -9221,7 +9289,7 @@ function initViews() {
   document.getElementById("names-player").onchange = renderSelectedNameProfile;
   document.getElementById("payout-season").onchange = renderPayout;
   document.getElementById("season-choice").onchange = () => renderSeason(true);
-  document.getElementById("season-player").onchange = () => { const season = document.getElementById("season-choice").value; renderSeasonPlayer(seasonStandings(season), seasonWeekList(season)); };
+  document.getElementById("season-player").onchange = () => { const season = document.getElementById("season-choice").value; renderSeasonPlayer(seasonStandings(season), seasonFinishedWeekList(season)); };
   document.getElementById("streak-category").onchange = renderStreaks;
   document.getElementById("game-season").onchange = populateGameWeeks;
   document.getElementById("game-week").onchange = populateGameChoices;
