@@ -594,11 +594,9 @@
   #week-one-table tr.pg-out td:not(.pg-player) { opacity: .38; }
   #week-one-table tr.pg-out td.pg-player { color: var(--muted); }
   #week-one-table tr.pg-out td.pg-player::after { content: " · out"; font-size: 9px; color: var(--danger); }
-  #week-one-table th.pg-swing { box-shadow: inset 0 3px #ff9f1c; }
   #week-one-table th.pg-game-note { cursor: pointer; }
   .swing-note-popover { position: fixed; z-index: 1200; width: max-content; max-width: min(240px, calc(100vw - 20px)); padding: 5px 8px; border: 1px solid #ff9f1c; border-radius: 3px; background: #111b24; box-shadow: 0 4px 12px #0009; color: var(--text); font: 11px/1.35 Arial, sans-serif; white-space: pre-line; }
   .swing-note-popover small { display: block; margin-bottom: 2px; color: #ff9f1c; font-size: 10px; }
-  #week-one-table th.pg-swing::before { content: "SWING"; display: block; font-size: 8px; letter-spacing: .5px; color: #ff9f1c; }
   /* Dec 19 (Jim): the what-it-takes line belongs to the highlighted row: same highlight, a dashed divider, grid-size text in gold. */
   #week-one-table .picks-grid tbody tr.website-row-selected:has(+ tr.pg-needs-row) td { box-shadow: inset 0 2px #54d6b2; border-bottom-color: transparent; }
   #week-one-table tr.pg-needs-row td { text-align: left; white-space: normal; padding: 3px 10px 5px; background-color: var(--panel); background-image: linear-gradient(#54d6b22b, #54d6b22b); box-shadow: inset 0 -2px #54d6b2; border-top: 1px dashed #54d6b288; color: var(--accent); font: 11px/1.4 Arial, sans-serif; }
@@ -2937,7 +2935,6 @@ function websiteApplyInsights(insights) {
     const header = headers[item.index];
     if (!header) return;
     header.classList.add("pg-game-note");
-    if (item.top) { header.classList.add("pg-swing"); header.dataset.swingTop = "1"; }
     header.dataset.swingNote = `${String(item.favorite).toUpperCase()} helps ${item.helpsFavorite} most\n${String(item.underdog).toUpperCase()} helps ${item.helpsUnderdog} most`;
   });
   websiteShowNeedsRow();
@@ -2985,7 +2982,6 @@ function websiteShowSwingNote(header) {
   popover.setAttribute("role", "dialog");
   const body = document.createElement("div");
   body.textContent = header.dataset.swingNote;
-  if (header.dataset.swingTop) { const note = document.createElement("small"); note.textContent = "Changes everyone's chances most"; popover.append(note); }
   popover.append(body);
   document.body.appendChild(popover);
   websitePlacePopover(popover, header);
