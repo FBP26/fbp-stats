@@ -1,0 +1,578 @@
+{
+"Gary": {
+"age": "Born in the late 1950s. Calls 40 to 60 the good years, writes like a man who remembers the pool before smartphones, and has a wife who sometimes makes the picks.",
+"job": "Retired engineer or a former manager at a German company. The names come from Munich, Europe, cruises, 14,100 feet and Key Largo, more like someone with time and a passport than a 9-to-5.",
+"salary": "Comfortable retirement, around $95,000 a year in pension and savings. “Cruising on the way to Mexico” shows up five times.",
+"home": "Grew up in Germany (“we are the champions of the world,” FC Bayern Munich), now in Florida. Hurricane Irma, St. Augustine, Jacksonville and “we still have 86” all point to the Sunshine State.",
+"football": "A Dolphins man: Miami is the team he backs most beyond what the pool does, and Buffalo is the team he goes against most.",
+"culture": "Soccer before football. The World Cup and Oktoberfest beer get as many names as the NFL.",
+"role": "The pool's travel correspondent: every week is a postcard from somewhere new."
+},
+"Jim": {
+"age": "Born in the mid-1980s. The Konami code, Billy Madison, Old School, Napoleon Dynamite and Step Brothers lines are the movies of someone who was a teenager around 2000.",
+"job": "Runs systems or data for a living, probably an IT or analytics manager. He built the pool's website and once named a week “set up the pool completely from the phone this time.”",
+"salary": "About $120,000. The archive is 18 seasons of a well-run, self-built operation, which reads like a salaried tech job with spare evenings.",
+"home": "Pittsburgh roots, now somewhere on the East Coast. The Steelers are his best bet 76 times, and “throw rj in the allegheny” is a Pittsburgh river joke.",
+"football": "Steelers, all the way: he backs Pittsburgh more than anyone backs any team. Indianapolis is the team he goes against most, by a wide margin.",
+"culture": "Pure movie-quote energy: almost every name is a line from a 1990s or 2000s comedy.",
+"role": "The commissioner who leaves the best one-liner in the chat and never explains it."
+},
+"Sean": {
+"age": "Turned 40 around 2021. One name says “I'm 40, the wife is going to trade me in for a younger model,” so he was born around 1981.",
+"job": "Teacher or school administrator, probably history or math. Billy Joel and the Suez Crisis, a 0.0666 repeating decimal, and Final Jeopardy all show up.",
+"salary": "About $80,000. A steady public-sector pay band, married, with a pool habit that never goes above $10 a week.",
+"home": "Grew up with Jim and the snow-football crew. The garbage locker, McGuire and Pops all point to the same childhood neighborhood.",
+"football": "No single team. He leans toward the Texans and Broncos and goes against the Steelers most, which is useful in a group full of Steelers fans.",
+"culture": "The Simpsons (“Dental Plan! Lisa needs braces!”), Godzilla, Metallica and 1990s wrestling.",
+"role": "The trivia guy: “In 12 years of the pool I've won week two 6 times. Week three, never.”"
+},
+"Thomas": {
+"age": "Born in the early 1980s. Full House, The Matrix, V for Vendetta, Die Hard and The Shawshank Redemption are a late-1990s movie shelf.",
+"job": "Sales manager or account executive. The long, crowd-pleasing movie monologues read like a person who keeps a room entertained.",
+"salary": "About $105,000. One of the pool's biggest earners at $4,580 in winnings, and a guy who quotes Duck Dynasty while frog hunting.",
+"home": "New York or New Jersey. The Giants are the team he leans on most, by a mile, and he calls out Kevin Gilbride by name.",
+"football": "Giants first, with the Steelers as a clear second. Houston is the team he goes against most.",
+"culture": "Movie monologues, cartoons (The Nightmare Before Christmas, Rugrats) and reality TV.",
+"role": "The guy who posts a full movie scene and expects you to know which one it is."
+},
+"RJ": {
+"age": "Born in the mid-1980s. He has young kids (“my 4 year old”), a wife named Jen, and a train-table-age son.",
+"job": "Lawyer or compliance officer. He writes the longest, most structured week names in the pool (7.3 words on average) and is happy to argue a point.",
+"salary": "About $135,000. Golf drivers, Patriots road trips and Venmo jokes suggest a comfortable professional salary.",
+"home": "New England roots (Rhode Island, by way of Buster), now living in New York or Virginia. Gourmet Virginia peanuts, Pats road trips and a jog he takes once a year.",
+"football": "Patriots through and through: New England is his best bet 65 times, and Pittsburgh is the team he goes against most.",
+"culture": "Dumb and Dumber, Napoleon Dynamite and dad jokes for his kids.",
+"role": "The family storyteller: every week is a report on his kids, his wife or Buster."
+},
+"DMac": {
+"age": "Born in the late 1970s. J.P. Losman, Rob Johnson-era Bills grief, The Karate Kid and 1980s wrestling (Bam Bam Bigelow).",
+"job": "Journalist or sports writer; he joked about being “a doctor journalism man” and drops New York Times and YouTube links.",
+"salary": "About $75,000. Paying for Domino's in loose change shows up, and so does Vegas.",
+"home": "Western New York, near Buffalo. The Bills are his best bet 234 times, more than any player has bet any team.",
+"football": "The pool's biggest Bills fan. He goes against Miami and New England most, the Bills' oldest rivals.",
+"culture": "It's Always Sunny (“Rum Ham”), The Karate Kid, hip-hop lyrics and YouTube links.",
+"role": "The link-poster: half his names are a clip you have to go watch."
+},
+"Buster": {
+"age": "Born in the early 1960s. He calls 40 to 60 the golden years and is a grandfather (“Baby Sammie”).",
+"job": "Retired tradesman, probably a carpenter or contractor: cut, split, stack, firewood, a fruit tree, homemade wine and deer hunting.",
+"salary": "About $60,000 a year, retired. Winters in Florida as a snowbird, bike week in Daytona and lobster feasts.",
+"home": "Rhode Island (“Clueless in R I”), with winters in Florida.",
+"football": "A Cowboys fan who goes against the Steelers and Packers more than anyone else in his family.",
+"culture": "Macy's Thanksgiving Day Parade, Taylor Swift on the radio and dad jokes about witches.",
+"role": "Everyone's dad: big holiday wishes and a report on what he cooked this week."
+},
+"Pops": {
+"age": "Born in the 1950s. He's the pool's dad (Sean: “Pops: Just wait until you have to work”), and Shaina gets the occasional “love to Shaina.”",
+"job": "Retired small-business owner or accountant. “Fiscal Cliff,” “If at first you don't succeed bet more $$$$” and “Brother can you spare a dime” lean toward money.",
+"salary": "About $85,000 a year in retirement. Very comfortable sending “Week 14 donation to RJ.”",
+"home": "Upstate New York or Buffalo roots. “Play the game in Buffalo. 5 feet of snow is perfect.”",
+"football": "Bills, through and through: Buffalo is his best bet 69 times. Jacksonville is the team he goes against most.",
+"culture": "Baseball as much as football: the Mets, the Yankees, A League of Their Own and Back to the Future.",
+"role": "The good sport: two hundred variations of “wait til next year.”"
+},
+"Bo": {
+"age": "Born in the mid-1980s. Napoleon Dynamite, Back to the Future, The Big Lebowski (“that rug brought the room together”) and a mother who does chores with Jim.",
+"job": "Bartender-turned-restaurant manager, or a hospitality job with late nights. Falling asleep before Thursday night games, Haxall Point on a Tuesday at 8 PM, and processed meats.",
+"salary": "About $70,000. University of Richmond basketball and Virginia politics, without the big-money flexing of the others.",
+"home": "Richmond, Virginia: Haxall Point, the University of Richmond (“Mooney is the losingest coach in UR history”) and Virginia governor races.",
+"football": "A Vikings fan in Virginia: “SKOL,” Brad Childress, Zimmer and Cousins. He goes against the Eagles and Bills most.",
+"culture": "The Big Lebowski, Wolf Creek, fantasy baseball and early-2000s hip-hop.",
+"role": "The heckler: most likely to name an opponent's quarterback in an unflattering way."
+},
+"D Price": {
+"age": "Born in the late 1980s. Discovery Zone roller slides, The Office (Michael Scott), Harold & Kumar and Billy Madison.",
+"job": "Office manager or IT support, a person who does “Michael Scott” impressions on the job. “If you don't like your job, you don't go on strike; you go in every day and do it really half-assed.”",
+"salary": "About $70,000. The Price brothers jokingly “distribute the pick-em winnings,” a joke for someone still building up savings.",
+"home": "Pittsburgh area, like the rest of the Price family. The Steelers are his team, and he goes against Baltimore most.",
+"football": "Steelers first, with the Broncos and Seahawks as backups. He goes against the Ravens, the Steelers' rival, most.",
+"culture": "The Office, Harold & Kumar, Arrested Development and Chris Farley bits.",
+"role": "The bit guy: every name is a quote from a comedy, delivered with full commitment."
+},
+"Nils": {
+"age": "Born in the mid-1970s. He wrote surgical-training jokes in his 40s and had a full career by the 2020 pandemic.",
+"job": "Surgeon. Easily the clearest guess in the pool: “2 gallbladder, removal of foreign body, exploratory laparotomy, and appendectomy,” “white coat after DABS and FACS,” Hering's nerve and Rigler's sign.",
+"salary": "About $450,000. General surgeons in the Northeast earn well into six figures.",
+"home": "Western New York. The Bills are his best bet 174 times, and he writes “Buffalo buffalo Buffalo buffalo” like a local.",
+"football": "Bills and Lions fan, which is a hard way to live. He goes against the Steelers most.",
+"culture": "The Karate Kid, Cobra Kai and medical-school mnemonics.",
+"role": "The doctor in the chat. During 2020 his names were public-health updates."
+},
+"JLew": {
+"age": "Born in the late 1970s. Caddyshack, Airplane!, Top Gun, Dumb and Dumber and Revenge of the Nerds (“Lambda Lambda Lambda”).",
+"job": "Sales rep or financial advisor who travels to Vegas and South Dakota to hunt pheasants. Plenty of weekends away.",
+"salary": "About $110,000. Vegas trips, pheasant hunting in South Dakota and New York nights out.",
+"home": "Indiana: the Colts, “Fuck Purdue!!” (an Indiana University fan) and “Go Horse.”",
+"football": "Colts first, Packers second. He goes against the Texans most, Indianapolis's division rival.",
+"culture": "1980s comedies (Caddyshack, Airplane!) and James Bond (“Shaken, not stirred”).",
+"role": "The cheerleader: “Go Colts!!” comes up a lot, usually with two exclamation points."
+},
+"Ron": {
+"age": "Born in the early 1970s. Remembers the Bounty Bowl and Buddy Ryan, and quotes The Great Gatsby, Dune and The Catcher in the Rye.",
+"job": "English teacher or librarian. He's the only player who quotes F. Scott Fitzgerald, J. D. Salinger and Frank Herbert in a football pool.",
+"salary": "About $75,000. A teacher's salary, plus Canadian breakfast stout on the weekends.",
+"home": "Philadelphia: the Tacony-Palmyra Bridge, Geno's, Xfinity Live, the Wing Bowl and the Sixers, Flyers and Phillies.",
+"football": "Eagles above all. He goes against Dallas most, which is the most Philadelphia thing possible.",
+"culture": "Classic novels, Philly sports radio and Silver Linings Playbook.",
+"role": "The literary one. His names read like a book club handout."
+},
+"A Price": {
+"age": "Born in the early 1980s. Seinfeld (“I am Costanza, lord of the idiots”), Nickelback, Parks and Recreation (Duke Silver) and Tim Tebow.",
+"job": "Sells women's shoes, or at least claims to (“Envy me. That's my wife. Those are my kids and I sell women's shoes.”). Our real guess: a sales manager.",
+"salary": "About $85,000. Married, kids, and his self-esteem “100% dependent on my pick em score.”",
+"home": "Pittsburgh area. Part of the Price family, with the Steelers as his best bet.",
+"football": "Steelers, then Packers. He goes against the Browns most, the Steelers' oldest rival.",
+"culture": "Seinfeld, country music (“Fishin' in the Dark”) and Parks and Recreation.",
+"role": "The self-deprecating one: “I have low self esteem, and this pick em is largely the cause.”"
+},
+"Barb": {
+"age": "Born in the early 1960s. RJ's mom (“RJ is almost as hot as his dad”), Lucas's grandmother, and she remembers a Grace who's “been gone for 30 years.”",
+"job": "Elementary school teacher or office manager. Holiday cookie packages, pumpkin carving and “Lucas, let's play in the leaves!”",
+"salary": "About $70,000. A Wine of the Month Club member with real estate closings and long weekends on the Cape.",
+"home": "Rhode Island: Lucky House, Hilltop, the Citizen's Club and three days on Cape Cod with the girls.",
+"football": "No single team. She leans toward the Panthers and Vikings and goes against the Bengals most.",
+"culture": "Christmas Vacation, Christmas music and million-dollar salsa.",
+"role": "The family's biggest fan: half her names are a love note to her husband or a dig at RJ."
+},
+"Mike H": {
+"age": "Born in the late 1970s. Dazed and Confused, Talladega Nights, Old School, Billy Madison and Christmas Vacation.",
+"job": "Owns a small business, maybe a bar or a landscaping company. “I got a business to run. This is like my office as well as my home.”",
+"salary": "About $90,000. Running his own shop, with a Thanksgiving Stouffer's turkey joke.",
+"home": "Texas or the Southwest. A Cowboys fan who goes against the Eagles and Washington most, the classic Dallas pattern.",
+"football": "Cowboys, by a mile: Dallas is his best bet 74 times.",
+"culture": "Will Ferrell movies, Tommy Boy, Bad Santa and Forrest Gump.",
+"role": "The guy who quotes a whole movie scene, R-rated version."
+},
+"Blake": {
+"age": "Born in the early 1980s. Billy Madison, The Big Lebowski, The Wolf of Wall Street, Borat, Ferris Bueller and The Simpsons.",
+"job": "Marketing or advertising: Brockmire, Anchorman and witty week names. “I always spend so much time thinking of a witty name.”",
+"salary": "About $110,000. One of the better pickers (.516) and a $3,870 winner.",
+"home": "Kentucky: Louder Than Life (the Louisville music festival) and college sports talk.",
+"football": "Patriots fan; New England is his best bet 75 times. He goes against Buffalo most.",
+"culture": "Will Ferrell, Sacha Baron Cohen and baseball (The Sandlot, A League of Their Own).",
+"role": "The comedy writer, who also apologizes when he runs out of ideas."
+},
+"Travis": {
+"age": "Born in the late 1980s. Monty Python, Star Wars jokes, Borat, Step Brothers and a young daughter named Hallie.",
+"job": "Engineer or estimator who carries a tape measure (“that's a WAY better than calling it a tape measure!”). A math-and-measurement guy.",
+"salary": "About $95,000. Bets on elections and still golfs with Buster, Jim and RJ.",
+"home": "Indiana: the Colts are his team, and his little brother roots for the Broncos.",
+"football": "Colts first, best bet 65 times. He goes against Tampa Bay and Buffalo most.",
+"culture": "Dad jokes (“Lettuce turnip the beet!”), Star Wars and Will Ferrell.",
+"role": "The dad-joke machine: knock-knock jokes every week."
+},
+"Divine1": {
+"age": "Born in the early 1970s. Ricky Williams, Hamburger Helper and “winner winner, chicken dinner.”",
+"job": "Sales or corporate manager who makes picks from meetings (“can I do this from my meeting?”).",
+"salary": "About $90,000. Thinks about “what to do with half a Billion” and enjoys a steak and a bottle of wine.",
+"home": "South Florida: a Dolphins diehard, with Miami as his best bet 32 times.",
+"football": "Dolphins and 49ers. He goes against the Steelers and Patriots most.",
+"culture": "Monday Night Football (“are you ready for some football?”) and blues lyrics.",
+"role": "The steady regular, there for 15 seasons, still asking “don't know why I'm still doing this.”"
+},
+"Watts": {
+"age": "Born in the early 1970s. Dazed and Confused, Talladega Nights, and deep-frying birds in the 1990s.",
+"job": "Navy veteran (“some amazing ping pong ball shows in the Navy”), now a contractor or maintenance supervisor.",
+"salary": "About $80,000. Veteran benefits plus a steady trade job.",
+"home": "Michigan: the Lions (“rebuilding since 1957”), the Detroit Tigers and Michigan football (“Wolverinegate”).",
+"football": "Lions fan through the tough years. He goes against the Giants and Bills most.",
+"culture": "Will Ferrell movies, Detroit sports radio and the Triple Crown.",
+"role": "The one Jim has to watch: the most likely to need a PG-13 filter."
+},
+"BoJane": {
+"age": "Born in the early 1960s. A grandmother (“Bring Grammie good luck!!”) and Buster's sister or cousin.",
+"job": "Nurse or dental hygienist. Very caring, always celebrating veterans, birthdays and health in the new year.",
+"salary": "About $70,000. Patriots games for her birthday and frequent family get-togethers.",
+"home": "New England, probably Massachusetts or Rhode Island. “It's looking like New England weather!!”",
+"football": "Patriots fan; New England is her best bet 64 times. She goes against the Vikings most.",
+"culture": "Christmas songs, Madonna and Frank Sinatra (“I did it My Way!!!”).",
+"role": "The pool's greeting card: two exclamation points on every name."
+},
+"Will": {
+"age": "Born in the late 1980s. Hip-hop lyrics, a long run of YouTube music links and “Making million dollar deals from my iPhone.”",
+"job": "Sales or business development: “Making million dollar deals from my iPhone” and Ayn Rand-style quotes about money.",
+"salary": "About $95,000, with commission. “Living big dog style & straight coasting.”",
+"home": "Texas, maybe Dallas or Houston. He backs the Cowboys and Texans and goes against the Giants most.",
+"football": "Cowboys and Patriots, with no strong hate. He goes against the Giants most.",
+"culture": "Hip-hop and country music videos, mostly posted as YouTube links.",
+"role": "The DJ: his week name is often just a song you have to click."
+},
+"Brianna": {
+"age": "Born in the early 1990s. Harry Potter, The Big Bang Theory (“Soft kitty, warm kitty”) and How I Met Your Mother.",
+"job": "Scientist or lab tech (“A neutron walks into a bar...”), or a librarian who loves Dumbledore quotes.",
+"salary": "About $75,000. Married to Ron, with a household that follows Philadelphia sports.",
+"home": "Philadelphia area, married to Ron. She backs the Eagles more than anything else.",
+"football": "Eagles and Bills. She goes against the Lions most.",
+"culture": "Harry Potter, The Big Bang Theory and fantasy novels.",
+"role": "The quote collector: every name is a line from a book or show."
+},
+"M Price": {
+"age": "Born in the late 1980s. Step Brothers, Major League, Curb Your Enthusiasm (“pretty, pretty good”) and The Office.",
+"job": "Software developer or analyst: a name written in binary that spells “steelers,” and “Double-blind random.”",
+"salary": "About $95,000. Jokes about Powerball and being unemployed on Black Friday, but programs in binary.",
+"home": "Pittsburgh area, like the rest of the Price family. The Steelers are his best bet 28 times.",
+"football": "Steelers first, then the Dolphins and Broncos. He goes against Dallas most.",
+"culture": "Curb Your Enthusiasm, Major League and baseball movies.",
+"role": "The nerd of the Price brothers: binary-code week names and statistical jokes."
+},
+"Khloufe": {
+"age": "Born around 1987. “I'm not 30. I'm 21 plus 9 years of drinking experience,” written around 2017.",
+"job": "Travels for work, maybe a flight attendant or international sales rep: Australia, London, Vegas and “Back in the states. Where should I go next.”",
+"salary": "About $80,000. Lots of trips, and still threatening to quit the pool every year.",
+"home": "Pittsburgh area. The Steelers are his best bet 105 times.",
+"football": "Steelers fan above all. He goes against the Dolphins and Bengals most.",
+"culture": "Talladega Nights (“if you're not first, you're last”) and Australian barbecues.",
+"role": "The guy who quits the pool every December and is back every September."
+},
+"DP": {
+"age": "Born in the late 1950s. Remembers Butch Songin (a 1960s Boston quarterback), the Radio Flyer wagon and Pete Rose.",
+"job": "Retired, probably a sports-business lawyer or accountant. He writes about NIL deals, guaranteed salaries and how teams pay players.",
+"salary": "About $90,000 a year in retirement. Winters in Mexico and pays for BoJane's entry for the rest of the season.",
+"home": "New England roots. He now spends part of the year in Mexico (“El fútbol en México es fútbol de verdad”).",
+"football": "Chiefs fan; Kansas City is his best bet 50 times. He goes against the Vikings and Bills most.",
+"culture": "Baseball history, college sports and The Lion King.",
+"role": "The sports-business columnist: every week is a question about money in sports."
+},
+"Nick C": {
+"age": "Born in the mid-1980s. Step Brothers, Anchorman, Dumb and Dumber, White Men Can't Jump and Old School.",
+"job": "Restaurant manager or bartender; there's a lot of bar-adjacent humor.",
+"salary": "About $70,000. A solid picker (.512) who's lost two weeks on a tiebreaker.",
+"home": "Washington, DC area. The Commanders are his best bet and his favorite team.",
+"football": "Commanders fan who goes against the Giants and Cowboys most, NFC East rivals.",
+"culture": "Will Ferrell, White Men Can't Jump and Dumb and Dumber.",
+"role": "The guy who blames Jim when he loses: “I blame Jim, this pool is rigged.”"
+},
+"Dan": {
+"age": "Born in the late 1970s. Kingpin, Rocky, Happy Gilmore, Eminem and The Simpsons.",
+"job": "Bartender or bar owner: “Look for the drunk guy in the Brent Celek jersey on MNF!”",
+"salary": "About $65,000. Played eight seasons, then left the pool in 2016.",
+"home": "Philadelphia: the Garbage Picking, Field Goal Kicking Philadelphia Phenomenon (David Akers).",
+"football": "Eagles fan. He goes against the Bills and Cowboys most.",
+"culture": "Kingpin, Rocky and The Simpsons.",
+"role": "The Philly diehard."
+},
+"Mac": {
+"age": "Born in the early 1990s. Recently got a new roommate who needs diapers changed (a new baby).",
+"job": "Teacher or coach: “Long week with a short weekend ahead,” paid-holiday jokes and fantasy football trades.",
+"salary": "About $65,000, with a new baby at home.",
+"home": "South Carolina: Gamecocks football and Oak Island, North Carolina, trips.",
+"football": "No single team. He backs the 49ers and Commanders most and goes against Dallas.",
+"culture": "Fantasy football and Southern sayings (“Ole blind hog finds an acorn”).",
+"role": "The grateful newcomer: “Thanks for putting together this physical distancing entertainment!”"
+},
+"Heinz": {
+"age": "Born in the 1940s. Writes in ALL CAPS, the way people who learned to type on a typewriter do.",
+"job": "Retired, probably a German-trained engineer or machinist: short, practical week names.",
+"salary": "About $60,000 a year in retirement.",
+"home": "Probably Germany by birth, now in the United States. The name Heinz, the CAPS and the short names.",
+"football": "Giants and Ravens. He goes against Jacksonville most.",
+"culture": "Holidays and good wishes.",
+"role": "The optimist: “NEED SOME WINS” in 20 different ways."
+},
+"OscarsOscars": {
+"age": "Born in the early 1990s. Dragon Ball Z (“Super Sayian”), Brady Quinn and Lonely Island lyrics.",
+"job": "College student turned junior accountant or IT tech. Lots of “OscarsOscars” as a name, and short, low-effort week names.",
+"salary": "About $55,000. Prays for the Ravens and complains about tiebreakers.",
+"home": "Ohio: a Browns fan who goes against Buffalo and San Francisco.",
+"football": "Chargers, Browns and Panthers, the underdog shelf. He goes against Buffalo most.",
+"culture": "Anime and Sheryl Crow (“If it makes you happy”).",
+"role": "The guy who signs every week with his own username."
+},
+"DG": {
+"age": "Born in the late 1980s. Seinfeld (“These pretzels are making me thirsty,” the feats of strength), Jingle All the Way and Schitt's Creek.",
+"job": "Finance or crypto: “BTC to hit 70k by the Sunday night games.”",
+"salary": "About $100,000, plus a Bitcoin wallet.",
+"home": "Dallas area. A Cowboys fan who still says “Cowboys still suck but a little less than two weeks ago.”",
+"football": "Cowboys and Bills. He goes against the Steelers most.",
+"culture": "Seinfeld, Schitt's Creek and the Sex Pistols (“God save the queen”).",
+"role": "The hot-take generator: “Jingle All the Way is the best Christmas movie.”"
+},
+"Christian": {
+"age": "Born in the late 1970s. A son with a BB gun, Under Armour ads (“WE MUST PROTECT THIS HOUSE”) and Brett Favre jokes.",
+"job": "High school football coach or teacher in Texas: “Introducing your 3A div 2 Texas state champion Coldspring Trojans!!!”",
+"salary": "About $65,000. A Texas teacher's salary, plus whiskey and sardines for breakfast.",
+"home": "Coldspring, Texas. “East coast. West coast... I don't give a F, I'm from Texas.”",
+"football": "Texans and Patriots. He goes against Miami most.",
+"culture": "Texas high school football and Southern sayings.",
+"role": "The Texas booster club."
+},
+"Jon Campbell": {
+"age": "Born in the late 1980s. Will Smith lyrics, Back to the Future, Ace Ventura and Braves World Series talk.",
+"job": "Insurance agent or a sales job with a boss (“Don't tell my boss”).",
+"salary": "About $70,000. He just made his final car payment and now has “way more money to gamble.”",
+"home": "Atlanta. The Braves, Freddie Freeman and an apology to the city of Atlanta for jinxing the team.",
+"football": "Panthers first. He goes against the Titans and Steelers most.",
+"culture": "Fantasy football, baseball and 1990s hip-hop.",
+"role": "The fantasy football guy, with titles he'll tell you about."
+},
+"Shaina": {
+"age": "Born in the mid-1990s. Legally Blonde, the Fyre Festival documentary, Zoom and Webex jokes, and pandemic-era humor.",
+"job": "Corporate trainer or events coordinator: “Webinar platform rankings: Zoom > WebEx > Google Meet > Microsoft Teams.”",
+"salary": "About $75,000. A young professional's salary, with Rivers Casino stories.",
+"home": "Pittsburgh. Rivers Casino, Mike Tomlin quotes and the Steelers.",
+"football": "Steelers, all the way. She quotes Mike Tomlin weekly. She goes against the Colts most.",
+"culture": "Reality TV, Food Network and NFL Twitter.",
+"role": "The pool's columnist: her names read like a sports blog."
+},
+"Sara": {
+"age": "Born in the late 1980s. Pops's daughter-in-law (“When your FIL texts you just to talk trash”).",
+"job": "Teacher or nurse: Benadryl at 100 mg, a Halloween teacher costume, and a lot of YouTube links.",
+"salary": "About $70,000.",
+"home": "Buffalo area. Married into Pops's family and backs the Eagles and Bills.",
+"football": "Eagles and Bills. She goes against the Steelers most.",
+"culture": "YouTube clips and NFL highlight videos.",
+"role": "Pops's roaster: 24 of her names are about Pops."
+},
+"Jen": {
+"age": "Born in the mid-1980s. RJ's wife. Elf (“I'm a cotton-headed ninny muggins”), Anchorman and The Office.",
+"job": "Chemistry teacher or pharmacist: “Potassium Nitrate. Don't hate, it's great. It can act like an oxidizer.”",
+"salary": "About $80,000. Picks on Friday and loves her two-day work week.",
+"home": "Lives with RJ, with roots in Denver. She went to see Peyton Manning play.",
+"football": "Broncos and Peyton Manning, even with a Patriots-fan husband. She goes against Dallas most.",
+"culture": "Will Ferrell, The Office and Ferris Bueller.",
+"role": "The comedy chemist."
+},
+"M Smith": {
+"age": "Born in the late 1980s. Varsity Blues, Rudy, Napoleon Dynamite and Rounders.",
+"job": "Poker player or financial trader: “I will splash the pot whenever the fk I please” and FanDuel.",
+"salary": "About $85,000, give or take a big pot.",
+"home": "Chicago: opening day at Wrigley and Cubs dread.",
+"football": "Cowboys and Vikings. He goes against Carolina most.",
+"culture": "Varsity Blues, Rounders and Napoleon Dynamite.",
+"role": "The card shark."
+},
+"Samanthony": {
+"age": "Born in the early 1990s. A couple (Samantha and Anthony) who expected a baby girl in 2020 and now have a toddler.",
+"job": "Two therapists: “When two psychotherapists chose your picks based on their favorite mascot.”",
+"salary": "About $150,000 combined.",
+"home": "A Packers fan and a Steelers fan who vacation in the Dominican Republic.",
+"football": "Packers and Steelers. They go against the Bengals most.",
+"culture": "Daniel Tiger's Neighborhood, Pokémon and Mister Rogers.",
+"role": "The young parents."
+},
+"Mark Lynch": {
+"age": "Born around 1955. He remembers being in third grade when JFK was killed.",
+"job": "Still working (“Job going great I think”), probably a union tradesman or a public-works supervisor.",
+"salary": "About $70,000. “No Powerball win, got to stick with the day job.”",
+"home": "The Jersey Shore. “The Jersey Shore Will Rise Again” after Sandy.",
+"football": "Giants first, with the Dolphins and Bears as backups. He goes against the Patriots most.",
+"culture": "The Yankees and the Giants.",
+"role": "The easygoing veteran: “Go Somebody Not Sure Who.”"
+},
+"Pond": {
+"age": "Born in the late 1970s. Top Gun, The Matrix, Total Recall, Highlander, Goodfellas and Rounders.",
+"job": "Poker player or financial trader: “If you can't spot the sucker in your first half hour at the table then you are the sucker.”",
+"salary": "About $110,000. “We're not just doing this for money. We're doing it for a shitload of money!”",
+"home": "Probably the Northeast. No strong team: he leans toward the Titans and Cowboys and goes against Buffalo most.",
+"football": "A spread-the-love picker with no clear favorite.",
+"culture": "1980s action movies and Mean Girls (“Stop trying to make fetch happen”).",
+"role": "The movie buff who joined in 2023 and quotes a classic every week."
+},
+"KP": {
+"age": "Born in the mid-1990s. Kenny Chesney lyrics, Talladega Nights, LinkedIn posts and Virginia Tech pride (“go hokies!”).",
+"job": "Marketing or social media: VoteGrayGaulding.com, LinkedIn shout-outs and Microsoft email jokes.",
+"salary": "About $65,000.",
+"home": "Virginia: a Hokies fan who backs Washington.",
+"football": "Commanders first. She goes against the Steelers most.",
+"culture": "Country music, Talladega Nights and NASCAR.",
+"role": "The hype person, cheering for everyone else's wins."
+},
+"Jeff": {
+"age": "Born in the late 1970s. Married to Chrissy, with a family he calls the Earnshaw clan.",
+"job": "Family man with a regular 9-to-5, maybe an accountant: short names, mostly his family's name.",
+"salary": "About $75,000.",
+"home": "Philadelphia area. The Eagles are his team.",
+"football": "Eagles first. He goes against Buffalo and Tampa Bay most.",
+"culture": "Herman Cain jokes, 2012-era politics.",
+"role": "The guy who blames Jim: “jim is a bad influence,” in a dozen spellings."
+},
+"Ziz": {
+"age": "Born in the early 1980s. Back to the Future (“Roads? Where we're going...”), Fast Times at Ridgemont High and Led Zeppelin IV.",
+"job": "History or music teacher: Abe Lincoln trivia, Buzz Aldrin's mother's maiden name and a blues riff in B.",
+"salary": "About $70,000.",
+"home": "Michigan or Indiana. He backs the Lions and Colts and goes against the Texans most.",
+"football": "Lions and Colts.",
+"culture": "Back to the Future, Led Zeppelin and Press Your Luck (“No whammys”).",
+"role": "The trivia guy, with a fun fact every week."
+},
+"P.S.": {
+"age": "Born in the late 1960s. Has a college-grad kid (“SWEET P is a college GRAD!!!!”).",
+"job": "Party planner or bar manager: “TIME FOR SHOTS,” margaritas and “GOOD, GREAT, GRAND, WONDERFUL... EVERYONE ON THE BUS!!”",
+"salary": "About $70,000. $27 an hour, by their own week name.",
+"home": "Probably Rhode Island, near Barb. Went to a game in Wisconsin, 50-yard line, row 21.",
+"football": "No single team: the 49ers, Cowboys and Jets. Goes against Buffalo most.",
+"culture": "Home Alone (“keep the change, ya filthy animal”) and Step Brothers.",
+"role": "The party starter: ALL CAPS and lots of exclamation points."
+},
+"Sam": {
+"age": "Born in the late 1980s. A mom with a young daughter, Hannah, who putts with a 9-iron.",
+"job": "Office manager or teacher who golfs every chance she gets: Nags Head golf trips and The Office (“Future Dwight”).",
+"salary": "About $70,000.",
+"home": "Rhode Island family (Buster's daughter), with trips to the Outer Banks.",
+"football": "Packers fan; Green Bay is her best bet 12 times.",
+"culture": "The Office and golf.",
+"role": "The occasional player, back whenever Hannah says “Mommy we need to do football picks!”"
+},
+"Doc": {
+"age": "Born in the early 1980s. Ghostbusters (Peter Venkman), Teenage Mutant Ninja Turtles and Dust in the Wind.",
+"job": "History grad student or professor: the Battle of Tours, the Bolshevik Revolution and a name written in Russian.",
+"salary": "About $60,000.",
+"home": "Probably the Southwest: the Desert Tortoise and Las Vegas.",
+"football": "No favorite. He goes against Indianapolis most.",
+"culture": "History, 1980s movies and Disaronno on the rocks.",
+"role": "The history buff (two seasons, 2009 to 2011)."
+},
+"Blueberry": {
+"age": "Born in the 1960s. “It's a Wonderful Life,” “Somewhere in Time” and a cat who picks the games.",
+"job": "Retired, or an artist; Clover the green crystal hedgehog and blinking lights.",
+"salary": "About $55,000.",
+"home": "Somewhere snowy: “Snowing love it.”",
+"football": "Ravens and Panthers. Goes against Kansas City and Seattle most.",
+"culture": "Classic movies and cats.",
+"role": "The cat lady: “My cat chose the answers.”"
+},
+"Nicklig": {
+"age": "Born in the mid-1980s. Anchorman, The Martian (“science the SHIT out of this”), Hot Tub Time Machine and Wedding Crashers.",
+"job": "Engineer or lab scientist: The Martian quote and “Week 6 proved I suck at science.”",
+"salary": "About $90,000.",
+"home": "New England. A Patriots fan who hates Peyton Manning.",
+"football": "Patriots first; he calls Tom Brady the GOAT. Goes against the Chargers most.",
+"culture": "Will Ferrell movies and The Martian.",
+"role": "The Brady defender."
+},
+"Faranoosh": {
+"age": "Born in the late 1980s. Elf, Anchorman, Christmas Vacation and lots of internet videos.",
+"job": "Server or bartender; Atlantic City weekends and beignets.",
+"salary": "About $55,000.",
+"home": "Washington, DC area. A Redskins fan of Persian heritage, by her own joke.",
+"football": "Washington first (RG3 era). Goes against the Cowboys most.",
+"culture": "Will Ferrell movies and late-night comedy.",
+"role": "The 2012-13 wild card."
+},
+"Supreme": {
+"age": "Born in the early 1980s. Grateful Dead (“Scarlet Begonias”), Bill O'Reilly's “we'll do it live” and Eddie Would Go.",
+"job": "Lawyer or law student: “Fourth Amendment” and “I knew it was a crime, and I did it anyways.”",
+"salary": "About $90,000.",
+"home": "Miami area: South Beach and Jacory Harris (the University of Miami quarterback).",
+"football": "Vikings and Bears. Goes against Detroit most.",
+"culture": "The Grateful Dead and surf culture.",
+"role": "The 2009-10 original who went to Sean's wedding."
+},
+"Elizabeth": {
+"age": "Born in the late 1980s. Zoolander, Happy Gilmore, the honey badger video and Flight of the Conchords.",
+"job": "College student at Virginia Tech in 2010 (“I'm wasted at VA Tech!!”), likely a teacher now.",
+"salary": "About $60,000 today.",
+"home": "Virginia Tech, with a study abroad in Spain.",
+"football": "Saints and Broncos. Goes against the Raiders most.",
+"culture": "Viral videos and Adam Sandler movies.",
+"role": "The college kid in the 2010 pool."
+},
+"Andrew": {
+"age": "Born in the late 1980s. Has a 2-year-old son making his picks in 2013, and quotes The Hunger Games.",
+"job": "Software developer or gamer: a proud LARPer.",
+"salary": "About $75,000.",
+"home": "Somewhere between Denver and New Orleans (“N'awlins bound”).",
+"football": "Broncos fan; Denver is his best bet 12 times. Goes against the Patriots most.",
+"culture": "The Hunger Games and live-action role-playing.",
+"role": "The guy who teases Christian."
+},
+"Hannah Banana": {
+"age": "A preschooler's entries, typed by a parent: “WE HAVE TO DO FOOTBALL PICKS!” and Dug from Up.",
+"job": "Preschooler (and future pool champion).",
+"salary": "About $0, plus allowance.",
+"home": "Rhode Island family, with a trip to Aruba.",
+"football": "Picks the Falcons, Texans and Cowboys most, probably by mascot.",
+"culture": "Up, Bluey-era cartoons and the Hot Dog Dance.",
+"role": "The pool's youngest player."
+},
+"Tyler McBride": {
+"age": "Born in the late 1990s. CJ Stroud and Joe Burrow.",
+"job": "Recent graduate, maybe working in sales.",
+"salary": "About $55,000.",
+"home": "Houston: “let's go Texans!”",
+"football": "Texans, with CJ Stroud for MVP.",
+"culture": "NFL Twitter.",
+"role": "The Texans hype man."
+},
+"Rob Lee": {
+"age": "Born in the 1970s. Tony Dorsett and Andre Agassi references.",
+"job": "Probably construction or a trade: “fixin to win.”",
+"salary": "About $65,000.",
+"home": "Texas. “Dallas Is America's Team.”",
+"football": "Cowboys, Cowboys, Cowboys. Goes against the Vikings most.",
+"culture": "Cowboys history.",
+"role": "The 2009 trash talker."
+},
+"Todd": {
+"age": "Born in the early 1980s. Married, with a brother who's a Colts fan (“Sibling rivalry”).",
+"job": "Sales rep or HVAC tech. Canadian-American (“Canmerican”).",
+"salary": "About $75,000.",
+"home": "Denver or Canada. A Broncos fan with Canadian roots.",
+"football": "Broncos first. Goes against the Giants and Ravens most.",
+"culture": "Bathroom humor and Christmas Vacation.",
+"role": "The one-season wonder (2017), with a .536 picking record."
+},
+"Aaron": {
+"age": "Born in the late 1980s. Talladega Nights (“down in my plums”), Dennis the Menace and Tim Tebow.",
+"job": "College student in 2012, a Florida Gators fan, now maybe in sales.",
+"salary": "About $60,000 today.",
+"home": "Florida: “a GATOR.. CHOMP CHOMP CHOMP.”",
+"football": "No clear favorite; goes against the Eagles and Steelers.",
+"culture": "Will Ferrell and Big Red gum ads.",
+"role": "The rowdy one-season guest."
+},
+"Sherry": {
+"age": "Born in the 1960s. Gone with the Wind (“Frankly my dear”) and A Christmas Story's FRAGILE lamp.",
+"job": "Horse-racing fan, maybe in hospitality: “neck & neck at the 1/4 pole.”",
+"salary": "About $60,000.",
+"home": "Probably the mid-Atlantic.",
+"football": "Bengals and Texans; goes against Dallas and Detroit.",
+"culture": "Classic movies and A Christmas Story.",
+"role": "The bucket-list player (2015)."
+},
+"Mel": {
+"age": "Born in the 1990s. “This isn't the REAL football” and “Messi is the GOAT.”",
+"job": "Works in tech: “404 Error.”",
+"salary": "About $70,000.",
+"home": "Probably outside the U.S. or a soccer-first household.",
+"football": "New this season; leans toward the 49ers and Packers.",
+"culture": "Soccer, especially Messi.",
+"role": "The soccer fan who's “Still Having Fun.”"
+},
+"Jason K": {
+"age": "Born in the early 1980s. Anchorman, Arrested Development, Super Troopers and My Cousin Vinny.",
+"job": "Mechanic or engineer: “I Don't Know Too Many Monkeys Who Could Take Apart A Fuel Injector.”",
+"salary": "About $80,000.",
+"home": "Texas A&M fan (“BTHO miami”) who survived Hurricane Fiona.",
+"football": "No favorite; a hockey fan first (“Avs Repeat!!!”).",
+"culture": "Mitch Hedberg jokes and early-2000s comedies.",
+"role": "The hockey guy."
+},
+"Mommy & Riley": {
+"age": "A mom and her little daughter playing together in 2010.",
+"job": "Parent of a toddler: Play-Doh, sticky tape and “I no wanna.”",
+"salary": "Not enough clues.",
+"home": "A Dolphins household: “DolFan from day 1.”",
+"football": "Packers and Dolphins best bets, and a .586 record, the best in the pool that season.",
+"culture": "Play-Doh.",
+"role": "The surprise contender."
+},
+"Mark G": {
+"age": "Born in the late 1980s. Astros World Series, Chad Powers and Steve Miller (“Space cowboy”).",
+"job": "Engineer or analyst in Houston, with weekend trips to Nashville.",
+"salary": "About $90,000.",
+"home": "Houston: Astros fan and Texas A&M football watcher.",
+"football": "Titans and Chiefs; really an Astros fan.",
+"culture": "Baseball first.",
+"role": "The Astros fan in a football pool."
+},
+"Riley": {
+"age": "A kid in the early 2010s: “Can I do that pick thingy Daddy?” and her first dance class.",
+"job": "Elementary school student (and guitarist: a new Fender Mini Strat).",
+"salary": "Allowance.",
+"home": "Divine1's family; Dolphins fans.",
+"football": "Dolphins, like Dad.",
+"culture": "Dance class and guitar.",
+"role": "Divine1's co-pilot."
+}
+}
