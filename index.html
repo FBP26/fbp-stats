@@ -589,14 +589,15 @@
   #week-one-table tr.pg-out td:not(.pg-player) { opacity: .38; }
   #week-one-table tr.pg-out td.pg-player { color: var(--muted); }
   #week-one-table tr.pg-out td.pg-player::after { content: " · out"; font-size: 9px; color: var(--danger); }
-  #week-one-table th.pg-swing { box-shadow: inset 0 3px #ff9f1c; cursor: pointer; }
+  #week-one-table th.pg-swing { box-shadow: inset 0 3px #ff9f1c; }
+  #week-one-table th.pg-game-note { cursor: pointer; }
   .swing-note-popover { position: fixed; z-index: 1200; width: max-content; max-width: min(240px, calc(100vw - 20px)); padding: 5px 8px; border: 1px solid #ff9f1c; border-radius: 3px; background: #111b24; box-shadow: 0 4px 12px #0009; color: var(--text); font: 11px/1.35 Arial, sans-serif; white-space: pre-line; }
   .swing-note-popover small { display: block; margin-bottom: 2px; color: #ff9f1c; font-size: 10px; }
   #week-one-table th.pg-swing::before { content: "SWING"; display: block; font-size: 8px; letter-spacing: .5px; color: #ff9f1c; }
   /* Dec 19 (Jim): the what-it-takes line belongs to the highlighted row: same highlight, a dashed divider, grid-size text in gold. */
   #week-one-table .picks-grid tbody tr.website-row-selected:has(+ tr.pg-needs-row) td { box-shadow: inset 0 2px #54d6b2; border-bottom-color: transparent; }
   #week-one-table tr.pg-needs-row td { text-align: left; white-space: normal; padding: 3px 10px 5px; background-color: var(--panel); background-image: linear-gradient(#54d6b22b, #54d6b22b); box-shadow: inset 0 -2px #54d6b2; border-top: 1px dashed #54d6b288; color: var(--accent); font: 11px/1.4 Arial, sans-serif; }
-  #week-one-table tr.pg-needs-row .pg-needs-text { position: sticky; left: 10px; display: inline-block; white-space: normal; text-align: left; }
+  #week-one-table tr.pg-needs-row .pg-needs-text { display: block; white-space: normal; text-align: left; }
   #week-one-table tr.website-row-selected td.pg-week-name { white-space: normal !important; overflow: visible; text-overflow: clip; }
   #week-one-table td.pg-week-name { white-space: nowrap !important; overflow: hidden; text-overflow: ellipsis; max-width: 170px; }
   #week-one-table tr.website-row-selected td.pg-week-name { white-space: normal !important; }
@@ -2739,7 +2740,7 @@ function websiteWeekInsights(data) {
     const move = shift.reduce((total, value) => total + Math.abs(value), 0) / 2;
     const helpsFavorite = shift.indexOf(Math.max(...shift)), helpsUnderdog = shift.indexOf(Math.min(...shift));
     return { index, move, favorite: game.favorite, underdog: game.underdog, helpsFavorite: players[helpsFavorite]?.name, helpsUnderdog: players[helpsUnderdog]?.name };
-  }).filter(Boolean).sort((left, right) => right.move - left.move).slice(0, 3).filter(item => item.move > 0.001);
+  }).filter(Boolean).sort((left, right) => right.move - left.move).map((item, rank) => ({ ...item, top: rank < 3 && item.move > 0.001 }));
   const needs = {};
   players.forEach((player, playerIndex) => {
     const total = playerWin[playerIndex];
@@ -2763,7 +2764,7 @@ function websiteWeekInsights(data) {
       helps.push(lift >= 0 ? { winner: game.favorite, loser: game.underdog, lift } : { winner: game.underdog, loser: game.favorite, lift: -lift });
     });
     helps.sort((left, right) => right.lift - left.lift);
-    needs[player.name] = { must, bestBet: bestBetLift, helps: helps.slice(0, 3).filter(item => item.lift > 0.0005) };
+    needs[player.name] = { must, bestBet: bestBetLift, helps: helps.filter(item => item.lift > 0.0005) };
   });
   return { swing, needs, gamesLeft: games.length };
 }
@@ -2778,7 +2779,7 @@ function websiteNeedsText(need) {
   // Dec 19 (Jim): Best Bet first, then the teams that would raise their chances most (change in chance to win, like the trophy room's impact).
   const parts = [];
   if (need.bestBet) parts.push(`Best Bet ${team(need.bestBet.team)} ${percent(need.bestBet.lift)}`);
-  (need.helps || []).slice(0, need.bestBet ? 2 : 3).forEach(item => parts.push(`${team(item.winner)} ${percent(item.lift)}`));
+  (need.helps || []).forEach(item => parts.push(`${team(item.winner)} ${percent(item.lift)}`));
   return [first, parts.join(" · ")].filter(Boolean).join(" ");
 }
 // Dec 19 (Jim): once 3 or fewer games are left (after the 4 pm games), show the exact routes, like the Live page.
@@ -2814,14 +2815,14 @@ function websiteInsightsInWorker(data) {
 async function websiteLoadInsights(data) {
   const key = websiteProbabilitySignature(data, {});
   if (!websiteInsightsCache.has(key)) {
-    try { const stored = JSON.parse(localStorage.getItem("fbp-insights-cache-v3") || "null"); if (stored?.key === key) websiteInsightsCache.set(key, stored.insights); } catch {}
+    try { const stored = JSON.parse(localStorage.getItem("fbp-insights-cache-v4") || "null"); if (stored?.key === key) websiteInsightsCache.set(key, stored.insights); } catch {}
   }
   if (!websiteInsightsCache.has(key)) {
     try {
       const insights = await websiteInsightsInWorker(data);
       if (websiteInsightsCache.size > 20) websiteInsightsCache.clear();
       websiteInsightsCache.set(key, insights);
-      try { localStorage.setItem("fbp-insights-cache-v3", JSON.stringify({ key, insights })); } catch {}
+      try { localStorage.setItem("fbp-insights-cache-v4", JSON.stringify({ key, insights })); } catch {}
     } catch (error) { console.warn(`Swing games and paths are unavailable: ${error.message}`); return null; }
   }
   return websiteInsightsCache.get(key);
@@ -2831,12 +2832,13 @@ function websiteApplyInsights(insights) {
   const table = document.getElementById("week-one-table");
   if (!table) return;
   const headers = [...table.querySelectorAll("thead th.pg-game:not(.pg-week-name)")];
-  headers.forEach(header => { header.classList.remove("pg-swing"); header.removeAttribute("data-swing-note"); });
+  headers.forEach(header => { header.classList.remove("pg-swing", "pg-game-note"); header.removeAttribute("data-swing-note"); header.removeAttribute("data-swing-top"); });
   (insights?.swing || []).forEach(item => {
     const header = headers[item.index];
     if (!header) return;
-    header.classList.add("pg-swing");
-    header.dataset.swingNote = `${String(item.favorite).toUpperCase()} helps ${item.helpsFavorite} most.\n${String(item.underdog).toUpperCase()} helps ${item.helpsUnderdog} most.`;
+    header.classList.add("pg-game-note");
+    if (item.top) { header.classList.add("pg-swing"); header.dataset.swingTop = "1"; }
+    header.dataset.swingNote = `${String(item.favorite).toUpperCase()} helps ${item.helpsFavorite} most\n${String(item.underdog).toUpperCase()} helps ${item.helpsUnderdog} most`;
   });
   websiteShowNeedsRow();
 }
@@ -2851,17 +2853,17 @@ function websiteShowSwingNote(header) {
   popover.className = "swing-note-popover";
   popover.dataset.for = header.dataset.swingNote;
   popover.setAttribute("role", "dialog");
-  const note = document.createElement("small"), body = document.createElement("div");
-  note.textContent = "Changes everyone's chances most.";
+  const body = document.createElement("div");
   body.textContent = header.dataset.swingNote;
-  popover.append(note, body);
+  if (header.dataset.swingTop) { const note = document.createElement("small"); note.textContent = "Changes everyone's chances most"; popover.append(note); }
+  popover.append(body);
   document.body.appendChild(popover);
   const rect = header.getBoundingClientRect(), width = popover.offsetWidth;
   popover.style.left = `${Math.max(10, Math.min(innerWidth - width - 10, rect.left + rect.width / 2 - width / 2))}px`;
   popover.style.top = `${Math.max(10, Math.min(innerHeight - popover.offsetHeight - 10, rect.bottom + 8))}px`;
 }
 document.addEventListener("click", event => {
-  const header = event.target.closest?.("#week-one-table th.pg-swing");
+  const header = event.target.closest?.("#week-one-table th.pg-game-note");
   if (header && !header.classList.contains("pg-cover-trigger") && header.dataset.swingNote) { websiteShowSwingNote(header); return; }
   if (!event.target.closest?.("#swing-note-popover")) document.getElementById("swing-note-popover")?.remove();
 });
@@ -2882,7 +2884,7 @@ function websiteShowNeedsRow() {
   cell.colSpan = selected.cells.length;
   const text = document.createElement("div");
   text.className = "pg-needs-text";
-  text.style.maxWidth = `${Math.max(220, table.clientWidth - 24)}px`;
+
   text.textContent = need?.lateText || (need ? websiteNeedsText(need) : "Working out what it takes to win…");
   cell.appendChild(text);
   row.appendChild(cell);
