@@ -58,9 +58,13 @@
 <link rel="manifest" href="manifest.webmanifest?v=20260901-2" />
 <link rel="icon" href="icons/fbp-icon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" sizes="180x180" href="icons/fbp-apple-touch.png?v=20260901-2" />
-<link href="https://unpkg.com/tabulator-tables@5.6.0/dist/css/tabulator.min.css" rel="stylesheet">
-<link href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet">
-<link href="map.css?v=20260909-4" rel="stylesheet">
+<link rel="preconnect" href="https://fbp-api.fbp-api-worker.workers.dev" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<!-- Speed (Dec 19): table and map styles are only for other pages, so they no longer hold up the first screen. -->
+<link href="https://unpkg.com/tabulator-tables@5.6.0/dist/css/tabulator.min.css" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="map.css?v=20260909-4" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://unpkg.com/tabulator-tables@5.6.0/dist/css/tabulator.min.css" rel="stylesheet"><link href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet"><link href="map.css?v=20260909-4" rel="stylesheet"></noscript>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chartjs-chart-sankey@0.14.0/dist/chartjs-chart-sankey.min.js"></script>
 <script src="historical-ui.js?v=20260903-1"></script>
@@ -2565,23 +2569,126 @@ function websiteProbabilitySignature(data, forced = {}) {
   const forcedOutcomes = Object.entries(forced).sort(([left], [right]) => Number(left) - Number(right));
   return JSON.stringify([websiteScenarioMode, games, players, data.actualTiebreaker, forcedOutcomes]);
 }
+// Speed (Dec 19): the odds are remembered on this device (one entry, keyed by every pick and score),
+// worked out in a background worker so the page never freezes, and never calculated twice.
+const WEBSITE_ODDS_STORE_KEY = "fbp-odds-cache-v1";
+function websiteOddsFromPlain(plain) {
+  return Object.assign([...plain.values], { pathCounts: plain.pathCounts, representativeScenarioIndexes: plain.representativeScenarioIndexes, scenariosEvaluated: plain.scenariosEvaluated, scenariosTotal: plain.scenariosTotal });
+}
+function websiteOddsToPlain(probabilities) {
+  return { values: [...probabilities], pathCounts: probabilities.pathCounts, representativeScenarioIndexes: probabilities.representativeScenarioIndexes, scenariosEvaluated: probabilities.scenariosEvaluated, scenariosTotal: probabilities.scenariosTotal };
+}
+function websiteOddsStoreRead(key) {
+  try { const stored = JSON.parse(localStorage.getItem(WEBSITE_ODDS_STORE_KEY) || "null"); return stored && stored.key === key ? stored : null; } catch { return null; }
+}
+function websiteOddsStoreWrite(key, patch) {
+  try { const stored = websiteOddsStoreRead(key) || { key }; localStorage.setItem(WEBSITE_ODDS_STORE_KEY, JSON.stringify({ ...stored, ...patch, key })); } catch {}
+}
+function websiteSetCached(cache, key, value) {
+  if (!cache.has(key) && cache.size > 40) cache.clear();
+  cache.set(key, value);
+}
+function websiteRestoreStoredOdds(key) {
+  const stored = websiteOddsStoreRead(key);
+  if (!stored) return;
+  if (stored.probabilities && !websiteProbabilityCache.has(key)) websiteSetCached(websiteProbabilityCache, key, websiteOddsFromPlain(stored.probabilities));
+  if (stored.pathCounts && !websiteExactPathCache.has(key)) websiteSetCached(websiteExactPathCache, key, stored.pathCounts);
+}
+function websiteHasLiveGame(analysisData) {
+  return analysisData.games.some(game => ["LIVE", "IN", "IN_PROGRESS"].includes(websiteGameStatus(game)));
+}
 function websiteCachedConditionalProbabilities(data, forced = {}) {
   const key = websiteProbabilitySignature(data, forced);
+  const unforced = !Object.keys(forced).length;
+  if (!websiteProbabilityCache.has(key) && unforced) websiteRestoreStoredOdds(key);
   if (!websiteProbabilityCache.has(key)) {
-    if (websiteProbabilityCache.size > 40) websiteProbabilityCache.clear();
     const analysisData = websiteAnalysisData(data);
-    const hasLiveGame = analysisData.games.some(game => ["LIVE", "IN", "IN_PROGRESS"].includes(websiteGameStatus(game)));
-    websiteProbabilityCache.set(key, websiteConditionalProbabilities(analysisData, forced, hasLiveGame ? WEBSITE_LIVE_CALCULATION_LIMIT : WEBSITE_EXACT_CALCULATION_LIMIT));
+    const probabilities = websiteConditionalProbabilities(analysisData, forced, websiteHasLiveGame(analysisData) ? WEBSITE_LIVE_CALCULATION_LIMIT : WEBSITE_EXACT_CALCULATION_LIMIT);
+    websiteSetCached(websiteProbabilityCache, key, probabilities);
+    if (unforced) websiteOddsStoreWrite(key, { probabilities: websiteOddsToPlain(probabilities) });
   }
   return websiteProbabilityCache.get(key);
 }
 function websiteCachedExactPathCounts(data, forced = {}) {
   const key = websiteProbabilitySignature(data, forced);
+  const unforced = !Object.keys(forced).length;
+  if (!websiteExactPathCache.has(key) && unforced) websiteRestoreStoredOdds(key);
   if (!websiteExactPathCache.has(key)) {
-    if (websiteExactPathCache.size > 40) websiteExactPathCache.clear();
-    websiteExactPathCache.set(key, websiteConditionalProbabilities(websiteAnalysisData(data), forced, WEBSITE_EXACT_CALCULATION_LIMIT).pathCounts);
+    // When the odds already walked every scenario, their path counts are the exact counts: reuse them.
+    const probabilities = websiteProbabilityCache.get(key);
+    const pathCounts = probabilities && probabilities.scenariosEvaluated === probabilities.scenariosTotal
+      ? probabilities.pathCounts
+      : websiteConditionalProbabilities(websiteAnalysisData(data), forced, WEBSITE_EXACT_CALCULATION_LIMIT).pathCounts;
+    websiteSetCached(websiteExactPathCache, key, pathCounts);
+    if (unforced) websiteOddsStoreWrite(key, { pathCounts });
   }
   return websiteExactPathCache.get(key);
+}
+const WEBSITE_ODDS_WORKER_FUNCTIONS = [websiteGameStatus, websiteGameWinner, websiteNormalCdf, websiteGameOutcomeProbabilities, websiteAnalysisData, websiteScenarioOutcomes, websiteTiebreakDistribution, websiteScenarioShares, websiteSampleScenarioIndexes, websiteConditionalProbabilities, canonicalGameTeam, sameGameTeam, favoriteScore, underdogScore];
+let websiteOddsWorker = null, websiteOddsWorkerJob = 0;
+const websiteOddsWorkerJobs = new Map();
+function websiteOddsWorkerInstance() {
+  if (websiteOddsWorker !== null) return websiteOddsWorker;
+  try {
+    const constants = { WEBSITE_SIMULATION_LIMIT, WEBSITE_EXACT_CALCULATION_LIMIT, WEBSITE_TIEBREAK_MIN, WEBSITE_TIEBREAK_MAX, WEBSITE_TIEBREAK_MEAN, WEBSITE_TIEBREAK_DEVIATION };
+    const source = [
+      ...Object.entries(constants).map(([name, value]) => `const ${name} = ${JSON.stringify(value)};`),
+      'let websiteScenarioMode = "current";',
+      ...WEBSITE_ODDS_WORKER_FUNCTIONS.map(fn => fn.toString()),
+      `self.onmessage = event => {
+        const { id, data, limit, mode } = event.data;
+        websiteScenarioMode = mode;
+        try {
+          const probabilities = websiteConditionalProbabilities(websiteAnalysisData(data), {}, limit);
+          self.postMessage({ id, ok: true, plain: { values: [...probabilities], pathCounts: probabilities.pathCounts, representativeScenarioIndexes: probabilities.representativeScenarioIndexes, scenariosEvaluated: probabilities.scenariosEvaluated, scenariosTotal: probabilities.scenariosTotal } });
+        } catch (error) { self.postMessage({ id, ok: false, error: String(error && error.message || error) }); }
+      };`,
+    ].join("\n");
+    websiteOddsWorker = new Worker(URL.createObjectURL(new Blob([source], { type: "text/javascript" })));
+    websiteOddsWorker.onmessage = event => { const job = websiteOddsWorkerJobs.get(event.data.id); if (!job) return; websiteOddsWorkerJobs.delete(event.data.id); event.data.ok ? job.resolve(websiteOddsFromPlain(event.data.plain)) : job.reject(new Error(event.data.error)); };
+    websiteOddsWorker.onerror = event => { event.preventDefault?.(); websiteOddsWorkerJobs.forEach(job => job.reject(new Error("Odds worker stopped."))); websiteOddsWorkerJobs.clear(); websiteOddsWorker = false; };
+  } catch (error) {
+    websiteOddsWorker = false;
+  }
+  return websiteOddsWorker;
+}
+function websiteOddsInWorker(data, limit) {
+  const worker = websiteOddsWorkerInstance();
+  if (!worker) return Promise.reject(new Error("Background odds are not available in this browser."));
+  const id = ++websiteOddsWorkerJob;
+  const plainData = JSON.parse(JSON.stringify({ games: data.games, favorites: data.favorites, underdogs: data.underdogs, spreads: data.spreads, favoriteScores: data.favoriteScores, underdogScores: data.underdogScores, actualTiebreaker: data.actualTiebreaker, players: (data.players || []).map(player => ({ name: player.name, picks: player.picks, bestBet: player.bestBet, tiebreaker: player.tiebreaker })) }));
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => { if (websiteOddsWorkerJobs.delete(id)) reject(new Error("Background odds took too long.")); }, 45000);
+    websiteOddsWorkerJobs.set(id, { resolve: value => { clearTimeout(timer); resolve(value); }, reject: error => { clearTimeout(timer); reject(error); } });
+    worker.postMessage({ id, data: plainData, limit, mode: websiteScenarioMode });
+  });
+}
+// Fills the odds caches without blocking the page; websitePreparePlayers then reads them instantly.
+// Any problem falls back to the original on-page calculation, so the numbers are always the same model.
+async function websiteWarmOdds(data) {
+  const key = websiteProbabilitySignature(data, {});
+  websiteRestoreStoredOdds(key);
+  if (websiteProbabilityCache.has(key) && websiteExactPathCache.has(key)) return;
+  const analysisData = websiteAnalysisData(data);
+  try {
+    if (!websiteProbabilityCache.has(key)) {
+      const probabilities = await websiteOddsInWorker(data, websiteHasLiveGame(analysisData) ? WEBSITE_LIVE_CALCULATION_LIMIT : WEBSITE_EXACT_CALCULATION_LIMIT);
+      websiteSetCached(websiteProbabilityCache, key, probabilities);
+      websiteOddsStoreWrite(key, { probabilities: websiteOddsToPlain(probabilities) });
+    }
+    const probabilities = websiteProbabilityCache.get(key);
+    if (!websiteExactPathCache.has(key) && !(probabilities.scenariosEvaluated === probabilities.scenariosTotal)) {
+      const exact = await websiteOddsInWorker(data, WEBSITE_EXACT_CALCULATION_LIMIT);
+      websiteSetCached(websiteExactPathCache, key, exact.pathCounts);
+      websiteOddsStoreWrite(key, { pathCounts: exact.pathCounts });
+    }
+  } catch (error) {
+    console.warn(`Odds will be worked out on the page: ${error.message}`);
+  }
+}
+async function websitePreparePlayersAsync(data) {
+  await websiteWarmOdds(data);
+  websitePreparePlayers(data);
 }
 function websitePreparePlayers(data) {
   if (data.testMode) data.players.forEach(player => { player.name = String(player.name).replace(/\s+Test$/i, ""); });
@@ -3667,7 +3774,7 @@ async function loadConfirmationProbability(submission) {
     // always recompute locally with the exact client model instead of trusting that placeholder.
     const liveData = { ...data, games: (data.games || []).map(game => ({ ...game })), players: field.map(row => ({ ...row, picks: [...(row.picks || [])] })) };
     if (!player) liveData.players.push({ name: submission.name.trim(), weekName: submission.weekName, picks: submission.picks.map(pick => String(pick || "").toUpperCase()), bestBet: String(submission.bestBet || "").toUpperCase(), tiebreaker: submission.tiebreaker, wins: 0, losses: 0, total: 0, winPercent: "" });
-    websitePreparePlayers(liveData);
+    await websitePreparePlayersAsync(liveData);
     field = liveData.players;
     player = field.find(row => String(row.name).trim().toLowerCase() === normalizedName);
     if (!player) throw new Error("The live field calculation returned no probability.");
@@ -5028,7 +5135,7 @@ async function renderWebsiteWeekOne(currentWeekRequest = null, currentRaceReques
       decorateWebsiteWeekOneHeaders(data);
       await new Promise(resolve => setTimeout(resolve, 0));
     }
-    if (!data.playoff?.picksHidden) websitePreparePlayers(data);
+    if (!data.playoff?.picksHidden) { await websitePreparePlayersAsync(data); if (refreshGeneration !== websiteLiveRefreshGeneration) return; }
     if (!data.completedWeekArchive && !data.playoff) storeWebsiteRaceSnapshot(data);
     if (!data.completedWeekArchive) websiteWriteCurrentWeekCache(data);
     if (liveView) {

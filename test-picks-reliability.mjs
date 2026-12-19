@@ -12,7 +12,7 @@ assert.match(html, /matchMedia\("\(max-width: 760px\)"\)\.matches && !standalone
 assert.doesNotMatch(html, /id="website-install-help"/);
 assert.doesNotMatch(html, /websiteRefreshInstallHelp/);
 assert.match(html, /const WEBSITE_LIVE_CALCULATION_LIMIT = 512;/);
-assert.match(html, /hasLiveGame \? WEBSITE_LIVE_CALCULATION_LIMIT : WEBSITE_EXACT_CALCULATION_LIMIT/);
+assert.match(html, /[hH]asLiveGame(?:\(analysisData\))? \? WEBSITE_LIVE_CALCULATION_LIMIT : WEBSITE_EXACT_CALCULATION_LIMIT/);
 assert.match(html, /function websiteCachedExactPathCounts\(data, forced = \{\}\)/);
 assert.match(html, /player\.pathsToVictory = exactPathCounts\[index\];/);
 assert.match(html, /function websitePicksGameResult\(game\)/);
