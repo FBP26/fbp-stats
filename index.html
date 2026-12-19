@@ -6261,18 +6261,18 @@ function renderSeasonWeeksGrid(standings, weeks, playoffRows = {}) {
     rows.forEach(row => body.append(row));
   }));
 }
-// Dec 19 (Jim): players with fewer than 5 weeks played go in a small table under the big one.
-function websiteSplitShortSeasonRows(element, standings, minimumWeeks = 5) {
+// Dec 19 (Jim): players who missed more than 3 weeks (not eligible for the season title) go in a small table under the big one.
+function websiteSplitShortSeasonRows(element, standings) {
   const table = element?.querySelector("table");
   if (!table?.tBodies[0]) return;
   element.querySelector(".season-short-table")?.remove();
-  const weeksByName = new Map(standings.map(player => [String(player.name).trim(), player.weeks]));
-  const nameOf = row => [...row.cells].map(cell => cell.textContent.trim()).find(text => weeksByName.has(text));
-  const shortRows = [...table.tBodies[0].rows].filter(row => { const name = nameOf(row); return name && weeksByName.get(name) < minimumWeeks; });
+  const eligibleByName = new Map(standings.map(player => [String(player.name).trim(), Boolean(player.qualified)]));
+  const nameOf = row => [...row.cells].map(cell => cell.textContent.trim()).find(text => eligibleByName.has(text));
+  const shortRows = [...table.tBodies[0].rows].filter(row => { const name = nameOf(row); return name && !eligibleByName.get(name); });
   if (!shortRows.length) return;
   const wrap = document.createElement("div");
   wrap.className = "season-short-table";
-  wrap.innerHTML = `<p class="season-short-note">Fewer than ${minimumWeeks} weeks played</p>`;
+  wrap.innerHTML = '<p class="season-short-note">Missed more than 3 weeks (not eligible for the season title)</p>';
   const small = document.createElement("table");
   small.className = table.className;
   if (table.tHead) small.appendChild(table.tHead.cloneNode(true));
