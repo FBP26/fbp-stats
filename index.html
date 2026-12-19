@@ -2447,9 +2447,7 @@ function showWebsiteCoverTrend(data, index, header) {
   const popoverHeading = popover.querySelector("h4");
   popoverHeading.onclick = closeWebsiteCoverTrend;
   popoverHeading.onkeydown = event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); closeWebsiteCoverTrend(); } };
-  const rect = header.getBoundingClientRect(), width = Math.min(360, innerWidth - 20);
-  popover.style.left = `${Math.max(10, Math.min(innerWidth - width - 10, rect.left + rect.width / 2 - width / 2))}px`;
-  popover.style.top = `${Math.max(10, Math.min(innerHeight - popover.offsetHeight - 10, rect.bottom + 8))}px`;
+  websitePlacePopover(popover, header);
   const points = series.map((point, pointIndex) => ({ x: pointIndex, ...point }));
   const sideBackground = { id: "websiteCoverSides", beforeDatasetsDraw(chart) { const { ctx, chartArea, scales } = chart, middle = scales.y.getPixelForValue(0); ctx.save(); ctx.fillStyle = "#54d6b212"; ctx.fillRect(chartArea.left, chartArea.top, chartArea.right - chartArea.left, middle - chartArea.top); ctx.fillStyle = "#f5b94212"; ctx.fillRect(chartArea.left, middle, chartArea.right - chartArea.left, chartArea.bottom - middle); ctx.restore(); } };
   const timeLabel = value => { const point = points[Math.round(Number(value))]; return point ? new Date(point.timestamp).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) : ""; };
@@ -2878,6 +2876,19 @@ function websiteApplyInsights(insights) {
   });
   websiteShowNeedsRow();
 }
+// Dec 19 (Jim): places a fixed pop-up just below a header and keeps it on screen. The app zoom setting scales the page,
+// so screen positions are converted to page pixels using the measured scale (works with any zoom level or browser).
+function websitePlacePopover(popover, anchorElement) {
+  const scale = (popover.getBoundingClientRect().width / popover.offsetWidth) || 1;
+  const rect = anchorElement.getBoundingClientRect();
+  const width = popover.offsetWidth, height = popover.offsetHeight;
+  const viewWidth = innerWidth / scale, viewHeight = innerHeight / scale;
+  const left = (rect.left + rect.width / 2) / scale - width / 2;
+  let top = rect.bottom / scale + 6;
+  if (top + height > viewHeight - 8) top = rect.top / scale - height - 6;
+  popover.style.left = `${Math.max(8, Math.min(viewWidth - width - 8, left))}px`;
+  popover.style.top = `${Math.max(8, Math.min(viewHeight - height - 8, top))}px`;
+}
 // Dec 19 (Jim): tapping a SWING header explains it (games already underway keep their cover chart on tap).
 function websiteShowSwingNote(header) {
   const existing = document.getElementById("swing-note-popover");
@@ -2894,9 +2905,7 @@ function websiteShowSwingNote(header) {
   if (header.dataset.swingTop) { const note = document.createElement("small"); note.textContent = "Changes everyone's chances most"; popover.append(note); }
   popover.append(body);
   document.body.appendChild(popover);
-  const rect = header.getBoundingClientRect(), width = popover.offsetWidth;
-  popover.style.left = `${Math.max(10, Math.min(innerWidth - width - 10, rect.left + rect.width / 2 - width / 2))}px`;
-  popover.style.top = `${Math.max(10, Math.min(innerHeight - popover.offsetHeight - 10, rect.bottom + 8))}px`;
+  websitePlacePopover(popover, header);
 }
 document.addEventListener("click", event => {
   const header = event.target.closest?.("#week-one-table th.pg-game-note");
