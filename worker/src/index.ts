@@ -2762,7 +2762,7 @@ const weekNameNote = async (env: Env, week: JsonObject, name: string): Promise<{
     }
     const result = await response.json<{ content?: Array<{ type: string; text?: string }> }>();
     const note = cleanText((result.content || []).filter((part) => part.type === "text").map((part) => part.text || "").join(" "), 600);
-    if (!note) return { note: "", weekName: submission.week_name, source: "error" };
+    if (!note) return { note: "", weekName: submission.week_name, source: "error", detail: cleanText(`empty reply: ${JSON.stringify(result).slice(0, 160)}`, 200) };
     await env.DB.prepare(
       `INSERT INTO week_name_notes (submission_id, week_id, player_name, week_name, note, model, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)
        ON CONFLICT(submission_id) DO UPDATE SET week_name = excluded.week_name, note = excluded.note, model = excluded.model, created_at = excluded.created_at`,
@@ -2770,7 +2770,7 @@ const weekNameNote = async (env: Env, week: JsonObject, name: string): Promise<{
     return { note, weekName: submission.week_name, source: "new" };
   } catch (error) {
     console.warn("Week name note failed:", error);
-    return { note: "", weekName: submission.week_name, source: "error" };
+    return { note: "", weekName: submission.week_name, source: "error", detail: cleanText(String((error as Error)?.message || error), 200) };
   }
 };
 
