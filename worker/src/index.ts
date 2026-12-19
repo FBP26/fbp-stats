@@ -2713,7 +2713,7 @@ const storeRaceSnapshot = async (payload: JsonObject, env: Env): Promise<Respons
 // Dec 19 (Jim): a short note on what a player's week name means or references, written once per saved entry by
 // Claude (only when ANTHROPIC_API_KEY is set) and stored, so the confirmation page and email can show it.
 const WEEK_NAME_NOTE_MODEL = "claude-sonnet-5-5";
-const weekNameNote = async (env: Env, week: JsonObject, name: string): Promise<{ note: string; weekName: string; source: string }> => {
+const weekNameNote = async (env: Env, week: JsonObject, name: string): Promise<{ note: string; weekName: string; source: string; detail?: string }> => {
   await env.DB.prepare(
     `CREATE TABLE IF NOT EXISTS week_name_notes (
        submission_id INTEGER PRIMARY KEY, week_id INTEGER NOT NULL, player_name TEXT NOT NULL,
@@ -2753,7 +2753,13 @@ const weekNameNote = async (env: Env, week: JsonObject, name: string): Promise<{
       body: JSON.stringify({ model: WEEK_NAME_NOTE_MODEL, max_tokens: 220, messages: [{ role: "user", content: prompt }] }),
       signal: AbortSignal.timeout(15_000),
     });
-    if (!response.ok) { console.warn(`Week name note failed: ${response.status}`); return { note: "", weekName: submission.week_name, source: "error" }; }
+    if (!response.ok) {
+      // Only Anthropic's error type and message (never the key) so setup problems can be spotted from the site.
+      const failure = await response.json<{ error?: { type?: string; message?: string } }>().catch(() => ({}) as { error?: { type?: string; message?: string } });
+      const detail = cleanText(`${response.status} ${failure.error?.type || ""}: ${failure.error?.message || ""}`, 200);
+      console.warn(`Week name note failed: ${detail}`);
+      return { note: "", weekName: submission.week_name, source: "error", detail };
+    }
     const result = await response.json<{ content?: Array<{ type: string; text?: string }> }>();
     const note = cleanText((result.content || []).filter((part) => part.type === "text").map((part) => part.text || "").join(" "), 600);
     if (!note) return { note: "", weekName: submission.week_name, source: "error" };
