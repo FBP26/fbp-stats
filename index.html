@@ -600,8 +600,14 @@
   #week-one-table tr.pg-needs-row .pg-needs-text { position: sticky; left: 10px; display: inline-block; max-width: min(900px, calc(100vw - 60px)); white-space: normal; text-align: left; }
   #week-one-table tr.pg-needs-row td.pg-impact, #week-one-table tr.pg-needs-row td.pg-needs-label { text-align: center; padding: 2px 3px 4px; font-size: 10px; color: var(--muted); }
   #week-one-table tr.pg-needs-row td.pg-needs-label { text-align: left; color: var(--accent); white-space: nowrap; }
-  #week-one-table tr.pg-needs-row td.pg-impact.up { color: #69d49c; }
-  #week-one-table tr.pg-needs-row td.pg-impact.down { color: #ff7180; }
+  /* Dec 19 (Jim): solid chips so the numbers read clearly on phones in both themes. */
+  #week-one-table tr.pg-needs-row td.pg-impact span { display: inline-block; min-width: 38px; padding: 1px 3px; border-radius: 3px; font: bold 10px/1.3 Arial, sans-serif; color: var(--text); background: #2b3138; }
+  #week-one-table tr.pg-needs-row td.pg-impact.up span { background: #1e5c3a; color: #e4fff1; }
+  #week-one-table tr.pg-needs-row td.pg-impact.down span { background: #7a2430; color: #fff0f0; }
+  html[data-theme="light"] #week-one-table tr.pg-needs-row td.pg-impact span { background: #e6e9ec; color: #222; }
+  html[data-theme="light"] #week-one-table tr.pg-needs-row td.pg-impact.up span { background: #17683f; color: #ffffff; }
+  html[data-theme="light"] #week-one-table tr.pg-needs-row td.pg-impact.down span { background: #b3261e; color: #ffffff; }
+  html[data-theme="light"] #week-one-table tr.pg-needs-row td.pg-needs-label { color: #7a5a00; }
   #week-one-table tr.pg-needs-row:not(:last-child):has(+ tr.pg-needs-text-row) td { box-shadow: none; }
   #week-one-table tr.pg-needs-text-row td { border-top: 1px dashed #54d6b255; }
   #week-one-table tr.website-row-selected td.pg-week-name { white-space: normal !important; overflow: visible; text-overflow: clip; }
@@ -2922,7 +2928,9 @@ function websiteShowNeedsRow() {
     } else if (gameIndex >= 0 && gameIndex < gameHeaders.length && impacts && impacts[gameIndex] != null) {
       const value = impacts[gameIndex] * 100;
       cell.className = `pg-impact ${value > 0.05 ? "up" : value < -0.05 ? "down" : ""}`;
-      cell.textContent = `${value > 0 ? "+" : value < 0 ? "−" : ""}${Math.abs(value).toFixed(1)}%`;
+      const chip = document.createElement("span");
+      chip.textContent = `${value > 0 ? "+" : value < 0 ? "−" : ""}${Math.abs(value).toFixed(1)}%`;
+      cell.appendChild(chip);
     }
     row.appendChild(cell);
   });
