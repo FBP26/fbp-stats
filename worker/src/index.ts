@@ -2750,7 +2750,7 @@ const weekNameNote = async (env: Env, week: JsonObject, name: string): Promise<{
     const response = await fetch("https://api.anthropic.com/v1/messages", {
       method: "POST",
       headers: { "x-api-key": apiKey, "anthropic-version": "2023-06-01", "content-type": "application/json" },
-      body: JSON.stringify({ model: WEEK_NAME_NOTE_MODEL, max_tokens: 220, messages: [{ role: "user", content: prompt }] }),
+      body: JSON.stringify({ model: WEEK_NAME_NOTE_MODEL, max_tokens: 400, thinking: { type: "disabled" }, messages: [{ role: "user", content: prompt }] }),
       signal: AbortSignal.timeout(15_000),
     });
     if (!response.ok) {
