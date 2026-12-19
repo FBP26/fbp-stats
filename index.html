@@ -380,6 +380,29 @@
   .name-receipts { margin: 0; padding: 4px 10px 8px 24px; max-height: 260px; overflow: auto; font-size: 13px; line-height: 1.45; }
   .name-receipts li small { margin-left: 6px; color: var(--muted, #888); font-size: 11px; white-space: nowrap; }
   .name-guess > .name-proof { margin-top: 14px; }
+  .name-subhead { margin: 18px 0 8px; font: 700 12px Arial, sans-serif; color: var(--text); }
+  .name-subhead small { font-weight: 400; color: var(--muted, #888); margin-left: 6px; }
+  .name-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 8px; }
+  @media (max-width: 900px) { .name-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .name-tile { padding: 12px 14px; border: 1px solid var(--border); border-radius: 8px; background: color-mix(in srgb, var(--accent) 5%, transparent); min-width: 0; }
+  .name-tile span { display: block; font: 11px Arial, sans-serif; text-transform: uppercase; letter-spacing: .6px; color: var(--muted, #888); }
+  .name-tile strong { display: block; margin: 6px 0 4px; font-size: 17px; line-height: 1.3; overflow-wrap: anywhere; }
+  .name-tile small { display: block; font: 12px Arial, sans-serif; color: var(--muted, #888); }
+  .name-standouts-wrap { max-height: 420px; overflow: auto; border: 1px solid var(--border); border-radius: 8px; }
+  .name-standouts { width: 100%; border-collapse: collapse; font: 13px Arial, sans-serif; }
+  .name-standouts th { position: sticky; top: 0; background: var(--panel); text-align: left; padding: 8px 10px; font-size: 11px; text-transform: uppercase; color: var(--muted, #888); border-bottom: 1px solid var(--border); }
+  .name-standouts td { padding: 7px 10px; border-top: 1px solid var(--border); vertical-align: top; white-space: nowrap; }
+  .name-standouts td.nm { white-space: normal; width: 100%; }
+  .name-standouts td.tags { white-space: normal; min-width: 270px; }
+  .name-shout-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 0 28px; }
+  .name-shout-cols .name-subhead { margin-top: 10px; }
+  .name-tag { display: inline-block; margin: 0 4px 3px 0; padding: 2px 7px; border-radius: 10px; font-size: 11px; border: 1px solid var(--border); }
+  .name-tag.win { color: #f5c542; border-color: #f5c54266; }
+  .name-tag.paid { color: #5fc27e; border-color: #5fc27e66; }
+  .name-tag.best { color: #6fb4ff; border-color: #6fb4ff66; }
+  .name-tag.worst { color: #ef7b7b; border-color: #ef7b7b66; }
+  .name-tag.season { color: var(--muted, #aaa); }
+  .name-chips i { font-style: normal; font-size: 11px; color: var(--muted, #888); }
   .name-row-proof > summary { list-style: none; cursor: pointer; }
   .name-row-proof > summary::-webkit-details-marker { display: none; }
   .name-row-proof > summary strong::before { content: "▸ "; color: var(--muted, #888); font-size: 11px; }
@@ -7924,30 +7947,43 @@ function websiteWeekNameFun(rows, name) {
   const proofRow = (label, count, latest, hits) => `<details class="name-row-proof"><summary class="week-name-row"><strong>${label}</strong><span>${count}${latest ? `<small>${latest}</small>` : ""}</span></summary>${proofList(hits)}</details>`;
   const q = row => `“${esc(row.weekName.length > 110 ? `${row.weekName.slice(0, 110)}…` : row.weekName)}”`;
   const vs = rs => { const v = websiteNameWinPct(rs); return v == null || overall == null ? "" : `. They got ${pct(v)} of their picks right in ${rs.length === 1 ? "that week" : "those weeks"}, compared with ${pct(overall)} in all their weeks`; };
-  const resultsFacts = [
-    best ? fact("Best week behind a name", `${q(best.row)} went ${recordText(best.row)} (${pct(best.pct)})${Number(best.row.rank) ? `, finishing #${best.row.rank}` : ""}. ${when(best.row)}.`) : "",
-    worst ? fact("Roughest week behind a name", `${q(worst.row)} went ${recordText(worst.row)} (${pct(worst.pct)}). ${when(worst.row)}.`) : "",
-    fact("Names that won the week", wins.length ? `${wins.length} week ${wins.length === 1 ? "win" : "wins"}: ${wins.slice(-4).reverse().map(q).join(", ")}${wins.length > 4 ? ", and more" : ""}.` : "No week wins yet."),
-    fact("Names that got paid", money.length ? `${money.length} ${money.length === 1 ? "week" : "weeks"} in the money for $${moneyTotal.toLocaleString()} total. Biggest: ${q(money.slice().sort((a, b) => Number(b.moneyAward) - Number(a.moneyAward))[0])} ($${Number(money.slice().sort((a, b) => Number(b.moneyAward) - Number(a.moneyAward))[0].moneyAward).toLocaleString()}).` : "No paid weeks yet."),
-    short.length >= 5 && long.length >= 5 ? fact("Short names vs. long names", `Three words or fewer: ${pct(websiteNameWinPct(short))} picks over ${short.length} weeks. Eight or more: ${pct(websiteNameWinPct(long))} over ${long.length} weeks.`) : "",
-    questions.length >= 5 ? fact("When the name asks a question", `${questions.length} names have a question mark${vs(questions)}.`) : ""
-  ].join("");
   const styleFacts = [
     fact("Length", `${avgWords.toFixed(1)} words on average. Longest: ${q(longest)}. Shortest: ${q(shortest)}.`),
     fact("Punctuation and caps", `${questions.length} questions, ${bangs.length} exclamations, ${shouts.length} in ALL CAPS${emoji.length ? `, ${emoji.length} with emoji` : ""}${links.length ? `, ${links.length} ${links.length === 1 ? "link" : "links"}` : ""}.`),
-    selfNamed.length ? fact("Just went with their own name", `${selfNamed.length} ${selfNamed.length === 1 ? "week" : "weeks"}${vs(selfNamed)}.`) : "",
-    ""
+    short.length >= 5 && long.length >= 5 ? fact("Short names vs. long names", `Three words or fewer: ${pct(websiteNameWinPct(short))} of picks right over ${short.length} weeks. Eight or more: ${pct(websiteNameWinPct(long))} over ${long.length} weeks.`) : "",
+    questions.length >= 5 ? fact("When the name asks a question", `${questions.length} names have a question mark${vs(questions)}.`) : "",
+    selfNamed.length ? fact("Just went with their own name", `${selfNamed.length} ${selfNamed.length === 1 ? "week" : "weeks"}${vs(selfNamed)}.`) : ""
   ].join("");
-  const chips = favWords.length ? `<section><h4>Favorite words</h4><div class="name-chips">${favWords.map(([word, n]) => `<span>${esc(word)} <b>${n}</b></span>`).join("")}</div></section>` : "";
-  const teamSection = teams.length ? `<section><h4>NFL teams in the names</h4><div class="week-name-list">${teams.slice(0, 12).map(item => `${proofRow(esc(item.team), `${item.hits.length} ${item.hits.length === 1 ? "name" : "names"}`, q(item.hits[item.hits.length - 1]), item.hits)}`).join("")}</div></section>` : "";
-  const calloutSection = callouts.length || calledByList.length ? `<section><h4>Shout-outs</h4><div class="week-name-list">${callouts.slice(0, 10).map(item => proofRow(`Names ${esc(item.other)}`, `${item.hits.length}×`, q(item.hits[item.hits.length - 1]), item.hits)).join("")}${calledByList.slice(0, 10).map(([who, n, list]) => proofRow(`Named by ${esc(who)}`, `${n}×`, q(list[list.length - 1]), list)).join("")}</div>${calloutRows.length >= 5 ? `<p class="analysis-note">Weeks with a shout-out: ${calloutRows.length}${vs(calloutRows)}.</p>` : ""}</section>` : "";
-  const seasonSection = seasonBest.length ? `<section><h4>Each season's best-week name</h4><div class="week-name-list">${seasonBest.slice().reverse().map(item => `<div class="week-name-row"><strong>${esc(item.season)}</strong><span>${q(item.row)}<small>${when(item.row).split(" · ")[1]} · ${recordText(item.row)} · #${item.row.rank}</small></span></div>`).join("")}</div></section>` : "";
+  const chips = favWords.length ? `<div class="name-subhead">Favorite words</div><div class="name-chips">${favWords.map(([word, n]) => `<span>${esc(word)} <b>${n}</b></span>`).join("")}</div>` : "";
+  const holidayHtml = holidays.length ? `<div class="name-subhead">Holiday names</div><div class="name-topics">${holidays.map(item => `<details class="name-proof"><summary>${esc(item.label)} <b>${item.hits.length}</b></summary>${proofList(item.hits)}</details>`).join("")}</div>` : "";
+  const teamHtml = teams.length ? `<div class="name-subhead">NFL teams in the names</div><div class="name-topics">${teams.slice(0, 12).map(item => `<details class="name-proof"><summary>${esc(item.team)} <b>${item.hits.length}</b></summary>${proofList(item.hits)}</details>`).join("")}</div>` : "";
+  const nameCol = callouts.length ? `<div><div class="name-subhead">Who they name</div><div class="week-name-list">${callouts.slice(0, 10).map(item => proofRow(esc(item.other), `${item.hits.length}×`, q(item.hits[item.hits.length - 1]), item.hits)).join("")}</div></div>` : "";
+  const byCol = calledByList.length ? `<div><div class="name-subhead">Who names them</div><div class="week-name-list">${calledByList.slice(0, 10).map(([who, n, list]) => proofRow(esc(who), `${n}×`, q(list[list.length - 1]), list)).join("")}</div></div>` : "";
+  const calloutSection = nameCol || byCol ? `<section><h4>Shout-outs</h4><div class="name-shout-cols">${nameCol}${byCol}</div>${calloutRows.length >= 5 ? `<p class="analysis-note">Weeks with a shout-out: ${calloutRows.length}${vs(calloutRows)}.</p>` : ""}</section>` : "";
+  // Names on the scoreboard: best/roughest, week wins, paid weeks, each season's best and repeat names in one place.
+  const tagged = new Map(), tag = (row, label, cls) => { const item = tagged.get(row) || { row, tags: [] }; if (!item.tags.some(t => t[0] === label)) item.tags.push([label, cls]); tagged.set(row, item); };
+  if (best) tag(best.row, "Best week", "best");
+  if (worst) tag(worst.row, "Roughest week", "worst");
+  wins.forEach(row => tag(row, "Won the week", "win"));
+  money.forEach(row => tag(row, `Paid $${Number(row.moneyAward).toLocaleString()}`, "paid"));
+  seasonBest.forEach(item => tag(item.row, "Season's best", "season"));
+  const standout = [...tagged.values()].sort((x, y) => String(y.row.season).localeCompare(String(x.row.season)) || Number(y.row.weekOrder || 0) - Number(x.row.weekOrder || 0));
+  const usage = new Map(); rows.forEach(row => { const k = row.weekName.toLowerCase(); const u = usage.get(k) || { name: row.weekName, n: 0, wins: 0 }; u.n += 1; if (Number(row.rank) === 1) u.wins += 1; usage.set(k, u); });
+  const repeats = [...usage.values()].filter(u => u.n > 1).sort((x, y) => y.n - x.n || y.wins - x.wins || x.name.localeCompare(y.name)).slice(0, 12);
+  const tile = (label, big, sub) => `<div class="name-tile"><span>${label}</span><strong>${big}</strong>${sub ? `<small>${sub}</small>` : ""}</div>`;
+  const tiles = [
+    best ? tile("Best week behind a name", q(best.row), `${recordText(best.row)} (${pct(best.pct)})${Number(best.row.rank) ? ` · #${best.row.rank}` : ""} · ${when(best.row)}`) : "",
+    worst ? tile("Roughest week behind a name", q(worst.row), `${recordText(worst.row)} (${pct(worst.pct)}) · ${when(worst.row)}`) : "",
+    tile("Week wins", String(wins.length), wins.length ? `Latest: ${q(wins[wins.length - 1])}` : "None yet"),
+    tile("Paid weeks", money.length ? `$${moneyTotal.toLocaleString()}` : "$0", money.length ? `${money.length} ${money.length === 1 ? "week" : "weeks"} in the money` : "No paid weeks yet")
+  ].join("");
+  const finish = row => Number(row.rank) ? `#${row.rank}` : "–";
+  const standoutTable = standout.length ? `<div class="name-standouts-wrap"><table class="name-standouts"><thead><tr><th>Season</th><th>Week</th><th>Name</th><th>Record</th><th>Finish</th><th></th></tr></thead><tbody>${standout.map(({ row, tags }) => `<tr><td>${esc(row.season)}</td><td>${/^\d+$/.test(String(row.week)) ? row.week : esc(String(row.week))}</td><td class="nm">${esc(row.weekName)}</td><td>${recordText(row)}</td><td>${finish(row)}</td><td class="tags">${tags.map(([label, cls]) => `<span class="name-tag ${cls}">${label}</span>`).join("")}</td></tr>`).join("")}</tbody></table></div>` : "";
+  const repeatHtml = repeats.length ? `<div class="name-subhead">Names used more than once</div><div class="name-chips">${repeats.map(u => `<span>${esc(u.name.length > 60 ? u.name.slice(0, 60) + "…" : u.name)} <b>${u.n}×</b>${u.wins ? ` <i>${u.wins} ${u.wins === 1 ? "win" : "wins"}</i>` : ""}</span>`).join("")}</div>` : "";
   return `<div class="week-name-profile name-fun">
-    <section><h4>Names and results</h4><div class="week-name-facts">${resultsFacts}</div></section>
-    <section><h4>Naming style</h4><div class="week-name-facts">${styleFacts}</div></section>
-    ${holidays.length ? `<section><h4>Holiday names</h4><div class="name-topics">${holidays.map(item => `<details class="name-proof"><summary>${esc(item.label)} <b>${item.hits.length}</b></summary>${proofList(item.hits)}</details>`).join("")}</div></section>` : ""}
-    <div class="week-name-columns">${calloutSection}${teamSection}</div>
-    ${chips}${seasonSection}</div>`;
+    <section><h4>How they name</h4><div class="week-name-facts">${styleFacts}</div>${chips}${teamHtml}${holidayHtml}</section>
+    ${calloutSection}
+    <section class="name-scoreboard"><h4>Names on the scoreboard</h4><div class="name-tiles">${tiles}</div>${standout.length ? `<div class="name-subhead">Standout names <small>week wins, paid weeks, each season's best, and the best and roughest weeks</small></div>${standoutTable}` : ""}${repeatHtml}</section></div>`;
 }
 // Playful guesses about each player (age, job, salary...), written from their week names and pick habits. data/name_profiles.json
 let websiteNameProfilesPromise = null;
@@ -8009,7 +8045,7 @@ function renderProfileWeekNames(name, playerId, hostId = "names-week-name-analys
   const notableHtml = notableNames.map(item => `<div class="week-name-row"><strong>${websiteEscapeHtml(item.display)}</strong><span>${item.uses} ${item.uses === 1 ? "use" : "uses"}${item.wins.length ? ` · ${item.wins.length} ${item.wins.length === 1 ? "win" : "wins"}` : ""}</span></div>`).join("");
   const notableSection = notableNames.length ? `<section><h4>Notable names</h4><div class="week-name-list">${notableHtml}</div></section>` : "";
   const historySection = `<section id="${historyId}" class="week-name-history"><h4>All-time week names</h4><div class="explorer-controls"><label>Search week names<input type="search" data-name-history-search placeholder="Search names"></label></div><p class="analysis-note">Every saved week name. Sort any column; click a Record for picks and Best Bet, or a ranked finish for the standings.</p><div data-name-history-table></div></section>`;
-  host.innerHTML = `<div class="week-name-summary"><div>${metricValue(analysisRows.length)}<span>Name entries</span></div><div>${metricValue(names.size)}<span>Different known names</span></div><div>${metricValue(repeatValue)}<span>${websiteEscapeHtml(repeatMetric[1])}</span></div><div>${metricValue(avgWords.toFixed(1))}<span>Words per name</span></div></div><section class="name-guess" data-name-guess></section>${websiteWeekNameFun(analysisRows, name)}${notableSection ? `<div class="week-name-columns single">${notableSection}</div>` : ""}${historySection}`;
+  host.innerHTML = `<div class="week-name-summary"><div>${metricValue(analysisRows.length)}<span>Name entries</span></div><div>${metricValue(names.size)}<span>Different known names</span></div><div>${metricValue(repeatValue)}<span>${websiteEscapeHtml(repeatMetric[1])}</span></div><div>${metricValue(avgWords.toFixed(1))}<span>Words per name</span></div></div><section class="name-guess" data-name-guess></section>${websiteWeekNameFun(analysisRows, name)}${historySection}`;
   websiteFillNameGuess(host, name, analysisRows);
   const historyHost = host.querySelector("[data-name-history-table]"), search = host.querySelector("[data-name-history-search]");
   const historyColumns = [{ label: "Season", key: "season", value: row => row.season }, { label: "Week", key: "week", value: row => Number(row.weekOrder || 0) }, { label: "Week name", key: "name", value: row => row.weekName }, { label: "Record", key: "record", value: row => Number(row.displayWins || 0) - Number(row.displayLosses || 0) }, { label: "Rank", key: "rank", value: row => Number(row.rank || 999) }, { label: "Money", key: "money", value: row => Number(row.moneyAward || 0) }];
