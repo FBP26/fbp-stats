@@ -2865,11 +2865,23 @@ function websiteLateNeeds(data) {
     analysis.contenders.forEach(contender => {
       if (!contender.paths?.length) return;
       // Dec 19 (Jim): short form, e.g. "Needs DET + NE, tiebreak 527 or under"
+      // Dec 20 (Jim): leave out games that don't change this player's result, e.g. "Needs DET" instead of "Needs DET + NE · or 1 other way".
+      const routeKey = (path, games) => games.map(({ index }) => path.outcomes[index]).join("|") + (path.low != null || path.high != null ? `|${path.low}-${path.high}` : "");
+      const outcomesFor = index => [...new Set(analysis.contenders.flatMap(other => (other.paths || []).map(path => path.outcomes[index])))];
+      let games = [...analysis.scenarios.variable];
+      for (const candidate of [...games]) {
+        const others = games.filter(item => item !== candidate);
+        const options = outcomesFor(candidate.index);
+        const groups = new Map();
+        contender.paths.forEach(path => { const k = routeKey(path, others); if (!groups.has(k)) groups.set(k, new Set()); groups.get(k).add(path.outcomes[candidate.index]); });
+        if (options.length > 1 && [...groups.values()].every(set => options.every(option => set.has(option)))) games = others;
+      }
       const best = websiteBestPath(contender.paths);
-      const teams = analysis.scenarios.variable.map(({ game, index }) => label(game, best.outcomes[index]));
-      const routes = new Set(contender.paths.map(path => analysis.scenarios.variable.map(({ index }) => path.outcomes[index]).join("|"))).size;
+      const teams = games.map(({ game, index }) => label(game, best.outcomes[index]));
+      const routes = new Set(contender.paths.map(path => routeKey(path, games))).size;
       const tiebreak = best.low != null && best.high != null ? `, tiebreak ${range(best.low, best.high)}` : "";
-      notes[contender.player.name] = `Needs ${teams.join(" + ")}${tiebreak}${routes > 1 ? ` · or ${routes - 1} other way${routes > 2 ? "s" : ""}` : ""}`;
+      if (!teams.length && !tiebreak) return;
+      notes[contender.player.name] = `Needs ${teams.length ? teams.join(" + ") : ""}${teams.length ? tiebreak : tiebreak.replace(/^, /, "")}${routes > 1 ? ` · or ${routes - 1} other way${routes > 2 ? "s" : ""}` : ""}`;
     });
     websiteLateNeedsCache.set(key, notes);
   }
