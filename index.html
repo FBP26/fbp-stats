@@ -604,7 +604,7 @@
   #week-one-table tr.pg-needs-row td { text-align: left; white-space: normal; padding: 3px 10px 5px; background-color: var(--panel); background-image: linear-gradient(#54d6b22b, #54d6b22b); box-shadow: inset 0 -2px #54d6b2; border-top: 1px dashed #54d6b288; color: var(--accent); font: 11px/1.4 Arial, sans-serif; }
   #week-one-table tr.pg-needs-row .pg-needs-text { position: sticky; left: 10px; display: inline-block; max-width: min(900px, calc(100vw - 60px)); white-space: normal; text-align: left; }
   #week-one-table tr.pg-needs-row td.pg-impact, #week-one-table tr.pg-needs-row td.pg-needs-label { text-align: center; padding: 2px 3px 4px; font-size: 10px; color: var(--muted); }
-  #week-one-table tr.pg-needs-row td.pg-needs-label { text-align: left; color: var(--accent); white-space: nowrap; }
+  #week-one-table tr.pg-needs-row td.pg-needs-label { text-align: left; color: var(--accent); white-space: normal; line-height: 1.3; }
   /* Dec 19 (Jim): solid chips so the numbers read clearly on phones in both themes. */
   #week-one-table tr.pg-needs-row td.pg-impact span { display: inline-block; min-width: 38px; padding: 1px 3px; border-radius: 3px; font: bold 10px/1.3 Arial, sans-serif; color: var(--text); background: #2b3138; }
   #week-one-table tr.pg-needs-row td.pg-impact.up span { background: #1e5c3a; color: #e4fff1; }
@@ -3040,6 +3040,8 @@ function websiteShowNeedsRow() {
   let late = null;
   try { late = websiteCurrentWeekData ? websiteLateNeeds(websiteCurrentWeekData) : null; } catch (error) { console.warn(error.message); }
   const need = websiteCurrentInsights?.needs?.[name];
+  // Dec 20 (Jim): one row only. Late in the week the exact routes ("Needs DET") go in this row's label instead of a second line.
+  const lateText = late ? (late[name] || "") : "";
   const remainingImpacts = websiteCurrentInsights?.impacts?.[name], finishedImpacts = websiteCurrentHistory?.impacts?.[name];
   const finishedCount = websiteCurrentWeekData ? websiteFinishedOrder(websiteCurrentWeekData).length : 0;
   const impacts = remainingImpacts && (finishedImpacts || !finishedCount) ? remainingImpacts.map((value, index) => finishedImpacts?.[index] ?? value) : null;
@@ -3054,7 +3056,7 @@ function websiteShowNeedsRow() {
     const gameIndex = firstGameColumn >= 0 ? column - firstGameColumn : -1;
     if (selectedCell.classList.contains("pg-week-name")) {
       cell.className = "pg-needs-label";
-      cell.textContent = !impacts ? "Working it out…" : need?.out ? "No winning paths left" : need?.won ? "Won the week" : need?.must?.length ? `Needs ${need.must.map(item => String(item.winner).toUpperCase()).join(", ")}` : "How much each game matters";
+      cell.textContent = !impacts ? "Working it out…" : need?.out ? "No winning paths left" : need?.won ? "Won the week" : lateText ? lateText : need?.must?.length ? `Needs ${need.must.map(item => String(item.winner).toUpperCase()).join(", ")}` : "How much each game matters";
     } else if (gameIndex >= 0 && gameIndex < gameHeaders.length && impacts && impacts[gameIndex] != null) {
       // Dec 19 (Jim): each game's share of everything that has moved or can still move this player's chance, past games included (adds to 100%).
       const raw = impacts[gameIndex], share = impactTotal ? Math.abs(raw) * 100 / impactTotal : 0;
@@ -3067,20 +3069,6 @@ function websiteShowNeedsRow() {
   });
   selected.after(row);
   websiteQueueGridEdges();
-  // Once 3 or fewer games are left, the exact routes (like the Live page) go on a line below.
-  const lateText = late ? (late[name] || "") : "";
-  if (lateText) {
-    const textRow = document.createElement("tr");
-    textRow.className = "pg-needs-row pg-needs-text-row";
-    const cell = document.createElement("td");
-    cell.colSpan = selected.cells.length;
-    const text = document.createElement("div");
-    text.className = "pg-needs-text";
-    text.textContent = lateText;
-    cell.appendChild(text);
-    textRow.appendChild(cell);
-    row.after(textRow);
-  }
 }
 function websiteOddsReady(data) {
   const key = websiteProbabilitySignature(data, {});
