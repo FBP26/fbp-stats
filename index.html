@@ -3051,11 +3051,15 @@ function websiteShowNeedsRow() {
   // Row of impacts lined up under each pick.
   const row = document.createElement("tr");
   row.className = "pg-needs-row";
+  // Dec 20 (Jim): the label spans the week name plus the W, L, Win%, Prob and Paths columns (nothing goes under those), so it doesn't stretch the grid.
+  let labelEnd = -1;
   [...selected.cells].forEach((selectedCell, column) => {
+    if (column <= labelEnd) return;
     const cell = document.createElement("td");
     const gameIndex = firstGameColumn >= 0 ? column - firstGameColumn : -1;
     if (selectedCell.classList.contains("pg-week-name")) {
       cell.className = "pg-needs-label";
+      if (firstGameColumn > column + 1) { cell.colSpan = firstGameColumn - column; labelEnd = firstGameColumn - 1; }
       cell.textContent = !impacts ? "Working it out…" : need?.out ? "No winning paths left" : need?.won ? "Won the week" : lateText ? lateText : need?.must?.length ? `Needs ${need.must.map(item => String(item.winner).toUpperCase()).join(", ")}` : "How much each game matters";
     } else if (gameIndex >= 0 && gameIndex < gameHeaders.length && impacts && impacts[gameIndex] != null) {
       // Dec 19 (Jim): each game's share of everything that has moved or can still move this player's chance, past games included (adds to 100%).
