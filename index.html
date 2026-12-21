@@ -3043,6 +3043,9 @@ function websiteShowNeedsRow() {
   const need = websiteCurrentInsights?.needs?.[name];
   // Dec 20 (Jim): one row only. Late in the week the exact routes ("Needs DET") go in this row's label instead of a second line.
   const lateText = late ? (late[name] || "") : "";
+  // Dec 21 (Jim): a player who has locked up the week (100% with games still to play) gets a clinched label, not "How much each game matters".
+  const playerData = (websiteCurrentWeekData?.players || []).find(player => player.name === name);
+  const clinched = !need?.won && parseFloat(String(playerData?.winProbability ?? "").replace("%", "")) >= 99.995;
   const remainingImpacts = websiteCurrentInsights?.impacts?.[name], finishedImpacts = websiteCurrentHistory?.impacts?.[name];
   const finishedCount = websiteCurrentWeekData ? websiteFinishedOrder(websiteCurrentWeekData).length : 0;
   const impacts = remainingImpacts && (finishedImpacts || !finishedCount) ? remainingImpacts.map((value, index) => finishedImpacts?.[index] ?? value) : null;
@@ -3061,7 +3064,7 @@ function websiteShowNeedsRow() {
     if (selectedCell.classList.contains("pg-week-name")) {
       cell.className = "pg-needs-label";
       if (firstGameColumn > column + 1) { cell.colSpan = firstGameColumn - column; labelEnd = firstGameColumn - 1; }
-      cell.textContent = !impacts ? "Working it out…" : need?.out ? "No winning paths left" : need?.won ? "Won the week" : lateText ? lateText : need?.must?.length ? `Needs ${need.must.map(item => String(item.winner).toUpperCase()).join(", ")}` : "How much each game matters";
+      cell.textContent = !impacts ? "Working it out…" : need?.out ? "No winning paths left" : need?.won ? "Won the week" : clinched ? "Clinched the week · no game left can change it" : lateText ? lateText : need?.must?.length ? `Needs ${need.must.map(item => String(item.winner).toUpperCase()).join(", ")}` : "How much each game matters";
     } else if (gameIndex >= 0 && gameIndex < gameHeaders.length && impacts && impacts[gameIndex] != null) {
       // Dec 19 (Jim): each game's share of everything that has moved or can still move this player's chance, past games included (adds to 100%).
       const raw = impacts[gameIndex], share = impactTotal ? Math.abs(raw) * 100 / impactTotal : 0;
