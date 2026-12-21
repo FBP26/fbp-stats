@@ -578,7 +578,8 @@
   #week-one-table .picks-grid tbody tr:nth-child(even) td { background-image: linear-gradient(#ffffff05, #ffffff05); }
   #week-one-table .picks-grid tbody tr:hover td { background-image: linear-gradient(#54d6b212, #54d6b212); }
   #week-one-table .picks-grid tbody tr.website-row-selected td { background-image: linear-gradient(#54d6b22b, #54d6b22b); box-shadow: inset 0 2px #54d6b2, inset 0 -2px #54d6b2; }
-  #week-one-table .picks-grid .pg-player { position: sticky; left: 0; z-index: 2; width: 96px; min-width: 96px; max-width: 96px; overflow: hidden; text-overflow: ellipsis; }
+  /* Dec 20 (Jim): no "· out" tag (rows stay dimmed); the player column fits the longest name. */
+  #week-one-table .picks-grid .pg-player { position: sticky; left: 0; z-index: 2; width: 1%; min-width: 0; white-space: nowrap; }
   #week-one-table .picks-grid .pg-week-name { width: 147px; min-width: 147px; max-width: 147px; }
   #week-one-table .picks-grid thead .pg-player { z-index: 3; }
   /* Dec 19 (Jim): the header row stays put while scrolling the grid; Pool picks row; one-line week names on phones. */
@@ -595,7 +596,6 @@
   #week-one-table td.pg-tb-cell small.pg-tb-diff.closest { color: #111; background: var(--accent); padding: 0 3px; border-radius: 2px; font-weight: bold; }
   #week-one-table tr.pg-out td:not(.pg-player) { opacity: .38; }
   #week-one-table tr.pg-out td.pg-player { color: var(--muted); }
-  #week-one-table tr.pg-out td.pg-player::after { content: " · out"; font-size: 9px; color: var(--danger); }
   #week-one-table th.pg-game-note { cursor: pointer; }
   .swing-note-popover { position: fixed; z-index: 1200; width: max-content; max-width: min(240px, calc(100vw - 20px)); padding: 5px 8px; border: 1px solid #ff9f1c; border-radius: 3px; background: #111b24; box-shadow: 0 4px 12px #0009; color: var(--text); font: 11px/1.35 Arial, sans-serif; white-space: pre-line; }
   .swing-note-popover small { display: block; margin-bottom: 2px; color: #ff9f1c; font-size: 10px; }
