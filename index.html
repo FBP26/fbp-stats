@@ -5537,6 +5537,12 @@ function storeWebsiteRaceSnapshot(data) {
     }),
   }).catch(error => console.warn(`Race snapshot could not be stored: ${error.message}`));
 }
+let websiteLastGridSignature = "";
+function websiteGridSignature(data) {
+  const games = (data.games || []).map(game => { const copy = { ...game }; delete copy.sourceUpdatedAt; return copy; });
+  const players = (data.players || []).map(player => [player.name, player.weekName, player.picks, player.bestBet, player.tiebreaker, player.wins, player.losses, player.winProbability, player.pathsToVictory, player.tiebreakDifference]);
+  return JSON.stringify([data.season, data.week, data.actualTiebreaker, games, players]);
+}
 async function renderWebsiteWeekOne(currentWeekRequest = null, currentRaceRequest = null, refreshGeneration = ++websiteLiveRefreshGeneration) {
   const liveView = document.getElementById("view-live-analysis")?.classList.contains("active");
   const weekTable = document.getElementById("week-one-table");
@@ -5587,8 +5593,20 @@ async function renderWebsiteWeekOne(currentWeekRequest = null, currentRaceReques
         websiteSetPageRefreshStatus("fresh", websiteRaceCheckpointStatus || (allGamesFinal ? "Final standings are ready." : "Standings are ready; live updates resume when the next game begins."));
       }
     } else {
-      renderWebsiteWeekOneGrid(data, "Week X");
-      decorateWebsiteWeekOneHeaders(data);
+      // Dec 20 (Jim): the minute refresh used to rebuild the whole grid even when nothing changed, and the tapped row, game notes and
+      // Pool picks row came back a moment later, so the page jumped. Now it redraws only when a score, clock or pick changed, puts those
+      // back in the same frame, and updates "Last refreshed" every time.
+      const signature = websiteGridSignature(data);
+      if (signature !== websiteLastGridSignature || !document.querySelector("#week-one-table .picks-grid")) {
+        const pageY = scrollY;
+        renderWebsiteWeekOneGrid(data, "Week X");
+        decorateWebsiteWeekOneHeaders(data);
+        if (websiteCurrentInsights) websiteApplyInsights(websiteCurrentInsights);
+        websiteStickGridEdges();
+        if (Math.abs(scrollY - pageY) > 1) scrollTo(scrollX, pageY);
+        websiteLastGridSignature = signature;
+      }
+      websiteSetPageRefreshStatus("fresh");
     }
     // Speed: history loads when someone opens a history page (see the #nav click handler), not on every visit.
     raceRequest?.then(async raceSnapshots => {
