@@ -51,7 +51,8 @@ assert.deepEqual(cached.impacts, history.impacts, 'Remembered states give the sa
 assert.equal(context.websiteNeedsText({ out: true }), 'No winning paths left this week.');
 assert.match(context.websiteNeedsText({ must: [{ winner: 'det' }], bestBet: { team: 'DET', lift: 0.095 }, helps: [] }), /^Needs DET\. Best Bet DET \+9\.5%$/);
 
-assert.match(html, /notes\[contender\.player\.name\] = `Needs \$\{teams\.join\(" \+ "\)\}\$\{tiebreak\}/, 'Late-week routes use the short "Needs X + Y, tiebreak N" form');
+assert.match(html, /notes\[contender\.player\.name\] = `Needs \$\{teams\.length \? teams\.join\(" \+ "\)/, 'Late-week routes use the short "Needs X + Y, tiebreak N" form');
+assert.match(html, /leave out games that don't change this player's result/, 'Games that do not matter to a player are left out of the needs line');
 assert.doesNotMatch(html, /title="Best Bet"/, 'No Best Bet pop-up on outlined picks');
 assert.doesNotMatch(html, /pg-pool-cell" title=/, 'No pop-ups on Pool picks cells');
 console.log('Current week odds, swing games, per-pick impact (finished and remaining), and wording checks passed.');
