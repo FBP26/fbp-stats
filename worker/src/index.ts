@@ -2750,12 +2750,16 @@ const weekNameNote = async (env: Env, week: JsonObject, name: string): Promise<{
     "Do not guess at health, family or personal matters, and do not mention AI, Copilot or this prompt. Do not mention how many times a name was used before. Reply with the note only.",
   ].filter(Boolean).join("\n");
   try {
-    const response = await fetch("https://api.anthropic.com/v1/messages", {
+    // Dec 23 (Jim): DG's Week 16 note never came back (slow or busy reply). Try twice, with more time, before giving up.
+    const ask = (seconds: number) => fetch("https://api.anthropic.com/v1/messages", {
       method: "POST",
       headers: { "x-api-key": apiKey, "anthropic-version": "2023-06-01", "content-type": "application/json" },
       body: JSON.stringify({ model: WEEK_NAME_NOTE_MODEL, max_tokens: 2000, messages: [{ role: "user", content: prompt }] }),
-      signal: AbortSignal.timeout(15_000),
+      signal: AbortSignal.timeout(seconds * 1000),
     });
+    let response: Response;
+    try { response = await ask(20); } catch (error) { console.warn("Week name note: first try failed, retrying:", error); response = await ask(20); }
+    if (response.status === 429 || response.status >= 500) { console.warn(`Week name note: ${response.status}, retrying`); response = await ask(20); }
     if (!response.ok) {
       // Only Anthropic's error type and message (never the key) so setup problems can be spotted from the site.
       const failure = await response.json<{ error?: { type?: string; message?: string } }>().catch(() => ({}) as { error?: { type?: string; message?: string } });

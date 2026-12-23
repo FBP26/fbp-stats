@@ -4515,7 +4515,7 @@ async function renderConfirmationWeekName(submission) {
     if (!note && WEBSITE_SUBMISSIONS_ENDPOINT && submission.mode !== "test") {
       try {
         const params = new URLSearchParams({ action: "week-name-note", season: String(submission.season), week: String(submission.week), phase: String(submission.phase || "REGULAR_SEASON"), name: String(submission.name || "").trim() });
-        const reply = await fetch(`${WEBSITE_SUBMISSIONS_ENDPOINT}?${params}`, { cache: "no-store", signal: AbortSignal.timeout(18000) }).then(response => response.json());
+        const reply = await fetch(`${WEBSITE_SUBMISSIONS_ENDPOINT}?${params}`, { cache: "no-store", signal: AbortSignal.timeout(50000) }).then(response => response.json());   // Dec 23: the server may retry once, so allow it time
         if (reply?.ok && reply.note && String(reply.weekName || "").trim() === weekName) note = String(reply.note);
       } catch (error) { console.warn("Week name note from the pool server is unavailable:", error.message); }
     }
