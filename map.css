@@ -609,3 +609,12 @@
     gap: 4px;
   }
 }
+
+/* Dec 25 (Jim): details pop-up when a dot is clicked */
+.leaflet-popup.fbp-map-popup .leaflet-popup-content-wrapper { background: #11161bf2; color: #f3f1e8; border: 1px solid #4a4f56; border-radius: 6px; box-shadow: 0 6px 18px #000a; }
+.leaflet-popup.fbp-map-popup .leaflet-popup-tip { background: #11161bf2; }
+.leaflet-popup.fbp-map-popup .leaflet-popup-content { margin: 10px 12px; font: 12px Arial, sans-serif; }
+.leaflet-popup.fbp-map-popup .fbp-map-popup-body { max-height: min(340px, 55vh); overflow: auto; }
+.leaflet-popup.fbp-map-popup .fbp-map-popup-body h3 { margin: 2px 0 6px; font-size: 15px; }
+.leaflet-popup.fbp-map-popup .fbp-map-popup-body p { margin: 4px 0; }
+.leaflet-popup.fbp-map-popup a.leaflet-popup-close-button { color: #f3f1e8; }

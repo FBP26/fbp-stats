@@ -400,6 +400,16 @@ function fbpMapRenderVisitorReport(rows) {
   }));
 }
 
+function fbpMapOpenDetailPopup(market) {
+  const detail = document.getElementById("fbp-map-detail");
+  if (!fbpMap || !detail || !detail.innerHTML.trim()) return;
+  const content = document.createElement("div");
+  content.className = "fbp-map-popup-body";
+  content.innerHTML = detail.innerHTML;
+  L.popup({ className: "fbp-map-popup", maxWidth: 320, minWidth: 240, autoPanPadding: [16, 16], closeButton: true })
+    .setLatLng([market.lat, market.lng]).setContent(content).openOn(fbpMap);
+}
+
 function fbpMapRender() {
   if (!fbpMap || !fbpMapMarkers) return;
   const season = document.getElementById("fbp-map-season").value;
@@ -429,7 +439,8 @@ function fbpMapRender() {
     const marker = L.circleMarker([market.lat, market.lng], { radius, color: "#f3f1e8", weight: fbpMapSelectedTeam === key ? 3 : 1, fillColor: fbpMapColor(value, minimum, maximum), fillOpacity: .9 });
     const markerTitle = row.kind === "visitor" ? [row.city, row.region, row.country].filter(Boolean).join(", ") : row.kind === "venue" ? row.names.at(-1) || row.venueId : row.team;
     marker.bindTooltip(fbpMapTooltip(row, metric, totalViews), { className: "fbp-map-tooltip", direction: "top", opacity: 1, sticky: true });
-    marker.on("click", () => { fbpMapSelectedTeam = key; fbpMapRender(); fbpMapRenderDetail(row, metric); });
+    // Dec 25 (Jim): clicking a dot also opens its details right at the dot (on phones the details panel sits below the map).
+    marker.on("click", () => { fbpMapSelectedTeam = key; fbpMapRender(); fbpMapRenderDetail(row, metric); fbpMapOpenDetailPopup(market); });
     marker.addTo(fbpMapMarkers);
     const markerElement = marker.getElement();
     markerElement?.setAttribute("tabindex", "0");
