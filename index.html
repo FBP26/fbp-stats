@@ -730,9 +730,9 @@
   .lead-change span, .live-superlative span { color: var(--muted); }
   .live-superlatives { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-top: 10px; }
   .live-superlative { min-width: 0; padding: 9px; border-left: 3px solid var(--accent-2); background: #121920; font: 11px/1.4 Arial, sans-serif; }
-  .outcome-game { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 5px; align-items: center; padding: 7px 0; border-top: 1px solid var(--border); }
+  .outcome-game { display: grid; grid-template-columns: minmax(min-content, 1fr) auto minmax(min-content, 1fr);   /* Dec 27 (Jim): team names never cut off ("D…") */ gap: 5px; align-items: center; padding: 7px 0; border-top: 1px solid var(--border); }
   .outcome-game:first-child { border-top: 0; }
-  .outcome-team, .outcome-reset { min-height: 32px; border: 1px solid var(--border); border-radius: 4px; background: #121920; color: var(--text); padding: 5px 4px; font: 700 11px Arial, sans-serif; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .outcome-team, .outcome-reset { min-height: 32px; border: 1px solid var(--border); border-radius: 4px; background: #121920; color: var(--text); padding: 5px 4px; font: 700 11px Arial, sans-serif; cursor: pointer; white-space: nowrap; min-width: min-content; }
   .outcome-team.selected { border-color: var(--accent); background: #4a3c10; color: #fff1b8; }
   .outcome-spread { display: flex; align-items: center; justify-content: center; min-width: 32px; padding: 5px 6px; color: var(--muted); font: 10px Arial, sans-serif; white-space: nowrap; }
   button.outcome-spread { border: 1px solid var(--border); border-radius: 4px; background: #121920; cursor: pointer; }
