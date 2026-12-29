@@ -1,7 +1,7 @@
 // Payout grid (formerly the Google Sheet "payout" tab) and its ledger, stored in D1.
 // Balances use the Sheet's convention: "100" = player owes $100, "+520" = pool owes the player $520, "even" = 0.
 // In cents: positive = player owes, negative = player has a credit.
-import { scoreWeekWithoutProbabilities, type PlayerCard, type ScoringGame } from "./scoring";
+import { atsOutcome, scoreWeekWithoutProbabilities, type PlayerCard, type ScoringGame } from "./scoring.ts";
 
 export const PAYOUT_COLUMNS = 20; // Sheet columns B..U (weeks 1-18, Playoffs, Balance)
 export const REGULAR_ENTRY_CENTS = 1000;
@@ -478,11 +478,15 @@ export const rankArchive = (archive: WeekArchive): RankedPlayer[] => {
     bestBet: String(submission.bestBet || "").toUpperCase(),
     tiebreaker: Number(submission.tiebreaker),
   })).filter((card) => card.name);
+  // Pool rule (FAQ, and the site's history build): a pushed Best Bet counts as one loss. Weekly winners go by wins, so
+  // this only changes records and the season win %.
+  const pushedTeams = new Set(games.filter((game) => atsOutcome(game) === "push").flatMap((game) => [game.favorite, game.underdog]));
+  const bestBets = new Map(cards.map((card) => [card.name, card.bestBet]));
   return scoreWeekWithoutProbabilities(cards, games, Number(archive.actualTiebreaker)).map((player) => ({
     name: player.name,
     weekName: player.weekName,
     wins: player.wins,
-    losses: player.losses,
+    losses: player.losses + (pushedTeams.has(bestBets.get(player.name) || "") ? 1 : 0),
     tiebreaker: player.tiebreaker,
     tiebreakDifference: player.tiebreakDifference ?? Number.POSITIVE_INFINITY,
   })).sort((left, right) => right.wins - left.wins || left.tiebreakDifference - right.tiebreakDifference || left.name.localeCompare(right.name));
@@ -654,7 +658,35 @@ export const winnerBreakdownSentences = (item: WinnerBreakdown, week: number): s
   return [first, second];
 };
 
-export const buildWinnerEmail = (report: SettlementReport, siteUrl: string, actualTiebreaker: number) => {
+// Owner request (Dec 2026): where the winner stood in the season standings before this week and where they stand now.
+// Same rules as the season championship: win %, then wins; missing more than 3 weeks = not eligible. Equal records tie.
+export const winnerStandingLines = (archives: WeekArchive[], week: number, winners: string[]): string[] => {
+  const ordinal = (rank: number): string => `${rank}${rank % 100 >= 11 && rank % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][rank % 10] || "th"}`;
+  const describe = (list: WeekArchive[], name: string): string => {
+    const { standings } = seasonChampionStandings(list);
+    const row = standings.find((item) => normalizeName(item.name) === normalizeName(name));
+    if (!row) return "";
+    const record = `(${row.wins}-${row.losses}, ${(row.winPct * 100).toFixed(1)}%)`;
+    if (!row.qualified) return `not eligible for the season title, missed more than 3 weeks ${record}`;
+    const qualified = standings.filter((item) => item.qualified);
+    const same = (item: ChampionStanding) => item.winPct === row.winPct && item.wins === row.wins;
+    const place = ordinal(qualified.findIndex(same) + 1);
+    return `${qualified.filter(same).length > 1 ? `tied for ${place}` : place} of ${qualified.length} ${record}`;
+  };
+  const before = archives.filter((archive) => Number(archive.week) < week);
+  const now = archives.filter((archive) => Number(archive.week) <= week);
+  return winners.flatMap((name) => {
+    const owner = winners.length > 1 ? `${name}'s season` : "Season";
+    const previous = before.length ? describe(before, name) : "";
+    const current = describe(now, name);
+    return [
+      ...(previous ? [`${owner} standing before Week ${week}: ${previous}`] : []),
+      ...(current ? [`${owner} standing now: ${current}`] : []),
+    ];
+  });
+};
+
+export const buildWinnerEmail = (report: SettlementReport, siteUrl: string, actualTiebreaker: number, standingLines: string[] = []) => {
   const names = report.winners.map((winner) => winner.name);
   const label = names.length > 1 ? names.join(" and ") : names[0];
   const leader = report.winners[0];
@@ -678,7 +710,7 @@ export const buildWinnerEmail = (report: SettlementReport, siteUrl: string, actu
     }),
   ];
   const greeting = names.length > 1 ? `Congratulations!!!\nYou shared Week ${report.week}.` : `Congratulations!!!\nYou won Week ${report.week}.`;
-  const share = [greeting, ...(weekName ? [`Week name: ${weekName}`] : []), "", `Your Week ${report.week} winner page:`, recapUrl, "", ...payout, "", "Congrats again", "Good luck the rest of the way", "Jim"].join("\n");
+  const share = [greeting, ...(weekName ? [`Week name: ${weekName}`] : []), "", `Your Week ${report.week} winner page:`, recapUrl, "", ...(standingLines.length ? [...standingLines, ""] : []), ...payout, "", "Congrats again", "Good luck the rest of the way", "Jim"].join("\n");
   const top = report.ranked.slice(0, 5).map((player, position) => `${position + 1}. ${player.name} ${player.wins}-${player.losses} (tiebreak ${player.tiebreaker}, off by ${player.tiebreakDifference})`);
   const body = [
     `${label} won Week ${report.week} at ${record}.`,

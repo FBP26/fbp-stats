@@ -5,7 +5,7 @@ import { leaderPushSummary, maskNotificationDestination, normalizeNotificationDe
 import { sendWebPush, type PushSubscriptionRecord } from "./web-push";
 import { handleAdmin } from "./admin";
 import { PLAYOFF_ROUNDS, periodLabel, playoffRound, playoffStandings, playoffWinners, type PlayoffRoundInput } from "./playoffs";
-import { balanceCents, balanceIndex, buildChampionEmail, buildPlayoffWinnerEmail, buildWinnerEmail, chargePlayoffEntries, settlePlayoffPrize, settleSeasonChampion, loadSeasonRows, money, normalizeName, publicSheetRows, rankArchive, settleFinalizedWeek, type WeekArchive } from "./payouts";
+import { balanceCents, balanceIndex, buildChampionEmail, buildPlayoffWinnerEmail, buildWinnerEmail, winnerStandingLines, chargePlayoffEntries, settlePlayoffPrize, settleSeasonChampion, loadSeasonRows, money, normalizeName, publicSheetRows, rankArchive, settleFinalizedWeek, type WeekArchive } from "./payouts";
 
 interface Env {
   DB: D1Database;
@@ -1513,7 +1513,18 @@ const syncFinalizedPayouts = async (env: Env): Promise<boolean> => {
       const report = await settleFinalizedWeek(env.DB, archive);
       if (report.addedPlayers.length) await recordOpsEvent(env, "warn", "payouts", `Week ${row.week}: added ${report.addedPlayers.join(", ")} to the payout grid automatically.`);
       if (!row.winner_email_sent_at) {
-        const email = buildWinnerEmail(report, env.PUBLIC_SITE_URL || "https://fbp26.github.io/fbp-stats/", Number(archive.actualTiebreaker));
+        // The standings lines are a nice-to-have: if they can't be worked out, the winner email still goes out.
+        let standingLines: string[] = [];
+        try {
+          const played = await env.DB.prepare(
+            `SELECT a.payload_json FROM weeks w JOIN completed_week_archives a ON a.week_id = w.id
+             WHERE w.season = ? AND w.week <= ? AND w.phase = 'REGULAR_SEASON' AND w.status = 'finalized' ORDER BY w.week`,
+          ).bind(row.season, row.week).all<{ payload_json: string }>();
+          standingLines = winnerStandingLines((played.results || []).map((item) => JSON.parse(item.payload_json) as WeekArchive), Number(row.week), report.winners.map((winner) => winner.name));
+        } catch (error) {
+          console.warn(`Week ${row.week} winner standings unavailable:`, error);
+        }
+        const email = buildWinnerEmail(report, env.PUBLIC_SITE_URL || "https://fbp26.github.io/fbp-stats/", Number(archive.actualTiebreaker), standingLines);
         if (await sendOwnerOperationalEmail(env, email.subject, email.body, email.htmlBody)) {
           await env.DB.prepare("UPDATE payout_settlements SET winner_email_sent_at = CURRENT_TIMESTAMP WHERE season = ? AND week = ?").bind(row.season, row.week).run();
         } else {
