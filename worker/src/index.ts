@@ -2501,10 +2501,9 @@ const submitCard = async (payload: JsonObject, env: Env): Promise<Response> => {
       .bind(week.id, player.id, await sha256(issuedEditKey)));
   }
   await env.DB.batch(statements);
-  const submissionKey = `admin-submission:${week.id}:${player.id}:${submittedAt}`;
-  await sendAdministratorPushOnce(env, priorSubmission ? "adminPickReplaced" : "adminPickSubmitted", submissionKey,
-    `${player.canonical_name} - ${priorSubmission ? "Picks Replaced" : "Picks Submitted"}`,
-    priorSubmission ? `${player.canonical_name} replaced their picks.` : `${player.canonical_name} picks submitted.`, Number(week.id));
+  // First-time submissions send no phone alert: the picks email covers them (Jim, Dec 29).
+  if (priorSubmission) await sendAdministratorPushOnce(env, "adminPickReplaced", `admin-submission:${week.id}:${player.id}:${submittedAt}`,
+    `${player.canonical_name} - Picks Replaced`, `${player.canonical_name} replaced their picks.`, Number(week.id));
   if (!priorPlayer) await sendAdministratorPushOnce(env, "adminNewPlayer", `admin-new-player:${player.id}`, "New player joined", `${player.canonical_name} submitted their first FBP picks.`, Number(week.id));
   if (Number.isFinite(firstKickoff) && Date.parse(submittedAt) > firstKickoff) await sendAdministratorPushOnce(env, "adminLateSubmission", `admin-late-submission:${week.id}:${player.id}:${submittedAt}`, `Late picks - Week ${weekNumber}`, `${player.canonical_name} submitted picks after the first kickoff.`, Number(week.id));
   const savedSubmission = await env.DB.prepare(
