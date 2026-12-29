@@ -20,6 +20,7 @@ export interface SeasonStanding {
   rank: number;
   wins: number;
   losses: number;
+  qualified?: boolean;
 }
 
 export interface LeaderPushScoreChange {
@@ -187,8 +188,10 @@ export const seasonRankMovementSummary = (
   after: SeasonStanding | null,
 ): string => {
   if (!after) return "Season standings were unavailable for this result.";
-  const record = `${after.wins}-${after.losses}`;
-  if (!before) return `${after.name} enters the standings in ${ordinal(after.rank)} place (${record}).`;
+  const decisions = after.wins + after.losses;
+  const record = `${after.wins}-${after.losses}${decisions ? `, ${((after.wins / decisions) * 100).toFixed(1)}%` : ""}`;
+  if (after.qualified === false) return `${after.name} is ${record} for the season. Not eligible for the season title (missed more than 3 weeks).`;
+  if (!before || before.qualified === false) return `${after.name} enters the standings in ${ordinal(after.rank)} place (${record}).`;
   if (after.rank < before.rank) return `${after.name} jumps from ${ordinal(before.rank)} to ${ordinal(after.rank)} place in the standings (${record}).`;
   if (after.rank > before.rank) return `${after.name} drops from ${ordinal(before.rank)} place to ${ordinal(after.rank)} place in the standings (${record}).`;
   return `${after.name} holds ${ordinal(after.rank)} place in the standings (${record}).`;

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { buildWinnerEmail, rankArchive, winnerStandingLines, type SettlementReport, type WeekArchive } from "../src/payouts.ts";
+import { buildWinnerEmail, rankArchive, seasonPlaces, winnerStandingLines, type SettlementReport, type WeekArchive } from "../src/payouts.ts";
 
 // Each week has one game (PIT covers); right = 1-0, wrong = 0-1 (no Best Bet).
 const week = (number: number, right: string[], wrong: string[]): WeekArchive => ({
@@ -42,4 +42,10 @@ test("a pushed Best Bet counts as one loss", () => {
   Object.assign(archive.games[0], { favoriteScore: 23, underdogScore: 20 });
   archive.submissions[0].bestBet = "PIT";
   assert.deepEqual(rankArchive(archive).map((row) => [row.wins, row.losses]), [[0, 1]]);
+});
+
+test("season places go by win %, not total wins", () => {
+  // Ann: 3 of 4 (one week missed is fine); Bob: 3 of 5. Same wins, better win % is ahead.
+  const archives = [week(1, ["Ann", "Bob"], []), week(2, ["Ann", "Bob"], []), week(3, ["Ann", "Bob"], []), week(4, [], ["Ann", "Bob"]), week(5, [], ["Bob"])];
+  assert.deepEqual(seasonPlaces(archives).map((row) => [row.rank, row.name, row.wins, row.losses]), [[1, "Ann", 3, 1], [2, "Bob", 3, 2]]);
 });

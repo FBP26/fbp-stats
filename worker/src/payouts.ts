@@ -775,6 +775,13 @@ export const seasonChampionStandings = (archives: WeekArchive[]): { seasonWeeks:
   return { seasonWeeks, standings };
 };
 
+/** Season places by win % (then wins), the way the website ranks them; equal records share a place. */
+export const seasonPlaces = (archives: WeekArchive[]): (ChampionStanding & { rank: number })[] => {
+  const { standings } = seasonChampionStandings(archives);
+  const same = (a: ChampionStanding, b: ChampionStanding) => a.qualified === b.qualified && a.winPct === b.winPct && a.wins === b.wins;
+  return standings.map((row) => ({ ...row, rank: standings.findIndex((other) => same(other, row)) + 1 }));
+};
+
 export const settleSeasonChampion = async (db: D1Database, season: number, archives: WeekArchive[]): Promise<ChampionReport> => {
   const { seasonWeeks, standings } = seasonChampionStandings(archives);
   if (seasonWeeks < 18 || new Set(archives.map((archive) => Number(archive.week))).size < 18) throw new Error("The season champion is paid only after all 18 weeks are final.");

@@ -71,11 +71,15 @@ test("weekly result is eligible only after finalization", () => {
 test("weekly result rank movement uses the completed season record", () => {
   assert.equal(
     seasonRankMovementSummary({ name: "Mel", rank: 8, wins: 27, losses: 28 }, { name: "Mel", rank: 16, wins: 34, losses: 37 }),
-    "Mel drops from 8th place to 16th place in the standings (34-37).",
+    "Mel drops from 8th place to 16th place in the standings (34-37, 47.9%).",
   );
   assert.equal(
     seasonRankMovementSummary({ name: "Mel", rank: 19, wins: 27, losses: 28 }, { name: "Mel", rank: 12, wins: 34, losses: 37 }),
-    "Mel jumps from 19th to 12th place in the standings (34-37).",
+    "Mel jumps from 19th to 12th place in the standings (34-37, 47.9%).",
+  );
+  assert.equal(
+    seasonRankMovementSummary(null, { name: "Mel", rank: 30, wins: 6, losses: 4, qualified: false }),
+    "Mel is 6-4, 60.0% for the season. Not eligible for the season title (missed more than 3 weeks).",
   );
 });
 

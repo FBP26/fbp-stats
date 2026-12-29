@@ -5,7 +5,7 @@ import { leaderPushSummary, maskNotificationDestination, normalizeNotificationDe
 import { sendWebPush, type PushSubscriptionRecord } from "./web-push";
 import { handleAdmin } from "./admin";
 import { PLAYOFF_ROUNDS, periodLabel, playoffRound, playoffStandings, playoffWinners, type PlayoffRoundInput } from "./playoffs";
-import { balanceCents, balanceIndex, buildChampionEmail, buildPlayoffWinnerEmail, buildWinnerEmail, winnerStandingLines, chargePlayoffEntries, settlePlayoffPrize, settleSeasonChampion, loadSeasonRows, money, normalizeName, publicSheetRows, rankArchive, settleFinalizedWeek, type WeekArchive } from "./payouts";
+import { balanceCents, balanceIndex, buildChampionEmail, buildPlayoffWinnerEmail, buildWinnerEmail, winnerStandingLines, chargePlayoffEntries, settlePlayoffPrize, settleSeasonChampion, seasonPlaces, loadSeasonRows, money, normalizeName, publicSheetRows, settleFinalizedWeek, type WeekArchive } from "./payouts";
 
 interface Env {
   DB: D1Database;
@@ -2168,6 +2168,7 @@ const weeklyResultSummary = (players: JsonObject[], followedName: string, season
     : `${winner?.name || "The leader"} won the week at ${winnerRecord}.`;
   const before = seasonStandings?.before.find((standing) => normalizeName(standing.name) === normalizeName(followedName)) || null;
   const after = seasonStandings?.after.find((standing) => normalizeName(standing.name) === normalizeName(followedName)) || null;
+  if (seasonStandings && !seasonStandings.after.length) return headline;
   return `${headline}\n${seasonRankMovementSummary(before, after)}`;
 };
 
@@ -2175,6 +2176,8 @@ const scoreArchivedSeason = async (
   db: D1Database,
   week: Record<string, unknown>,
 ): Promise<{ before: SeasonStanding[]; after: SeasonStanding[] }> => {
+  // Playoff rounds don't change the regular-season standings.
+  if (String(week.phase) === "PLAYOFFS") return { before: [], after: [] };
   const archives = await db.prepare(
     `SELECT w.week, a.payload_json
      FROM completed_week_archives a
@@ -2182,34 +2185,10 @@ const scoreArchivedSeason = async (
      WHERE w.season = ? AND w.phase = 'REGULAR_SEASON' AND w.week <= ?
      ORDER BY w.week`,
   ).bind(week.season, week.week).all<{ week: number; payload_json: string }>();
-  const before = new Map<string, { name: string; wins: number; losses: number }>();
-  const after = new Map<string, { name: string; wins: number; losses: number }>();
-  const addScores = (target: Map<string, { name: string; wins: number; losses: number }>, payload: JsonObject): void => {
-    // rankArchive keeps one card per player (latest resubmission) and normalizes team codes,
-    // so duplicate submissions in an archive cannot inflate a season record.
-    rankArchive(payload as unknown as WeekArchive).forEach((player) => {
-      const key = normalizeName(player.name);
-      if (!key) return;
-      const record = target.get(key) || { name: player.name, wins: 0, losses: 0 };
-      record.wins += player.wins;
-      record.losses += player.losses;
-      target.set(key, record);
-    });
-  };
-  const rank = (records: Map<string, { name: string; wins: number; losses: number }>): SeasonStanding[] =>
-    [...records.values()]
-      .sort((left, right) => right.wins - left.wins || left.losses - right.losses || left.name.localeCompare(right.name))
-      .map((record, index) => ({ ...record, rank: index + 1 }));
-  for (const archive of archives.results) {
-    const payload = JSON.parse(archive.payload_json) as JsonObject;
-    if (Number(archive.week) === Number(week.week)) {
-      before.forEach((record, key) => after.set(key, { ...record }));
-      addScores(after, payload);
-    } else {
-      addScores(before, payload);
-    }
-  }
-  return { before: rank(before), after: rank(after) };
+  // Dec 29 (Jim): ranked by win %, like the website and the season title (it used to go by total wins).
+  const weeks = archives.results.map((archive) => ({ week: Number(archive.week), archive: JSON.parse(archive.payload_json) as WeekArchive }));
+  const places = (list: typeof weeks): SeasonStanding[] => (list.length ? seasonPlaces(list.map((item) => item.archive)) : []);
+  return { before: places(weeks.filter((item) => item.week < Number(week.week))), after: places(weeks) };
 };
 
 const picksReadySummary = (games: JsonObject[], weekNumber: unknown): string => {
