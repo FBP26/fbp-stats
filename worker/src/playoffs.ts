@@ -78,7 +78,7 @@ export const playoffStandings = (rounds: PlayoffRoundInput[], extraNames: string
         const units = card.bestBet && card.bestBet === card.picks[index] ? 2 : 1;
         if (!decided(game)) { player.remaining += units; return; }
         const outcome = atsOutcome(game);
-        if (outcome === "push") return;
+        if (outcome === "push") { losses += units - 1; return; } // a pushed Best Bet counts as one loss
         const winner = outcome === "favorite" ? game.favorite : game.underdog;
         if (card.picks[index] === winner) wins += units; else losses += units;
       });

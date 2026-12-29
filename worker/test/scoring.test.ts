@@ -27,7 +27,7 @@ test("ATS outcome subtracts the favorite spread and preserves pushes", () => {
   assert.equal(atsOutcome(game({ favoriteScore: 21 })), "underdog");
 });
 
-test("Best Bet doubles both a win and a loss while a push scores neither", () => {
+test("Best Bet doubles a win or a loss, and a pushed Best Bet is one loss", () => {
   const players = scoreWeek(
     [card("Winner", "PIT", "PIT"), card("Loser", "BAL", "BAL")],
     [game()],
@@ -38,7 +38,9 @@ test("Best Bet doubles both a win and a loss while a push scores neither", () =>
     { wins: 0, losses: 2 },
   ]);
   const pushed = scoreWeek([card("Push", "PIT", "PIT")], [game({ favoriteScore: 23 })], 450)[0];
-  assert.deepEqual({ wins: pushed.wins, losses: pushed.losses }, { wins: 0, losses: 0 });
+  assert.deepEqual({ wins: pushed.wins, losses: pushed.losses }, { wins: 0, losses: 1 });
+  const plain = scoreWeek([card("Plain", "PIT")], [game({ favoriteScore: 23 })], 450)[0];
+  assert.deepEqual({ wins: plain.wins, losses: plain.losses }, { wins: 0, losses: 0 }, "a push without the Best Bet counts for nothing");
 });
 
 test("unresolved integer spreads include push paths and split tied victories", () => {

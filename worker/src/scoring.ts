@@ -50,7 +50,9 @@ const scoreDecisions = (
   games.forEach((game, index) => {
     if (!includeGame(game)) return;
     const outcome = atsOutcome(game);
-    if (!outcome || outcome === "push") return;
+    if (!outcome) return;
+    // Pool rule: a pushed pick counts for nothing, but a pushed Best Bet counts as one loss.
+    if (outcome === "push") { if (player.bestBet && player.bestBet === player.picks[index]) losses += 1; return; }
     const winner = winningTeam(game, outcome);
     const units = player.bestBet === player.picks[index] ? 2 : 1;
     if (player.picks[index] === winner) wins += units;

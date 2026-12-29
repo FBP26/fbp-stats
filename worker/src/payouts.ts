@@ -1,7 +1,7 @@
 // Payout grid (formerly the Google Sheet "payout" tab) and its ledger, stored in D1.
 // Balances use the Sheet's convention: "100" = player owes $100, "+520" = pool owes the player $520, "even" = 0.
 // In cents: positive = player owes, negative = player has a credit.
-import { atsOutcome, scoreWeekWithoutProbabilities, type PlayerCard, type ScoringGame } from "./scoring.ts";
+import { scoreWeekWithoutProbabilities, type PlayerCard, type ScoringGame } from "./scoring.ts";
 
 export const PAYOUT_COLUMNS = 20; // Sheet columns B..U (weeks 1-18, Playoffs, Balance)
 export const REGULAR_ENTRY_CENTS = 1000;
@@ -478,15 +478,11 @@ export const rankArchive = (archive: WeekArchive): RankedPlayer[] => {
     bestBet: String(submission.bestBet || "").toUpperCase(),
     tiebreaker: Number(submission.tiebreaker),
   })).filter((card) => card.name);
-  // Pool rule (FAQ, and the site's history build): a pushed Best Bet counts as one loss. Weekly winners go by wins, so
-  // this only changes records and the season win %.
-  const pushedTeams = new Set(games.filter((game) => atsOutcome(game) === "push").flatMap((game) => [game.favorite, game.underdog]));
-  const bestBets = new Map(cards.map((card) => [card.name, card.bestBet]));
   return scoreWeekWithoutProbabilities(cards, games, Number(archive.actualTiebreaker)).map((player) => ({
     name: player.name,
     weekName: player.weekName,
     wins: player.wins,
-    losses: player.losses + (pushedTeams.has(bestBets.get(player.name) || "") ? 1 : 0),
+    losses: player.losses,
     tiebreaker: player.tiebreaker,
     tiebreakDifference: player.tiebreakDifference ?? Number.POSITIVE_INFINITY,
   })).sort((left, right) => right.wins - left.wins || left.tiebreakDifference - right.tiebreakDifference || left.name.localeCompare(right.name));
